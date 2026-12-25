@@ -74,7 +74,7 @@ export default function MoreScreen() {
         <View style={styles.header}>
           <View>
             <Text style={styles.eyebrow}>
-              GLOW SALON
+              COZEE
             </Text>
 
             <Text style={styles.title}>
@@ -112,7 +112,7 @@ export default function MoreScreen() {
     </Text>
 
     <Text style={styles.profileRole}>
-      Owner • COZ`E Salon
+      Owner • COZEE 
     </Text>
   </View>
 
@@ -232,7 +232,7 @@ export default function MoreScreen() {
 
             <MenuItem
               icon="▣"
-              title="Bookings"
+              title="Appointments"
               subtitle="Appointments and booking status"
               onPress={() => router.push("/bookings")}
             />
@@ -387,7 +387,7 @@ export default function MoreScreen() {
 
           <View style={styles.versionBox}>
             <Text style={styles.versionText}>
-              GLOW Salon
+              COZEE
             </Text>
 
             <Text style={styles.versionNumber}>
@@ -417,42 +417,7 @@ export default function MoreScreen() {
           <View style={{ height: 105 }} />
         </ScrollView>
 
-        {/* =====================================================
-            BOTTOM NAVIGATION
-        ===================================================== */}
-
-        <View style={styles.bottomNav}>
-          <NavItem
-            icon="⌂"
-            label="Home"
-            onPress={() => router.push("/")}
-          />
-
-          <NavItem
-            icon="♙"
-            label="Clients"
-            onPress={() => router.push("/clients")}
-          />
-
-          <NavItem
-            icon="▣"
-            label="Billing"
-            onPress={() => router.push("/billing")}
-          />
-
-          <NavItem
-            icon="✦"
-            label="Services"
-            onPress={() => router.push("/services")}
-          />
-
-          <NavItem
-            icon="•••"
-            label="More"
-            active
-            onPress={() => {}}
-          />
-        </View>
+      
       </View>
     </SafeAreaView>
   );
@@ -629,14 +594,14 @@ const styles = StyleSheet.create({
 
   eyebrow: {
     color: "#A39599",
-    fontSize: 6,
+    fontSize: 11,
     fontWeight: "900",
     letterSpacing: 1.3,
   },
 
   title: {
     color: "#33282C",
-    fontSize: 19,
+    fontSize: 25,
     fontWeight: "900",
     marginTop: 3,
   },
@@ -652,7 +617,7 @@ const styles = StyleSheet.create({
 
   headerProfileText: {
     color: "#FFFFFF",
-    fontSize: 15,
+    fontSize: 18,
     fontWeight: "900",
   },
 
@@ -698,7 +663,7 @@ profileAvatarLogo: {
 },
   profileAvatarText: {
     color: "#7E243A",
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: "900",
   },
 
@@ -709,13 +674,13 @@ profileAvatarLogo: {
 
   profileName: {
     color: "#FFFFFF",
-    fontSize: 12,
+    fontSize: 17,
     fontWeight: "900",
   },
 
   profileRole: {
     color: "#F3DDE1",
-    fontSize: 7,
+    fontSize: 14,
     marginTop: 4,
   },
 
@@ -730,7 +695,7 @@ profileAvatarLogo: {
 
   profileArrowText: {
     color: "#FFFFFF",
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: "300",
     marginTop: -2,
   },
@@ -739,7 +704,7 @@ profileAvatarLogo: {
 
   sectionTitle: {
     color: "#9B8A90",
-    fontSize: 6,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 1.1,
     marginTop: 18,
@@ -776,19 +741,19 @@ profileAvatarLogo: {
 
   quickIconText: {
     color: "#7E243A",
-    fontSize: 11,
+    fontSize: 14,
     fontWeight: "900",
   },
 
   quickTitle: {
     color: "#403337",
-    fontSize: 8,
+    fontSize: 15,
     fontWeight: "900",
   },
 
   quickSubtitle: {
     color: "#A4979B",
-    fontSize: 5.5,
+    fontSize: 13,
     marginTop: 3,
   },
 
@@ -820,7 +785,7 @@ profileAvatarLogo: {
 
   menuIconText: {
     color: "#7E243A",
-    fontSize: 13,
+    fontSize: 16,
     fontWeight: "900",
   },
 
@@ -831,13 +796,13 @@ profileAvatarLogo: {
 
   menuTitle: {
     color: "#403337",
-    fontSize: 8.5,
+    fontSize: 16,
     fontWeight: "900",
   },
 
   menuSubtitle: {
     color: "#A4979B",
-    fontSize: 6,
+    fontSize: 14,
     marginTop: 3,
   },
 
@@ -852,7 +817,7 @@ profileAvatarLogo: {
 
   arrow: {
     color: "#8A243B",
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: "400",
     marginTop: -2,
   },
@@ -887,7 +852,7 @@ profileAvatarLogo: {
 
   supportIconText: {
     color: "#7E243A",
-    fontSize: 15,
+    fontSize: 18,
     fontWeight: "900",
   },
 
@@ -898,13 +863,13 @@ profileAvatarLogo: {
 
   supportTitle: {
     color: "#403337",
-    fontSize: 8,
+    fontSize: 16,
     fontWeight: "900",
   },
 
   supportText: {
     color: "#A4979B",
-    fontSize: 6,
+    fontSize: 14,
     marginTop: 3,
   },
 
@@ -919,7 +884,7 @@ profileAvatarLogo: {
 
   helpButtonText: {
     color: "#FFFFFF",
-    fontSize: 7,
+    fontSize: 14,
     fontWeight: "900",
   },
 
@@ -932,13 +897,13 @@ profileAvatarLogo: {
 
   versionText: {
     color: "#9B8A90",
-    fontSize: 7,
+    fontSize: 13,
     fontWeight: "800",
   },
 
   versionNumber: {
     color: "#B4A6AA",
-    fontSize: 5.5,
+    fontSize: 12,
     marginTop: 3,
   },
 
@@ -968,13 +933,13 @@ profileAvatarLogo: {
 
   logoutIcon: {
     color: "#8A243B",
-    fontSize: 13,
+    fontSize: 16,
     fontWeight: "900",
   },
 
   logoutText: {
     color: "#8A243B",
-    fontSize: 8,
+    fontSize: 16,
     fontWeight: "900",
   },
 
@@ -986,60 +951,7 @@ profileAvatarLogo: {
 
   /* BOTTOM NAV */
 
-  bottomNav: {
-    position: "absolute",
-    left: 9,
-    right: 9,
-    bottom: 8,
-    height: 54,
-    borderRadius: 16,
-    backgroundColor: "#FFFFFF",
-    borderWidth: 1,
-    borderColor: "#E8DEDB",
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-around",
-    elevation: 8,
-  },
-
-  navItem: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
-  navIconBox: {
-    width: 24,
-    height: 24,
-    borderRadius: 7,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
-  navIconBoxActive: {
-    backgroundColor: "#8A243B",
-  },
-
-  navIcon: {
-    color: "#9C8D92",
-    fontSize: 10,
-    fontWeight: "800",
-  },
-
-  navIconActive: {
-    color: "#FFFFFF",
-  },
-
-  navLabel: {
-    color: "#9C8D92",
-    fontSize: 5,
-    marginTop: 2,
-  },
-
-  navLabelActive: {
-    color: "#8A243B",
-    fontWeight: "800",
-  },
+ 
 
   /* PRODUCTS */
 
@@ -1065,13 +977,13 @@ profileAvatarLogo: {
   },
 
   productsTitle: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: "800",
     color: "#0F172A",
   },
 
   productsSubtitle: {
-    fontSize: 12,
+    fontSize: 15,
     color: "#64748B",
     marginTop: 4,
   },

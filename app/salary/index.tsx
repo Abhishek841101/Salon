@@ -2536,14 +2536,14 @@ const styles =
     },
 
     headerTitle: {
-      fontSize: 28,
+      fontSize: 25,
       fontWeight: "800",
       color: "#111827",
     },
 
     headerSubtitle: {
       marginTop: 3,
-      fontSize: 13,
+      fontSize: 15,
       color: "#6B7280",
     },
 
@@ -2594,7 +2594,7 @@ const styles =
     },
 
     monthText: {
-      fontSize: 15,
+      fontSize: 17,
       fontWeight: "700",
       color: "#111827",
     },
@@ -2631,13 +2631,13 @@ const styles =
     },
 
     summaryLabel: {
-      fontSize: 12,
+      fontSize: 14,
       color: "#6B7280",
     },
 
     summaryValue: {
       marginTop: 4,
-      fontSize: 18,
+      fontSize: 21,
       fontWeight: "800",
       color: "#111827",
     },
@@ -2659,7 +2659,7 @@ const styles =
     searchInput: {
       flex: 1,
       marginLeft: 10,
-      fontSize: 14,
+      fontSize: 16,
       color: "#111827",
     },
 
@@ -2688,7 +2688,7 @@ const styles =
     },
 
     filterButtonText: {
-      fontSize: 12,
+      fontSize: 14,
       fontWeight: "700",
       color: "#6B7280",
     },
@@ -2698,7 +2698,7 @@ const styles =
     },
 
     sectionTitle: {
-      fontSize: 18,
+      fontSize: 23,
       fontWeight: "800",
       color: "#111827",
       marginBottom: 12,
@@ -2742,7 +2742,7 @@ const styles =
     },
 
     avatarText: {
-      fontSize: 15,
+      fontSize: 18,
       fontWeight: "800",
       color: "#111827",
     },
@@ -2752,20 +2752,20 @@ const styles =
     },
 
     staffName: {
-      fontSize: 15,
+      fontSize: 18,
       fontWeight: "800",
       color: "#111827",
     },
 
     staffSpecialization: {
       marginTop: 3,
-      fontSize: 12,
+      fontSize: 14,
       color: "#6B7280",
     },
 
     staffPhone: {
       marginTop: 2,
-      fontSize: 11,
+      fontSize: 14,
       color: "#9CA3AF",
     },
 
@@ -2805,7 +2805,7 @@ const styles =
     },
 
     statusText: {
-      fontSize: 9,
+      fontSize: 12,
       fontWeight: "800",
     },
 
@@ -2835,13 +2835,13 @@ const styles =
     },
 
     salaryAmountLabel: {
-      fontSize: 11,
+      fontSize: 14,
       color: "#9CA3AF",
       marginBottom: 4,
     },
 
     salaryAmountValue: {
-      fontSize: 13,
+      fontSize: 16,
       fontWeight: "700",
       color: "#111827",
     },
@@ -2858,19 +2858,19 @@ const styles =
     },
 
     secondaryLabel: {
-      fontSize: 11,
+      fontSize: 14,
       color: "#9CA3AF",
       marginBottom: 4,
     },
 
     deductionValue: {
-      fontSize: 12,
+      fontSize: 15,
       fontWeight: "700",
       color: "#DC2626",
     },
 
     grossValue: {
-      fontSize: 12,
+      fontSize: 15,
       fontWeight: "800",
       color: "#111827",
     },
@@ -2888,19 +2888,19 @@ const styles =
     },
 
     netLabel: {
-      fontSize: 13,
+      fontSize: 16,
       fontWeight: "800",
       color: "#111827",
     },
 
     netSubText: {
       marginTop: 3,
-      fontSize: 10,
+      fontSize: 14,
       color: "#9CA3AF",
     },
 
     netSalary: {
-      fontSize: 19,
+      fontSize: 22,
       fontWeight: "900",
       color: "#111827",
     },
@@ -2925,7 +2925,7 @@ const styles =
     },
 
     editButtonText: {
-      fontSize: 12,
+      fontSize: 15,
       fontWeight: "800",
       color: "#111827",
     },
@@ -2944,7 +2944,7 @@ const styles =
     },
 
     payButtonText: {
-      fontSize: 12,
+      fontSize: 15,
       fontWeight: "800",
       color: "#FFFFFF",
     },
@@ -2963,7 +2963,7 @@ const styles =
     },
 
     pendingButtonText: {
-      fontSize: 12,
+      fontSize: 15,
       fontWeight: "800",
       color: "#92400E",
     },
@@ -2989,14 +2989,14 @@ const styles =
     },
 
     emptyTitle: {
-      fontSize: 17,
+      fontSize: 20,
       fontWeight: "800",
       color: "#111827",
     },
 
     emptyDescription: {
       marginTop: 6,
-      fontSize: 13,
+      fontSize: 15,
       color: "#9CA3AF",
       textAlign: "center",
     },
@@ -3015,7 +3015,7 @@ const styles =
     errorText: {
       flex: 1,
       color: "#B91C1C",
-      fontSize: 12,
+      fontSize: 15,
       fontWeight: "600",
     },
 
@@ -3038,14 +3038,14 @@ const styles =
     },
 
     modalTitle: {
-      fontSize: 20,
+      fontSize: 25,
       fontWeight: "800",
       color: "#111827",
     },
 
     modalSubtitle: {
       marginTop: 4,
-      fontSize: 12,
+      fontSize: 15,
       color: "#9CA3AF",
     },
 
@@ -3071,7 +3071,7 @@ const styles =
     },
 
     monthOptionText: {
-      fontSize: 12,
+      fontSize: 15,
       fontWeight: "700",
       color: "#374151",
     },
@@ -3092,7 +3092,7 @@ const styles =
     },
 
     closeModalText: {
-      fontSize: 13,
+      fontSize: 16,
       fontWeight: "800",
       color: "#111827",
     },
@@ -3153,19 +3153,19 @@ const styles =
     },
 
     readOnlyLabel: {
-      fontSize: 11,
+      fontSize: 14,
       color: "#9CA3AF",
     },
 
     readOnlyValue: {
       marginTop: 4,
-      fontSize: 16,
+      fontSize: 18,
       fontWeight: "800",
       color: "#111827",
     },
 
     inputLabel: {
-      fontSize: 12,
+      fontSize: 15,
       fontWeight: "800",
       color: "#374151",
       marginBottom: 7,
@@ -3179,7 +3179,7 @@ const styles =
       borderColor:
         "#E5E7EB",
       paddingHorizontal: 14,
-      fontSize: 14,
+      fontSize: 16,
       color: "#111827",
       marginBottom: 10,
       backgroundColor:
@@ -3194,7 +3194,7 @@ const styles =
         "#E5E7EB",
       paddingHorizontal: 14,
       paddingVertical: 12,
-      fontSize: 14,
+      fontSize: 16,
       color: "#111827",
       textAlignVertical: "top",
       marginBottom: 15,
@@ -3214,7 +3214,7 @@ const styles =
     },
 
     generateButtonText: {
-      fontSize: 14,
+      fontSize: 17,
       fontWeight: "800",
       color: "#FFFFFF",
     },
@@ -3229,7 +3229,7 @@ const styles =
     },
 
     paymentAmountLabel: {
-      fontSize: 12,
+      fontSize: 15,
       color: "#6B7280",
     },
 
@@ -3261,7 +3261,7 @@ const styles =
     },
 
     paymentMethodText: {
-      fontSize: 11,
+      fontSize: 14,
       fontWeight: "800",
       color: "#6B7280",
     },
@@ -3283,7 +3283,7 @@ const styles =
     },
 
     payConfirmText: {
-      fontSize: 14,
+      fontSize: 17,
       fontWeight: "800",
       color: "#FFFFFF",
     },

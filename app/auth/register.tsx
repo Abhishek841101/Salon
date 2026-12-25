@@ -242,7 +242,7 @@ export default function RegisterScreen() {
             </View>
 
             <Text style={styles.brandName}>
-              GLOW SALON
+              COZEE
             </Text>
 
             <Text style={styles.brandTagline}>
@@ -692,7 +692,7 @@ const styles = StyleSheet.create({
   },
 
   brandName: {
-    fontSize: 20,
+    fontSize: 28,
     fontWeight: "800",
     letterSpacing: 2.4,
     color: "#70243A",
@@ -700,7 +700,7 @@ const styles = StyleSheet.create({
 
   brandTagline: {
     marginTop: 4,
-    fontSize: 9,
+    fontSize: 12,
     fontWeight: "700",
     letterSpacing: 2,
     color: "#A78A94",
@@ -732,14 +732,14 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontSize: 25,
+    fontSize: 28,
     fontWeight: "800",
     color: "#2D2025",
     marginBottom: 7,
   },
 
   description: {
-    fontSize: 14,
+    fontSize: 15,
     lineHeight: 21,
     color: "#8C7D83",
   },
@@ -760,14 +760,14 @@ const styles = StyleSheet.create({
   },
 
   progressLabel: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: "800",
     letterSpacing: 1.2,
     color: "#70243A",
   },
 
   progressPercent: {
-    fontSize: 10,
+    fontSize: 13,
     fontWeight: "700",
     color: "#9A8B91",
   },
@@ -807,7 +807,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     textAlign: "center",
     lineHeight: 20,
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: "800",
     color: "#B42318",
     backgroundColor: "#FEE4E2",
@@ -816,7 +816,7 @@ const styles = StyleSheet.create({
 
   errorText: {
     flex: 1,
-    fontSize: 12,
+    fontSize: 14,
     lineHeight: 18,
     color: "#B42318",
     fontWeight: "600",
@@ -852,7 +852,7 @@ const styles = StyleSheet.create({
 
   inputIcon: {
     width: 22,
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: "700",
     color: "#8A4059",
     textAlign: "center",
@@ -862,7 +862,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     minHeight: 52,
-    fontSize: 14,
+    fontSize: 16,
     color: "#2D2025",
     paddingVertical: 0,
   },
@@ -873,7 +873,7 @@ const styles = StyleSheet.create({
   },
 
   eyeText: {
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: "800",
     color: "#70243A",
   },
@@ -914,14 +914,14 @@ const styles = StyleSheet.create({
 
   primaryButtonText: {
     color: "#FFFFFF",
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: "800",
     letterSpacing: 0.3,
   },
 
   primaryButtonArrow: {
     color: "#FFFFFF",
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: "500",
     marginLeft: 12,
   },
@@ -940,13 +940,13 @@ const styles = StyleSheet.create({
 
   backArrow: {
     color: "#70243A",
-    fontSize: 17,
+    fontSize: 19,
     marginRight: 7,
   },
 
   backText: {
     color: "#70243A",
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: "700",
   },
 
@@ -962,13 +962,13 @@ const styles = StyleSheet.create({
   },
 
   loginText: {
-    fontSize: 13,
+    fontSize: 15,
     color: "#8C7D83",
   },
 
   loginLink: {
     marginLeft: 5,
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: "800",
     color: "#70243A",
   },
@@ -998,7 +998,7 @@ const styles = StyleSheet.create({
   },
 
   trialIcon: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: "800",
     color: "#70243A",
   },
@@ -1008,14 +1008,14 @@ const styles = StyleSheet.create({
   },
 
   trialTitle: {
-    fontSize: 13,
+    fontSize: 16,
     fontWeight: "800",
     color: "#4A3039",
     marginBottom: 3,
   },
 
   trialText: {
-    fontSize: 11,
+    fontSize: 14,
     lineHeight: 16,
     color: "#8C737B",
   },

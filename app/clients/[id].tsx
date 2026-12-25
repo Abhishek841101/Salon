@@ -527,7 +527,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     flex: 1,
     textAlign: "center",
-    fontSize: 18,
+    fontSize: 25,
     fontWeight: "700",
     color: "#111827",
   },
@@ -592,7 +592,7 @@ const styles = StyleSheet.create({
   },
 
   clientName: {
-    fontSize: 24,
+    fontSize: 26,
     fontWeight: "800",
     color: "#111827",
     textAlign: "center",
@@ -616,7 +616,7 @@ const styles = StyleSheet.create({
   },
 
   activeText: {
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: "600",
     color: "#4B5563",
   },
@@ -629,7 +629,7 @@ const styles = StyleSheet.create({
 
   phoneText: {
     marginLeft: 7,
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: "600",
     color: "#A93650",
   },
@@ -668,13 +668,13 @@ const styles = StyleSheet.create({
   },
 
   statValue: {
-    fontSize: 18,
+    fontSize: 22,
     fontWeight: "800",
     color: "#111827",
   },
 
   statLabel: {
-    fontSize: 12,
+    fontSize: 14,
     color: "#6B7280",
     marginTop: 2,
   },
@@ -690,7 +690,7 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    fontSize: 17,
+    fontSize: 23,
     fontWeight: "800",
     color: "#111827",
     marginBottom: 10,
@@ -729,13 +729,13 @@ const styles = StyleSheet.create({
   },
 
   infoLabel: {
-    fontSize: 12,
+    fontSize: 14,
     color: "#8A8F98",
     marginBottom: 3,
   },
 
   infoValue: {
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: "600",
     color: "#1F2937",
   },
@@ -751,7 +751,7 @@ const styles = StyleSheet.create({
   notesText: {
     flex: 1,
     marginLeft: 11,
-    fontSize: 14,
+    fontSize: 16,
     lineHeight: 21,
     color: "#4B5563",
   },
@@ -763,13 +763,13 @@ const styles = StyleSheet.create({
   },
 
   idLabel: {
-    fontSize: 11,
+    fontSize: 13,
     color: "#8A8F98",
     marginBottom: 4,
   },
 
   idValue: {
-    fontSize: 12,
+    fontSize: 14,
     color: "#6B7280",
   },
 
@@ -786,7 +786,7 @@ const styles = StyleSheet.create({
 
   loadingText: {
     marginTop: 12,
-    fontSize: 14,
+    fontSize: 16,
     color: "#6B7280",
   },
 
@@ -801,7 +801,7 @@ const styles = StyleSheet.create({
   },
 
   errorTitle: {
-    fontSize: 21,
+    fontSize: 24,
     fontWeight: "800",
     color: "#111827",
     marginBottom: 7,
@@ -809,7 +809,7 @@ const styles = StyleSheet.create({
 
   errorText: {
     textAlign: "center",
-    fontSize: 14,
+    fontSize: 16,
     lineHeight: 21,
     color: "#6B7280",
     marginBottom: 20,
@@ -824,7 +824,7 @@ const styles = StyleSheet.create({
 
   retryText: {
     color: "#FFFFFF",
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: "700",
   },
 });

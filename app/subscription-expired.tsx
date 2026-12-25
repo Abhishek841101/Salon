@@ -145,7 +145,7 @@ export default function SubscriptionExpiredScreen() {
 
     const cleanPhone = phone.replace(/\D/g, "");
     const message = encodeURIComponent(
-      `Hello Super Admin, my GLOW Salon subscription has expired. Please help me renew my subscription.`
+      `Hello Super Admin, my COZEE subscription has expired. Please help me renew my subscription.`
     );
 
     try {
@@ -184,7 +184,7 @@ export default function SubscriptionExpiredScreen() {
             <Text style={styles.icon}>!</Text>
           </View>
 
-          <Text style={styles.brand}>GLOW SALON</Text>
+          <Text style={styles.brand}>COZEE</Text>
 
           <Text style={styles.title}>
             {isTrialExpired

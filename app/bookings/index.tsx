@@ -96,21 +96,6 @@ const normalizeStatus = (
    DATE HELPERS
 ========================================================= */
 
-/*
-  IMPORTANT:
-
-  Backend sends:
-
-  2026-09-21T18:30:00.000Z
-
-  India timezone:
-  2026-09-22 12:00 AM
-
-  So we MUST parse the Date and use local
-  getFullYear/getMonth/getDate.
-
-  Do NOT take the first 10 chars directly.
-*/
 
 const getDateValue = (
   booking: any
@@ -2043,7 +2028,7 @@ const styles =
 
     headerSmall: {
       color: "#A18E94",
-      fontSize: 7,
+      fontSize: 11,
       fontWeight: "900",
       letterSpacing: 2,
     },
@@ -2058,7 +2043,7 @@ const styles =
 
     headerSubtitle: {
       color: "#95878B",
-      fontSize: 9,
+      fontSize: 14,
       marginTop: 3,
     },
 
@@ -2081,7 +2066,7 @@ const styles =
 
     newBookingText: {
       color: "#FFFFFF",
-      fontSize: 10,
+      fontSize: 14,
       fontWeight: "800",
     },
 
@@ -2104,7 +2089,7 @@ const styles =
 
     sectionSubtitle: {
       color: "#978A8E",
-      fontSize: 8,
+      fontSize: 14,
       marginTop: 3,
     },
 
@@ -2118,7 +2103,7 @@ const styles =
 
     todayBadgeText: {
       color: "#70253B",
-      fontSize: 6.5,
+      fontSize: 11,
       fontWeight: "900",
       letterSpacing: 0.8,
     },
@@ -2153,7 +2138,7 @@ const styles =
 
     dateDay: {
       color: "#A19598",
-      fontSize: 7,
+      fontSize: 12,
       fontWeight: "800",
       textTransform:
         "uppercase",
@@ -2176,7 +2161,7 @@ const styles =
 
     dateMonth: {
       color: "#A19598",
-      fontSize: 7,
+      fontSize: 12,
       fontWeight: "700",
     },
 
@@ -2204,7 +2189,7 @@ const styles =
 
     dateDotText: {
       color: "#70253B",
-      fontSize: 7,
+      fontSize: 11,
       fontWeight: "900",
     },
 
@@ -2253,13 +2238,13 @@ const styles =
 
     summaryValue: {
       color: "#352A2E",
-      fontSize: 20,
+      fontSize: 22,
       fontWeight: "900",
     },
 
     summaryLabel: {
       color: "#9A8D91",
-      fontSize: 7,
+      fontSize: 12,
       marginTop: 1,
     },
 
@@ -2291,7 +2276,7 @@ const styles =
 
     filterText: {
       color: "#88797E",
-      fontSize: 8,
+      fontSize: 13,
       fontWeight: "800",
     },
 
@@ -2341,7 +2326,7 @@ const styles =
 
     clientAvatarText: {
       color: "#70253B",
-      fontSize: 17,
+      fontSize: 18,
       fontWeight: "900",
     },
 
@@ -2352,13 +2337,13 @@ const styles =
 
     clientName: {
       color: "#332A2D",
-      fontSize: 13,
+      fontSize: 16,
       fontWeight: "900",
     },
 
     phone: {
       color: "#988A8E",
-      fontSize: 8,
+      fontSize: 14,
       marginTop: 4,
     },
 
@@ -2378,7 +2363,7 @@ const styles =
     },
 
     statusText: {
-      fontSize: 6.5,
+      fontSize: 12,
       fontWeight: "900",
       letterSpacing: 0.5,
     },
@@ -2418,21 +2403,21 @@ const styles =
 
     serviceLabel: {
       color: "#A3989B",
-      fontSize: 6.5,
+      fontSize: 11,
       fontWeight: "900",
       letterSpacing: 1,
     },
 
     serviceName: {
       color: "#403437",
-      fontSize: 11,
+      fontSize: 15,
       fontWeight: "800",
       marginTop: 3,
     },
 
     price: {
       color: "#70253B",
-      fontSize: 14,
+      fontSize: 16,
       fontWeight: "900",
     },
 
@@ -2456,14 +2441,14 @@ const styles =
 
     detailLabel: {
       color: "#A3979A",
-      fontSize: 6,
+      fontSize: 11,
       fontWeight: "900",
       letterSpacing: 0.8,
     },
 
     detailValue: {
       color: "#4B3D41",
-      fontSize: 9,
+      fontSize: 14,
       fontWeight: "800",
       marginTop: 2,
     },
@@ -2482,7 +2467,7 @@ const styles =
 
     stylistValue: {
       color: "#4B3D41",
-      fontSize: 8,
+      fontSize: 14,
       fontWeight: "800",
     },
 
@@ -2499,14 +2484,14 @@ const styles =
 
     bookingIdLabel: {
       color: "#A59A9D",
-      fontSize: 6,
+      fontSize: 11,
       fontWeight: "900",
       letterSpacing: 0.8,
     },
 
     bookingId: {
       color: "#716266",
-      fontSize: 7,
+      fontSize: 12,
       fontWeight: "800",
       maxWidth: 180,
     },
@@ -2532,7 +2517,7 @@ const styles =
 
     cancelButtonText: {
       color: "#9A5E5E",
-      fontSize: 8,
+      fontSize: 14,
       fontWeight: "800",
     },
 
@@ -2549,7 +2534,7 @@ const styles =
 
     confirmButtonText: {
       color: "#FFFFFF",
-      fontSize: 8,
+      fontSize: 14,
       fontWeight: "800",
     },
 
@@ -2566,7 +2551,7 @@ const styles =
 
     completeButtonText: {
       color: "#FFFFFF",
-      fontSize: 8,
+      fontSize: 14,
       fontWeight: "800",
     },
 
@@ -2604,13 +2589,13 @@ const styles =
 
     billButtonTitle: {
       color: "#70253B",
-      fontSize: 9,
+      fontSize: 14,
       fontWeight: "900",
     },
 
     billButtonSubtitle: {
       color: "#927D82",
-      fontSize: 7,
+      fontSize: 13,
       marginTop: 3,
     },
 
@@ -2658,7 +2643,7 @@ const styles =
 
     emptyText: {
       color: "#95878B",
-      fontSize: 9,
+      fontSize: 14,
       lineHeight: 15,
       textAlign: "center",
       marginTop: 6,
@@ -2676,7 +2661,7 @@ const styles =
 
     emptyButtonText: {
       color: "#FFFFFF",
-      fontSize: 8,
+      fontSize: 14,
       fontWeight: "800",
     },
 

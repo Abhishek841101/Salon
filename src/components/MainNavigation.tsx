@@ -1,3 +1,4 @@
+
 import React, {
   createContext,
   useContext,
@@ -12,12 +13,18 @@ import {
   Pressable,
   StyleSheet,
   Animated,
-  Dimensions,
-  PanResponder,
 } from "react-native";
 
-import { router, usePathname } from "expo-router";
+import {
+  router,
+  usePathname,
+} from "expo-router";
+
 import { Ionicons } from "@expo/vector-icons";
+
+import {
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 
 type NavItem = {
   label: string;
@@ -76,6 +83,9 @@ export function useMainNavigation() {
 
 export default function MainNavigation() {
   const pathname = usePathname();
+  const insets = useSafeAreaInsets();
+
+  const bottomInset = insets.bottom;
 
   const translateY = useRef(
     new Animated.Value(0)
@@ -93,172 +103,72 @@ export default function MainNavigation() {
     typeof setTimeout
   > | null>(null);
 
-  /*
-   * ========================================
-   * FIND CURRENT TAB
-   * ========================================
-   */
+  // ========================================
+  // TAB ANIMATION VALUES
+  // ========================================
 
-  const getCurrentIndex = () => {
-    const index = navigationItems.findIndex(
-      (item) => {
-        if (item.route === "/home") {
-          return (
-            pathname === "/home" ||
-            pathname.startsWith("/home/")
-          );
-        }
-
-        return (
-          pathname === item.route ||
-          pathname.startsWith(`${item.route}/`)
-        );
-      }
-    );
-
-    return index === -1 ? 0 : index;
-  };
-
-  /*
-   * ========================================
-   * NAVIGATION
-   * ========================================
-   */
-
-  const navigateToIndex = (index: number) => {
-    if (
-      index < 0 ||
-      index >= navigationItems.length
-    ) {
-      return;
-    }
-
-    const route =
-      navigationItems[index].route;
-
-    if (pathname === route) {
-      return;
-    }
-
-    showNavigation();
-
-    router.push(route as any);
-  };
-
-  /*
-   * ========================================
-   * SWIPE NAVIGATION
-   * ========================================
-   */
-
-  const navigateNext = () => {
-    const currentIndex = getCurrentIndex();
-
-    const nextIndex = currentIndex + 1;
-
-    if (
-      nextIndex >= navigationItems.length
-    ) {
-      return;
-    }
-
-    navigateToIndex(nextIndex);
-  };
-
-  const navigatePrevious = () => {
-    const currentIndex = getCurrentIndex();
-
-    const previousIndex = currentIndex - 1;
-
-    if (previousIndex < 0) {
-      return;
-    }
-
-    navigateToIndex(previousIndex);
-  };
-
-  /*
-   * ========================================
-   * PAN RESPONDER
-   * ========================================
-   */
-
-  const panResponder = useRef(
-    PanResponder.create({
-      onMoveShouldSetPanResponder: (
-        _,
-        gestureState
-      ) => {
-        const { dx, dy } = gestureState;
-
-        /*
-         * Sirf horizontal gesture ko detect karo.
-         *
-         * Agar vertical movement zyada hai
-         * to navigation swipe activate nahi hoga.
-         */
-
-        return (
-          Math.abs(dx) > 20 &&
-          Math.abs(dx) > Math.abs(dy) * 1.4
-        );
-      },
-
-      onPanResponderRelease: (
-        _,
-        gestureState
-      ) => {
-        const { dx, vx } = gestureState;
-
-        const SWIPE_DISTANCE = 70;
-        const SWIPE_VELOCITY = 0.35;
-
-        /*
-         * LEFT SWIPE
-         *
-         * Home -> Clients
-         * Clients -> Billing
-         * Billing -> Services
-         * Services -> More
-         */
-
-        if (
-          dx < -SWIPE_DISTANCE ||
-          vx < -SWIPE_VELOCITY
-        ) {
-          navigateNext();
-          return;
-        }
-
-        /*
-         * RIGHT SWIPE
-         *
-         * More -> Services
-         * Services -> Billing
-         * Billing -> Clients
-         * Clients -> Home
-         */
-
-        if (
-          dx > SWIPE_DISTANCE ||
-          vx > SWIPE_VELOCITY
-        ) {
-          navigatePrevious();
-        }
-      },
-    })
+  const tabAnimations = useRef(
+    navigationItems.map(
+      (_, index) =>
+        new Animated.Value(
+          getInitialActiveIndex(pathname) === index ? 1 : 0
+        )
+    )
   ).current;
 
-  /*
-   * ========================================
-   * SHOW NAVIGATION
-   * ========================================
-   */
+  function getInitialActiveIndex(path: string) {
+    const index = navigationItems.findIndex((item) => {
+      if (item.route === "/home") {
+        return (
+          path === "/home" ||
+          path.startsWith("/home/")
+        );
+      }
+
+      return (
+        path === item.route ||
+        path.startsWith(`${item.route}/`)
+      );
+    });
+
+    return index === -1 ? 0 : index;
+  }
+
+  // ========================================
+  // CURRENT TAB
+  // ========================================
+
+  const getCurrentIndex = () => {
+    return getInitialActiveIndex(pathname);
+  };
+
+  // ========================================
+  // ANIMATE SELECTED TAB
+  // ========================================
+
+  useEffect(() => {
+    const activeIndex = getCurrentIndex();
+
+    const animations = tabAnimations.map(
+      (animation, index) =>
+        Animated.spring(animation, {
+          toValue: index === activeIndex ? 1 : 0,
+          useNativeDriver: true,
+          damping: 12,
+          stiffness: 180,
+          mass: 0.7,
+        })
+    );
+
+    Animated.parallel(animations).start();
+  }, [pathname]);
+
+  // ========================================
+  // SHOW NAVIGATION
+  // ========================================
 
   const showNavigation = () => {
-    if (visible) {
-      return;
-    }
+    if (visible) return;
 
     setVisible(true);
 
@@ -279,22 +189,18 @@ export default function MainNavigation() {
     ]).start();
   };
 
-  /*
-   * ========================================
-   * HIDE NAVIGATION
-   * ========================================
-   */
+  // ========================================
+  // HIDE NAVIGATION
+  // ========================================
 
   const hideNavigation = () => {
-    if (!visible) {
-      return;
-    }
+    if (!visible) return;
 
     setVisible(false);
 
     Animated.parallel([
       Animated.spring(translateY, {
-        toValue: 110,
+        toValue: 120 + bottomInset,
         useNativeDriver: true,
         damping: 18,
         stiffness: 180,
@@ -309,56 +215,105 @@ export default function MainNavigation() {
     ]).start();
   };
 
-  /*
-   * ========================================
-   * VERTICAL SCROLL
-   * ========================================
-   */
+  // ========================================
+  // NAVIGATION
+  // ========================================
+
+  const navigateToIndex = (index: number) => {
+    if (
+      index < 0 ||
+      index >= navigationItems.length
+    ) {
+      return;
+    }
+
+    const route = navigationItems[index].route;
+
+    if (pathname === route) return;
+
+    showNavigation();
+
+    router.push(route as any);
+  };
+
+  const navigateNext = () => {
+    const currentIndex = getCurrentIndex();
+    navigateToIndex(currentIndex + 1);
+  };
+
+  const navigatePrevious = () => {
+    const currentIndex = getCurrentIndex();
+    navigateToIndex(currentIndex - 1);
+  };
+
+  // ========================================
+  // SWIPE NAVIGATION
+  // ========================================
+
+  const panResponder = useRef(
+    require("react-native").PanResponder.create({
+      onMoveShouldSetPanResponder: (
+        _: any,
+        gestureState: any
+      ) => {
+        const { dx, dy } = gestureState;
+
+        return (
+          Math.abs(dx) > 20 &&
+          Math.abs(dx) > Math.abs(dy) * 1.4
+        );
+      },
+
+      onPanResponderRelease: (
+        _: any,
+        gestureState: any
+      ) => {
+        const { dx, vx } = gestureState;
+
+        const SWIPE_DISTANCE = 70;
+        const SWIPE_VELOCITY = 0.35;
+
+        if (
+          dx < -SWIPE_DISTANCE ||
+          vx < -SWIPE_VELOCITY
+        ) {
+          navigateNext();
+          return;
+        }
+
+        if (
+          dx > SWIPE_DISTANCE ||
+          vx > SWIPE_VELOCITY
+        ) {
+          navigatePrevious();
+        }
+      },
+    })
+  ).current;
+
+  // ========================================
+  // SCROLL HANDLING
+  // ========================================
 
   const handleScroll = (offsetY: number) => {
-    const currentOffset = Math.max(
-      offsetY,
-      0
-    );
+    const currentOffset = Math.max(offsetY, 0);
 
     const difference =
       currentOffset - lastOffset.current;
 
-    /*
-     * Top par navigation visible
-     */
-
     if (currentOffset <= 10) {
       showNavigation();
-
       lastOffset.current = currentOffset;
-
       return;
     }
-
-    /*
-     * Small movement ignore
-     */
 
     if (Math.abs(difference) < 8) {
       return;
     }
 
-    /*
-     * Scroll down
-     * -> hide
-     */
-
     if (difference > 0) {
       hideNavigation();
-    }
-
-    /*
-     * Scroll up
-     * -> show
-     */
-
-    else {
+    } else {
       showNavigation();
     }
 
@@ -373,17 +328,14 @@ export default function MainNavigation() {
     }, 100);
   };
 
-  /*
-   * ========================================
-   * ROUTE CHANGE
-   * ========================================
-   */
+  // ========================================
+  // ROUTE CHANGE
+  // ========================================
 
   useEffect(() => {
     setVisible(true);
 
     translateY.setValue(0);
-
     opacity.setValue(1);
 
     lastOffset.current = 0;
@@ -395,11 +347,9 @@ export default function MainNavigation() {
     };
   }, [pathname]);
 
-  /*
-   * ========================================
-   * ACTIVE TAB
-   * ========================================
-   */
+  // ========================================
+  // ACTIVE TAB
+  // ========================================
 
   const isActive = (route: string) => {
     if (route === "/home") {
@@ -415,20 +365,14 @@ export default function MainNavigation() {
     );
   };
 
-  /*
-   * ========================================
-   * BUTTON NAVIGATION
-   * ========================================
-   */
+  // ========================================
+  // BUTTON NAVIGATION
+  // ========================================
 
-  const handleNavigation = (
-    route: string
-  ) => {
+  const handleNavigation = (route: string) => {
     showNavigation();
 
-    if (pathname === route) {
-      return;
-    }
+    if (pathname === route) return;
 
     router.push(route as any);
   };
@@ -439,11 +383,9 @@ export default function MainNavigation() {
     handleScroll,
   };
 
-  /*
-   * ========================================
-   * UI
-   * ========================================
-   */
+  // ========================================
+  // UI
+  // ========================================
 
   return (
     <NavigationContext.Provider
@@ -451,198 +393,204 @@ export default function MainNavigation() {
     >
       <Animated.View
         {...panResponder.panHandlers}
-        pointerEvents={
-          visible ? "auto" : "none"
-        }
+        pointerEvents={visible ? "auto" : "none"}
         style={[
           styles.wrapper,
           {
+            bottom: bottomInset + 10,
             opacity,
-
-            transform: [
-              {
-                translateY,
-              },
-            ],
+            transform: [{ translateY }],
           },
         ]}
       >
         <View style={styles.navigation}>
-          {navigationItems.map(
-            (item) => {
-              const active = isActive(
-                item.route
-              );
+          {navigationItems.map((item, index) => {
+            const active = isActive(item.route);
+            const animation = tabAnimations[index];
 
-              return (
-                <Pressable
-                  key={item.route}
-                  style={({ pressed }) => [
-                    styles.item,
-                    pressed &&
-                      styles.pressedItem,
+            const scale = animation.interpolate({
+              inputRange: [0, 1],
+              outputRange: [1, 1.08],
+            });
+
+            const iconScale = animation.interpolate({
+              inputRange: [0, 1],
+              outputRange: [1, 1.16],
+            });
+
+            const activeIconBackground = animation.interpolate({
+              inputRange: [0, 1],
+              outputRange: [0, 1],
+            });
+
+            const iconBackgroundStyle = {
+              opacity: activeIconBackground,
+              transform: [{ scale: iconScale }],
+            };
+
+            const labelScale = animation.interpolate({
+              inputRange: [0, 1],
+              outputRange: [1, 1.12],
+            });
+
+            const labelColor = animation.interpolate({
+              inputRange: [0, 1],
+              outputRange: ["#9A8C91", "#76253A"],
+            });
+
+            return (
+              <Pressable
+                key={item.route}
+                style={({ pressed }) => [
+                  styles.item,
+                  pressed && styles.pressedItem,
+                ]}
+                onPress={() =>
+                  handleNavigation(item.route)
+                }
+                android_ripple={{
+                  color: "#F4E4E8",
+                }}
+              >
+                <Animated.View
+                  style={[
+                    styles.itemInner,
+                    { transform: [{ scale }] },
                   ]}
-                  onPress={() =>
-                    handleNavigation(
-                      item.route
-                    )
-                  }
-                  android_ripple={{
-                    color: "#F4E4E8",
-                  }}
                 >
-                  <View
-                    style={[
-                      styles.iconContainer,
-                      active &&
-                        styles.activeIconContainer,
-                    ]}
-                  >
-                    <Ionicons
-                      name={item.icon}
-                      size={20}
-                      color={
-                        active
-                          ? "#FFFFFF"
-                          : "#8E7D83"
-                      }
+                  <View style={styles.iconWrapper}>
+                    <Animated.View
+                      style={[
+                        styles.activeIconBackground,
+                        iconBackgroundStyle,
+                      ]}
                     />
+
+                    <Animated.View
+                      style={{
+                        transform: [{ scale: iconScale }],
+                      }}
+                    >
+                      <Ionicons
+                        name={item.icon}
+                        size={active ? 25 : 20}
+                        color={
+                          active
+                            ? "#FFFFFF"
+                            : "#8E7D83"
+                        }
+                      />
+                    </Animated.View>
                   </View>
 
-                  <Text
+                  <Animated.Text
                     style={[
                       styles.label,
-                      active &&
-                        styles.activeLabel,
+                      {
+                        color: labelColor,
+                        transform: [{ scale: labelScale }],
+                      },
+                      active && styles.activeLabel,
                     ]}
                   >
                     {item.label}
-                  </Text>
-                </Pressable>
-              );
-            }
-          )}
+                  </Animated.Text>
+                </Animated.View>
+              </Pressable>
+            );
+          })}
         </View>
       </Animated.View>
     </NavigationContext.Provider>
   );
 }
 
-const { width } =
-  Dimensions.get("window");
+// ========================================
+// RESPONSIVE STYLES
+// ========================================
 
 const styles = StyleSheet.create({
   wrapper: {
     position: "absolute",
-
     left: 14,
     right: 14,
-    bottom: 12,
-
     zIndex: 9999,
-
     elevation: 9999,
   },
 
   navigation: {
-    width: width - 28,
-
-    height: 72,
-
+    width: "100%",
+    height: 76,
     borderRadius: 26,
-
     backgroundColor: "#FFFFFF",
-
     flexDirection: "row",
-
     alignItems: "center",
-
     justifyContent: "space-around",
-
     paddingHorizontal: 6,
-
     borderWidth: 1,
-
     borderColor: "#F1E4E7",
-
     shadowColor: "#3A1822",
-
     shadowOffset: {
       width: 0,
       height: 7,
     },
-
     shadowOpacity: 0.13,
-
     shadowRadius: 18,
-
     elevation: 12,
   },
 
   item: {
     flex: 1,
-
-    height: 66,
-
+    height: 70,
     alignItems: "center",
-
     justifyContent: "center",
-
     borderRadius: 20,
+    overflow: "visible",
+  },
+
+  itemInner: {
+    alignItems: "center",
+    justifyContent: "center",
   },
 
   pressedItem: {
     opacity: 0.7,
-
-    transform: [
-      {
-        scale: 0.96,
-      },
-    ],
   },
 
-  iconContainer: {
-    width: 36,
-
-    height: 32,
-
-    borderRadius: 11,
-
+  iconWrapper: {
+    width: 42,
+    height: 38,
     alignItems: "center",
-
     justifyContent: "center",
+    borderRadius: 13,
   },
 
-  activeIconContainer: {
+  activeIconBackground: {
+    position: "absolute",
+    width: 42,
+    height: 36,
+    borderRadius: 13,
     backgroundColor: "#76253A",
-
     shadowColor: "#76253A",
-
     shadowOffset: {
       width: 0,
       height: 3,
     },
-
     shadowOpacity: 0.22,
-
     shadowRadius: 6,
-
     elevation: 4,
   },
 
   label: {
     marginTop: 4,
-
     fontSize: 9,
-
     fontWeight: "600",
-
     color: "#9A8C91",
+    includeFontPadding: false,
   },
 
   activeLabel: {
-    color: "#76253A",
-
+    fontSize: 12,
     fontWeight: "800",
   },
 });

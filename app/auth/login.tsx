@@ -197,7 +197,7 @@ export default function LoginScreen() {
 </View>
 
             <Text style={styles.brandName}>
-              SALON
+              COZEE
             </Text>
 
             <Text style={styles.brandTagline}>
@@ -476,14 +476,14 @@ const styles = StyleSheet.create({
 
   brandName: {
     color: "#602032",
-    fontSize: 25,
+    fontSize: 28,
     fontWeight: "800",
     letterSpacing: 4,
   },
 
   brandTagline: {
     color: "#A08E93",
-    fontSize: 7,
+    fontSize: 11,
     letterSpacing: 2,
     marginTop: 5,
     fontWeight: "700",
@@ -515,14 +515,14 @@ const styles = StyleSheet.create({
 
   welcome: {
     color: "#35292D",
-    fontSize: 25,
+    fontSize: 28,
     fontWeight: "600",
     fontFamily: "serif",
   },
 
   description: {
     color: "#9B8D91",
-    fontSize: 10,
+    fontSize: 15,
     marginTop: 5,
     marginBottom: 24,
   },
@@ -543,7 +543,7 @@ const styles = StyleSheet.create({
 
   errorText: {
     color: "#B42318",
-    fontSize: 10,
+    fontSize: 12,
     lineHeight: 15,
     fontWeight: "600",
   },
@@ -558,7 +558,7 @@ const styles = StyleSheet.create({
 
   label: {
     color: "#4B3A3F",
-    fontSize: 9,
+    fontSize: 13,
     fontWeight: "800",
     marginBottom: 8,
   },
@@ -572,7 +572,7 @@ const styles = StyleSheet.create({
 
   forgotText: {
     color: "#76253A",
-    fontSize: 8,
+    fontSize: 13,
     fontWeight: "800",
   },
 
@@ -598,7 +598,7 @@ const styles = StyleSheet.create({
 
   inputIcon: {
     color: "#76253A",
-    fontSize: 11,
+    fontSize: 14,
     fontWeight: "900",
   },
 
@@ -607,7 +607,7 @@ const styles = StyleSheet.create({
     height: 52,
     paddingHorizontal: 11,
     color: "#35292D",
-    fontSize: 11,
+    fontSize: 16,
   },
 
   eyeButton: {
@@ -619,7 +619,7 @@ const styles = StyleSheet.create({
 
   eyeText: {
     color: "#8F7D82",
-    fontSize: 17,
+    fontSize: 20,
   },
 
   // ========================================
@@ -658,13 +658,13 @@ const styles = StyleSheet.create({
 
   loginText: {
     color: "#FFFFFF",
-    fontSize: 12,
+    fontSize: 16,
     fontWeight: "800",
   },
 
   loginArrow: {
     color: "#FFFFFF",
-    fontSize: 18,
+    fontSize: 20,
     marginLeft: 10,
   },
 
@@ -718,13 +718,13 @@ const styles = StyleSheet.create({
 
   googleText: {
     color: "#70243A",
-    fontSize: 12,
+    fontSize: 15,
     fontWeight: "900",
   },
 
   googleButtonText: {
     color: "#514247",
-    fontSize: 10,
+    fontSize: 14,
     fontWeight: "700",
   },
 
@@ -742,12 +742,12 @@ const styles = StyleSheet.create({
 
   registerText: {
     color: "#998B8F",
-    fontSize: 9,
+    fontSize: 14,
   },
 
   registerLink: {
     color: "#70243A",
-    fontSize: 9,
+    fontSize: 14,
     fontWeight: "900",
     marginLeft: 5,
   },
@@ -763,7 +763,7 @@ const styles = StyleSheet.create({
 
   footer: {
     color: "#B0A1A5",
-    fontSize: 8,
+    fontSize: 13,
     textAlign: "center",
     marginTop: 22,
   },

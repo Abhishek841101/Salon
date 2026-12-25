@@ -1607,7 +1607,7 @@ const styles =
     },
 
     eyebrow: {
-      fontSize: 9,
+      fontSize: 11,
       letterSpacing: 1.5,
       color: "#A4979B",
       fontWeight: "700",
@@ -1615,7 +1615,7 @@ const styles =
 
     title: {
       marginTop: 2,
-      fontSize: 24,
+      fontSize: 28,
       fontWeight: "800",
       color: "#2D2427",
     },
@@ -1633,7 +1633,7 @@ const styles =
 
     headerIconText: {
       color: "#FFFFFF",
-      fontSize: 18,
+      fontSize: 20,
       fontWeight: "800",
     },
 
@@ -1666,7 +1666,7 @@ const styles =
     },
 
     arrowText: {
-      fontSize: 28,
+      fontSize: 30,
       color: "#7E243A",
     },
 
@@ -1677,7 +1677,7 @@ const styles =
     },
 
     dateLabel: {
-      fontSize: 8,
+      fontSize: 11,
       letterSpacing: 1.2,
       color: "#A39599",
       fontWeight: "700",
@@ -1685,7 +1685,7 @@ const styles =
 
     dateValue: {
       marginTop: 4,
-      fontSize: 16,
+      fontSize: 18,
       fontWeight: "800",
       color: "#2D2427",
     },
@@ -1711,14 +1711,14 @@ const styles =
     },
 
     summaryValue: {
-      fontSize: 24,
+      fontSize: 28,
       fontWeight: "800",
       color: "#7E243A",
     },
 
     summaryLabel: {
       marginTop: 4,
-      fontSize: 12,
+      fontSize: 15,
       color: "#8F8186",
     },
 
@@ -1734,7 +1734,7 @@ const styles =
     },
 
     sectionLabel: {
-      fontSize: 10,
+      fontSize: 12,
       letterSpacing: 1.3,
       fontWeight: "800",
       color: "#9B8E93",
@@ -1742,7 +1742,7 @@ const styles =
     },
 
     sectionLabelSmall: {
-      fontSize: 10,
+      fontSize: 12,
       letterSpacing: 1.2,
       fontWeight: "800",
       color: "#9B8E93",
@@ -1766,7 +1766,7 @@ const styles =
     },
 
     staffName: {
-      fontSize: 16,
+      fontSize: 18,
       fontWeight: "800",
       color: "#30272A",
     },
@@ -1778,7 +1778,7 @@ const styles =
     },
 
     selectorArrow: {
-      fontSize: 22,
+      fontSize: 24,
       color: "#7E243A",
     },
 
@@ -1815,7 +1815,7 @@ const styles =
 
     avatarText: {
       color: "#7E243A",
-      fontSize: 17,
+      fontSize: 19,
       fontWeight: "800",
     },
 
@@ -1825,14 +1825,14 @@ const styles =
     },
 
     staffItemName: {
-      fontSize: 14,
+      fontSize: 16,
       fontWeight: "800",
       color: "#30272A",
     },
 
     staffItemSub: {
       marginTop: 2,
-      fontSize: 11,
+      fontSize: 14,
       color: "#95888D",
     },
 
@@ -1870,7 +1870,7 @@ const styles =
     },
 
     statusText: {
-      fontSize: 12,
+      fontSize: 15,
       fontWeight: "700",
       color: "#65575C",
     },
@@ -1887,7 +1887,7 @@ const styles =
     },
 
     shiftLabel: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#9B8E93",
       fontWeight: "800",
       letterSpacing: 1,
@@ -1895,7 +1895,7 @@ const styles =
 
     shiftValue: {
       marginTop: 4,
-      fontSize: 17,
+      fontSize: 19,
       fontWeight: "800",
       color: "#30272A",
     },
@@ -1916,7 +1916,7 @@ const styles =
 
     timeValue: {
       marginTop: 5,
-      fontSize: 16,
+      fontSize: 18,
       fontWeight: "800",
       color: "#7E243A",
     },
@@ -1937,7 +1937,7 @@ const styles =
     },
 
     workingText: {
-      fontSize: 12,
+      fontSize: 14,
       color: "#2F7E56",
       fontWeight: "700",
     },
@@ -1966,7 +1966,7 @@ const styles =
 
     buttonText: {
       color: "#FFFFFF",
-      fontSize: 14,
+      fontSize: 16,
       fontWeight: "800",
       letterSpacing: 1,
     },
@@ -1984,20 +1984,20 @@ const styles =
 
     completedText: {
       color: "#28784F",
-      fontSize: 14,
+      fontSize: 16,
       fontWeight: "800",
     },
 
     hoursText: {
       marginTop: 5,
       color: "#547362",
-      fontSize: 12,
+      fontSize: 14,
     },
 
     salaryText: {
       marginTop: 5,
       color: "#28784F",
-      fontSize: 13,
+      fontSize: 15,
       fontWeight: "800",
     },
 
@@ -2010,13 +2010,13 @@ const styles =
     },
 
     historyTitle: {
-      fontSize: 18,
+      fontSize: 21,
       fontWeight: "800",
       color: "#30272A",
     },
 
     historyCount: {
-      fontSize: 11,
+      fontSize: 13,
       color: "#988B90",
     },
 
@@ -2039,20 +2039,20 @@ const styles =
     },
 
     recordName: {
-      fontSize: 14,
+      fontSize: 16,
       fontWeight: "800",
       color: "#30272A",
     },
 
     recordTime: {
       marginTop: 3,
-      fontSize: 11,
+      fontSize: 14,
       color: "#8E8085",
     },
 
     recordHours: {
       marginTop: 3,
-      fontSize: 10,
+      fontSize: 13,
       color: "#7E243A",
       fontWeight: "700",
     },
@@ -2084,7 +2084,7 @@ const styles =
     },
 
     badgeText: {
-      fontSize: 9,
+      fontSize: 12,
       fontWeight: "800",
       color: "#5B4F54",
     },
@@ -2101,20 +2101,20 @@ const styles =
     },
 
     emptyIcon: {
-      fontSize: 28,
+      fontSize: 30,
       color: "#7E243A",
     },
 
     emptyTitle: {
       marginTop: 8,
-      fontSize: 16,
+      fontSize: 18,
       fontWeight: "800",
       color: "#30272A",
     },
 
     emptySub: {
       marginTop: 4,
-      fontSize: 12,
+      fontSize: 15,
       color: "#988B90",
     },
 
@@ -2158,7 +2158,7 @@ const styles =
     },
 
     navIcon: {
-      fontSize: 17,
+      fontSize: 19,
       color: "#8F8186",
     },
 
@@ -2168,7 +2168,7 @@ const styles =
 
     navLabel: {
       marginTop: 2,
-      fontSize: 9,
+      fontSize: 12,
       color: "#8F8186",
     },
 

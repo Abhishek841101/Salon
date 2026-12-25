@@ -173,6 +173,41 @@ const createInvoiceHtml = (bill) => {
     new Date();
 
   // ====================================================
+  // SALON BRANDING
+  // ====================================================
+
+  const salonName =
+    bill?.salon?.name ||
+    "Salon";
+
+  const salonOwner =
+    bill?.salon?.ownerName ||
+    "";
+
+  const salonPhone =
+    bill?.salon?.phone ||
+    "";
+
+  const salonEmail =
+    bill?.salon?.email ||
+    "";
+
+  const salonContactRows = [
+    salonOwner
+      ? `Owner: ${escapeHtml(salonOwner)}`
+      : "",
+    salonPhone
+      ? `Phone: ${escapeHtml(salonPhone)}`
+      : "",
+    salonEmail
+      ? `Email: ${escapeHtml(salonEmail)}`
+      : "",
+  ].filter(Boolean);
+
+  const salonContactHtml =
+    salonContactRows.join("<br>");
+
+  // ====================================================
   // CLIENT
   // ====================================================
 
@@ -264,7 +299,7 @@ const createInvoiceHtml = (bill) => {
 />
 
 <title>
-  GLOW Salon Invoice ${escapeHtml(invoiceNumber)}
+  ${escapeHtml(salonName)} Invoice ${escapeHtml(invoiceNumber)}
 </title>
 
 <style>
@@ -970,7 +1005,7 @@ body {
         <div>
 
           <div class="brand-name">
-            GLOW SALON
+            ${escapeHtml(salonName)}
           </div>
 
           <div class="brand-subtitle">
@@ -982,10 +1017,7 @@ body {
       </div>
 
       <div class="brand-contact">
-        Salon & Beauty Studio<br>
-        Phone: +91 XXXXX XXXXX
-        &nbsp;&nbsp;•&nbsp;&nbsp;
-        Email: glowsalon@example.com
+        ${salonContactHtml}
       </div>
 
     </div>
@@ -1319,7 +1351,7 @@ body {
     </div>
 
     <div class="thank-you">
-      Thank You For Visiting Glow Salon
+      Thank You For Visiting ${escapeHtml(salonName)}
     </div>
 
     <div class="footer-text">
@@ -1328,20 +1360,16 @@ body {
     </div>
 
     <div class="footer-contact">
-      GLOW SALON
+      ${escapeHtml(salonName)}
       &nbsp;•&nbsp;
-      BEAUTY
-      &nbsp;•&nbsp;
-      HAIR
-      &nbsp;•&nbsp;
-      SKIN
+      Powered by COZEE
     </div>
 
   </div>
 
 
   <div class="watermark">
-    GLOW SALON • INVOICE
+    ${escapeHtml(salonName)} • INVOICE
   </div>
 
 </div>
@@ -1398,8 +1426,15 @@ export const generateInvoicePdf = async (bill) => {
       );
     }
 
+    const safeSalonFileName = String(
+      bill?.salon?.name || "Salon"
+    )
+      .replace(/[^a-z0-9-_]/gi, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "") || "Salon";
+
     const fileName =
-      `GlowSalon-Invoice-${Date.now()}.pdf`;
+      `${safeSalonFileName}-Invoice-${Date.now()}.pdf`;
 
     const fileUri =
       `${cacheDirectory}${fileName}`;
@@ -1492,7 +1527,7 @@ export const shareInvoicePdf = async (
           "application/pdf",
 
         dialogTitle:
-          "Share COZ`E Salon Invoice",
+          "Share Salon Invoice",
 
         UTI:
           "com.adobe.pdf",

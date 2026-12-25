@@ -704,14 +704,14 @@ const styles = StyleSheet.create({
   },
 
   headerTitle: {
-    fontSize: 21,
+    fontSize: 30,
     fontWeight: "700",
     color: "#202020",
   },
 
   headerSubtitle: {
     marginTop: 2,
-    fontSize: 12,
+    fontSize: 16,
     color: "#888",
   },
 
@@ -737,14 +737,14 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    fontSize: 17,
+    fontSize: 23,
     fontWeight: "700",
     color: "#242424",
     marginBottom: 18,
   },
 
   label: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: "600",
     color: "#444",
     marginBottom: 7,
@@ -759,7 +759,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     backgroundColor: "#FAFAFA",
     color: "#222",
-    fontSize: 15,
+    fontSize: 16,
     marginBottom: 14,
   },
 
@@ -775,7 +775,7 @@ const styles = StyleSheet.create({
   },
 
   helperText: {
-    fontSize: 11,
+    fontSize: 13,
     color: "#999",
     marginTop: -9,
     marginBottom: 12,
@@ -804,7 +804,7 @@ const styles = StyleSheet.create({
   },
 
   genderText: {
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: "600",
     color: "#666",
   },
@@ -815,7 +815,7 @@ const styles = StyleSheet.create({
 
   counter: {
     textAlign: "right",
-    fontSize: 11,
+    fontSize: 13,
     color: "#999",
   },
 
@@ -830,7 +830,7 @@ const styles = StyleSheet.create({
 
   errorText: {
     color: "#C62828",
-    fontSize: 13,
+    fontSize: 15,
   },
 
   saveButton: {
@@ -848,7 +848,7 @@ const styles = StyleSheet.create({
 
   saveText: {
     color: "#FFFFFF",
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: "700",
   },
 
@@ -865,7 +865,7 @@ const styles = StyleSheet.create({
 
   cancelText: {
     color: "#555",
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: "600",
   },
 
@@ -878,6 +878,6 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 12,
     color: "#777",
-    fontSize: 14,
+    fontSize: 16,
   },
 });

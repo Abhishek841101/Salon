@@ -524,13 +524,20 @@ export default function AddClientScreen() {
         style={
           styles.flex
         }
-        behavior={
-          Platform.OS ===
-          "ios"
-            ? "padding"
-            : undefined
-        }
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 8 : 0}
       >
+        <ScrollView
+          showsVerticalScrollIndicator={
+            false
+          }
+          contentContainerStyle={
+            styles.scrollContent
+          }
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode={Platform.OS === "ios" ? "interactive" : "on-drag"}
+          automaticallyAdjustKeyboardInsets
+        >
         {/* ==================================================
             HEADER
         ================================================== */}
@@ -580,15 +587,6 @@ export default function AddClientScreen() {
           />
         </View>
        
-        <ScrollView
-          showsVerticalScrollIndicator={
-            false
-          }
-          contentContainerStyle={
-            styles.scrollContent
-          }
-          keyboardShouldPersistTaps="handled"
-        >
           {/* ==================================================
               PROFILE IMAGE
           ================================================== */}
@@ -1057,6 +1055,8 @@ const styles =
     },
     header: {
       minHeight: 78,
+      marginHorizontal: -18,
+      paddingHorizontal: 18,
       flexDirection:
         "row",
       alignItems:
@@ -1065,7 +1065,7 @@ const styles =
       paddingTop:
         Platform.OS ===
         "android"
-          ? 8
+          ? 29
           : 0,
       backgroundColor:
         "#FFFFFF",
@@ -1089,22 +1089,24 @@ const styles =
       marginLeft: 12,
     },
     headerTitle: {
-      fontSize: 21,
+      fontSize: 30,
       fontWeight:
         "800",
       color: "#3A1821",
     },
     headerSubtitle: {
       marginTop: 3,
-      fontSize: 12,
+      fontSize: 16,
       color: "#8B7078",
     },
     headerSpacer: {
       width: 42,
     },
     scrollContent: {
-      padding: 18,
-      paddingBottom: 40,
+      paddingHorizontal: 18,
+      paddingTop: 0,
+      paddingBottom: 64,
+      flexGrow: 1,
     },
     imageSection: {
       alignItems:
@@ -1149,7 +1151,7 @@ const styles =
     },
     imageText: {
       marginTop: 3,
-      fontSize: 11,
+      fontSize: 13,
       fontWeight:
         "700",
       color: "#A93650",
@@ -1181,7 +1183,7 @@ const styles =
       gap: 5,
     },
     removeImageText: {
-      fontSize: 13,
+      fontSize: 15,
       fontWeight:
         "700",
       color: "#C62828",
@@ -1203,7 +1205,7 @@ const styles =
     },
     errorText: {
       flex: 1,
-      fontSize: 13,
+      fontSize: 15,
       lineHeight: 18,
       color: "#B3261E",
       fontWeight:
@@ -1214,7 +1216,7 @@ const styles =
     },
     label: {
       marginBottom: 8,
-      fontSize: 14,
+      fontSize: 16,
       fontWeight:
         "700",
       color: "#3A1821",
@@ -1228,7 +1230,7 @@ const styles =
       backgroundColor:
         "#FFFFFF",
       paddingHorizontal: 15,
-      fontSize: 15,
+      fontSize: 16,
       color: "#24151A",
     },
     multilineInput: {
@@ -1262,7 +1264,7 @@ const styles =
         "#A93650",
     },
     genderText: {
-      fontSize: 14,
+      fontSize: 16,
       fontWeight:
         "700",
       color: "#705963",
@@ -1281,7 +1283,7 @@ const styles =
         "space-between",
     },
     dateText: {
-      fontSize: 15,
+      fontSize: 16,
       color: "#24151A",
     },
     placeholderText: {
@@ -1315,12 +1317,12 @@ const styles =
       opacity: 0.65,
     },
     submitText: {
-      fontSize: 16,
+      fontSize: 17,
       fontWeight:
         "800",
       color: "#FFFFFF",
     },
     bottomSpace: {
-      height: 20,
+      height: 90,
     },
   });

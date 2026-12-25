@@ -562,7 +562,7 @@ const styles = StyleSheet.create({
   },
 
   eyebrow: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: "800",
     letterSpacing: 1.5,
     color: "#9A6B78",
@@ -577,7 +577,7 @@ const styles = StyleSheet.create({
 
   subtitle: {
     color: "#887980",
-    fontSize: 12,
+    fontSize: 15,
     marginTop: 3,
   },
 
@@ -599,7 +599,7 @@ const styles = StyleSheet.create({
 
   addText: {
     color: "#FFFFFF",
-    fontSize: 12,
+    fontSize: 15,
     fontWeight: "800",
   },
 
@@ -624,7 +624,7 @@ const styles = StyleSheet.create({
 
   searchInput: {
     flex: 1,
-    fontSize: 13,
+    fontSize: 16,
     color: "#3D2930",
   },
 
@@ -645,7 +645,7 @@ const styles = StyleSheet.create({
 
   errorText: {
     color: "#9D3434",
-    fontSize: 12,
+    fontSize: 15,
     fontWeight: "600",
   },
 
@@ -695,7 +695,7 @@ const styles = StyleSheet.create({
   name: {
     flex: 1,
     color: "#39282E",
-    fontSize: 17,
+    fontSize: 19,
     fontWeight: "900",
     marginRight: 7,
   },
@@ -732,7 +732,7 @@ const styles = StyleSheet.create({
   },
 
   badgeText: {
-    fontSize: 8,
+    fontSize: 12,
     fontWeight: "900",
   },
 
@@ -746,14 +746,14 @@ const styles = StyleSheet.create({
 
   specialization: {
     color: "#7E243A",
-    fontSize: 12,
+    fontSize: 15,
     fontWeight: "700",
     marginTop: 6,
   },
 
   phone: {
     color: "#81737A",
-    fontSize: 12,
+    fontSize: 15,
     marginTop: 3,
   },
 
@@ -769,7 +769,7 @@ const styles = StyleSheet.create({
   },
 
   smallLabel: {
-    fontSize: 8,
+    fontSize: 12,
     color: "#A09298",
     fontWeight: "900",
     marginBottom: 3,
@@ -777,7 +777,7 @@ const styles = StyleSheet.create({
 
   salary: {
     color: "#4B2933",
-    fontSize: 13,
+    fontSize: 16,
     fontWeight: "900",
   },
 
@@ -796,7 +796,7 @@ const styles = StyleSheet.create({
 
   viewText: {
     color: "#FFFFFF",
-    fontSize: 10,
+    fontSize: 15,
     fontWeight: "800",
   },
 
@@ -809,7 +809,7 @@ const styles = StyleSheet.create({
 
   editText: {
     color: "#7E243A",
-    fontSize: 10,
+    fontSize: 15,
     fontWeight: "800",
   },
 
@@ -822,7 +822,7 @@ const styles = StyleSheet.create({
 
   statusButtonText: {
     color: "#62545A",
-    fontSize: 9,
+    fontSize: 14,
     fontWeight: "800",
   },
 
@@ -835,7 +835,7 @@ const styles = StyleSheet.create({
 
   deleteButtonText: {
     color: "#A33F3F",
-    fontSize: 9,
+    fontSize: 14,
     fontWeight: "800",
   },
 
@@ -852,14 +852,14 @@ const styles = StyleSheet.create({
 
   emptyTitle: {
     color: "#3D2930",
-    fontSize: 19,
+    fontSize: 22,
     fontWeight: "900",
     marginTop: 12,
   },
 
   emptyText: {
     color: "#8C7E84",
-    fontSize: 12,
+    fontSize: 15,
     marginTop: 7,
     textAlign: "center",
   },

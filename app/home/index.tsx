@@ -374,7 +374,24 @@ export default function HomeScreen() {
   // FETCH ALL DASHBOARD DATA
   // =======================================================
 
+  // Current authenticated account and role.
+  // Supports both auth.admin and auth.user state shapes.
+  const authAccount = useSelector(
+    (state: RootState) =>
+      state.auth?.admin || state.auth?.user || null
+  );
+
+  const userRole = String(
+    authAccount?.role || ""
+  ).toLowerCase();
+
+  const isSalonAdmin = userRole === "admin";
+
   const loadDashboard = useCallback(async () => {
+    // Bookings, clients and bills are salon-admin-only APIs.
+    // Never call them for Super Admin accounts.
+    if (!isSalonAdmin) return;
+
     await Promise.allSettled([
       dispatch(getBookings()),
       dispatch(
@@ -390,15 +407,13 @@ export default function HomeScreen() {
         })
       ),
     ]);
-  }, [dispatch]);
+  }, [dispatch, isSalonAdmin]);
 
-  // Load dashboard once when this screen mounts.
-  // Do not depend on Redux loading state, otherwise a state change can
-  // trigger another request and create a refresh/fetch loop.
+  // Runs when authentication is restored and the role becomes available.
   useEffect(() => {
+    if (!isSalonAdmin) return;
     loadDashboard();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [loadDashboard, isSalonAdmin]);
 
   // =======================================================
   // LIVE TOTAL REVENUE
@@ -415,7 +430,8 @@ export default function HomeScreen() {
     | "month"
     | "quarter"
     | "year"
-    | "overall";
+    | "overall"
+    | "custom";
 
   const [totalRevenue, setTotalRevenue] =
     React.useState(0);
@@ -423,17 +439,29 @@ export default function HomeScreen() {
     React.useState(0);
   const [revenuePeriod, setRevenuePeriod] =
     React.useState<DashboardRevenuePeriod>("today");
+  const [customRevenueStartDate, setCustomRevenueStartDate] =
+    React.useState("");
+  const [customRevenueEndDate, setCustomRevenueEndDate] =
+    React.useState("");
   const [revenueLoading, setRevenueLoading] =
     React.useState(false);
 
-  const loadRevenue = useCallback(async (period: DashboardRevenuePeriod = revenuePeriod) => {
-    if (!token) return;
+  const loadRevenue = useCallback(async (
+    period: DashboardRevenuePeriod = revenuePeriod,
+    startDate = customRevenueStartDate,
+    endDate = customRevenueEndDate
+  ) => {
+if (!token || !isSalonAdmin) return;
 
     try {
       setRevenueLoading(true);
 
+      const query = period === "custom"
+        ? `startDate=${encodeURIComponent(startDate)}&endDate=${encodeURIComponent(endDate)}`
+        : `period=${encodeURIComponent(period)}`;
+
       const response = await apiRequest(
-        `/bills/revenue?period=${encodeURIComponent(period)}`,
+        `/bills/revenue?${query}`,
         {
           method: "GET",
           token,
@@ -457,7 +485,13 @@ export default function HomeScreen() {
     } finally {
       setRevenueLoading(false);
     }
-  }, [token, revenuePeriod]);
+  }, [
+    token,
+    isSalonAdmin,
+    revenuePeriod,
+    customRevenueStartDate,
+    customRevenueEndDate,
+  ]);
 
   // Fetch immediately when Home opens and whenever
   // the screen becomes active again.
@@ -471,14 +505,14 @@ export default function HomeScreen() {
   // Keep revenue fresh while Home remains open.
   // A new bill will normally appear within 15 seconds.
   useEffect(() => {
-    if (!token) return;
+    if (!token || !isSalonAdmin) return;
 
     const interval = setInterval(() => {
       loadRevenue();
     }, 15000);
 
     return () => clearInterval(interval);
-  }, [token, loadRevenue]);
+  }, [token, isSalonAdmin, loadRevenue]);
 
 
   // =======================================================
@@ -799,7 +833,7 @@ export default function HomeScreen() {
     </Text>
 
     <Text style={styles.logo}>
-      GLOW Salon
+      COZEE
     </Text>
   </View>
 
@@ -941,17 +975,25 @@ export default function HomeScreen() {
               ================================================= */}
 
               <RevenueOverviewCard
-                bills={bills}
-                revenue={totalRevenue}
-                totalBills={totalRevenueBills}
-                loading={revenueLoading}
-                period={revenuePeriod}
-                onPeriodChange={(selectedPeriod) => {
-                  setRevenuePeriod(selectedPeriod);
-                  loadRevenue(selectedPeriod);
-                }}
-                onPress={() => router.push("/billing")}
-              />
+  bills={bills}
+  revenue={totalRevenue}
+  totalBills={totalRevenueBills}
+  loading={revenueLoading}
+  period={revenuePeriod}
+  customStartDate={customRevenueStartDate}
+  customEndDate={customRevenueEndDate}
+  onPeriodChange={(selectedPeriod) => {
+    setRevenuePeriod(selectedPeriod);
+    loadRevenue(selectedPeriod);
+  }}
+  onCustomRangeApply={(startDate, endDate) => {
+    setCustomRevenueStartDate(startDate);
+    setCustomRevenueEndDate(endDate);
+    setRevenuePeriod("custom");
+    loadRevenue("custom", startDate, endDate);
+  }}
+  onPress={() => router.push("/billing/BillHistoryScreen")}
+/>
 
               {/* =================================================
                   OVERVIEW
@@ -1437,7 +1479,8 @@ type RevenuePeriod =
   | "month"
   | "quarter"
   | "year"
-  | "overall";
+  | "overall"
+  | "custom";
 
 function RevenueOverviewCard({
   bills,
@@ -1445,7 +1488,10 @@ function RevenueOverviewCard({
   totalBills,
   loading,
   period,
+  customStartDate,
+  customEndDate,
   onPeriodChange,
+  onCustomRangeApply,
   onPress,
 }: {
   bills: Bill[];
@@ -1453,7 +1499,10 @@ function RevenueOverviewCard({
   totalBills: number;
   loading: boolean;
   period: RevenuePeriod;
+  customStartDate: string;
+  customEndDate: string;
   onPeriodChange: (period: RevenuePeriod) => void;
+  onCustomRangeApply: (startDate: string, endDate: string) => void;
   onPress: () => void;
 }) {
   type RevenuePeriod =
@@ -1462,10 +1511,23 @@ function RevenueOverviewCard({
     | "month"
     | "quarter"
     | "year"
-    | "overall";
+    | "overall"
+    | "custom";
 
   const [menuVisible, setMenuVisible] =
     React.useState(false);
+  const [customStartInput, setCustomStartInput] =
+    React.useState(customStartDate);
+  const [customEndInput, setCustomEndInput] =
+    React.useState(customEndDate);
+  const [dateError, setDateError] =
+    React.useState("");
+  const [customInputsVisible, setCustomInputsVisible] =
+    React.useState(false);
+  const [calendarTarget, setCalendarTarget] =
+    React.useState<"start" | "end" | null>(null);
+  const [calendarMonth, setCalendarMonth] =
+    React.useState(() => new Date());
 
   const periodLabels: Record<RevenuePeriod, string> = {
     today: "Today",
@@ -1474,7 +1536,37 @@ function RevenueOverviewCard({
     quarter: "Last 3 Months",
     year: "This Year",
     overall: "Overall",
+    custom: "Custom Range",
   };
+
+  const isValidDateInput = (value: string) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const [year, month, day] = value.split("-").map(Number);
+    const parsed = new Date(year, month - 1, day);
+    return parsed.getFullYear() === year &&
+      parsed.getMonth() === month - 1 &&
+      parsed.getDate() === day;
+  };
+
+  const applyCustomRange = () => {
+    if (!isValidDateInput(customStartInput) || !isValidDateInput(customEndInput)) {
+      setDateError("Enter valid dates in YYYY-MM-DD format.");
+      return;
+    }
+
+    if (customStartInput > customEndInput) {
+      setDateError("Start date must be before or equal to end date.");
+      return;
+    }
+
+    setDateError("");
+    setMenuVisible(false);
+    onCustomRangeApply(customStartInput, customEndInput);
+  };
+
+  const displayPeriodLabel = period === "custom" && customStartDate && customEndDate
+    ? `${customStartDate} – ${customEndDate}`
+    : periodLabels[period];
 
   const getBillDate = (bill: Bill) =>
     normalizeDate(
@@ -1513,6 +1605,13 @@ function RevenueOverviewCard({
 
     const date = getBillDate(bill);
 
+    if (selected === "custom") {
+      if (!date || !customStartDate || !customEndDate) return false;
+      const start = new Date(`${customStartDate}T00:00:00`);
+      const end = new Date(`${customEndDate}T23:59:59.999`);
+      return date >= start && date <= end;
+    }
+
     if (!date) {
       return false;
     }
@@ -1545,10 +1644,59 @@ function RevenueOverviewCard({
         isRevenueBill(bill) &&
         isInPeriod(bill, period)
     );
-  }, [bills, period]);
+  }, [bills, period, customStartDate, customEndDate]);
 
   const chartData = useMemo(() => {
     const now = new Date();
+
+    // Custom range -> daily buckets for up to 14 days,
+    // weekly buckets for up to 60 days, otherwise monthly buckets.
+    if (period === "custom" && customStartDate && customEndDate) {
+      const rangeStart = new Date(`${customStartDate}T00:00:00`);
+      const rangeEnd = new Date(`${customEndDate}T23:59:59.999`);
+      const totalDays = Math.max(
+        1,
+        Math.ceil((rangeEnd.getTime() - rangeStart.getTime()) / 86400000) + 1
+      );
+      const bucketMode = totalDays <= 14 ? "day" : totalDays <= 60 ? "week" : "month";
+      const buckets: { label: string; start: Date; end: Date }[] = [];
+      let cursor = new Date(rangeStart);
+
+      while (cursor <= rangeEnd) {
+        const bucketStart = new Date(cursor);
+        const bucketEnd = new Date(cursor);
+
+        if (bucketMode === "day") {
+          bucketEnd.setDate(bucketEnd.getDate() + 1);
+        } else if (bucketMode === "week") {
+          bucketEnd.setDate(bucketEnd.getDate() + 7);
+        } else {
+          bucketEnd.setMonth(bucketEnd.getMonth() + 1);
+        }
+
+        const boundedEnd = new Date(Math.min(bucketEnd.getTime(), rangeEnd.getTime() + 1));
+        buckets.push({
+          label: bucketMode === "month"
+            ? bucketStart.toLocaleDateString("en-IN", { month: "short", year: "2-digit" })
+            : bucketMode === "week"
+              ? bucketStart.toLocaleDateString("en-IN", { day: "2-digit", month: "short" })
+              : bucketStart.toLocaleDateString("en-IN", { day: "2-digit", month: "short" }),
+          start: bucketStart,
+          end: boundedEnd,
+        });
+        cursor = bucketEnd;
+      }
+
+      return buckets.map((bucket) => ({
+        label: bucket.label,
+        value: filteredBills
+          .filter((bill) => {
+            const date = getBillDate(bill);
+            return date && date >= bucket.start && date < bucket.end;
+          })
+          .reduce((sum, bill) => sum + getBillTotal(bill), 0),
+      }));
+    }
 
     // Today -> 6 four-hour buckets
     if (period === "today") {
@@ -1751,7 +1899,7 @@ function RevenueOverviewCard({
           ),
       };
     });
-  }, [filteredBills, bills, period]);
+  }, [filteredBills, bills, period, customStartDate, customEndDate]);
 
   const maxValue = Math.max(
     ...chartData.map((item) => item.value),
@@ -1794,7 +1942,7 @@ function RevenueOverviewCard({
             numberOfLines={1}
             style={styles.revenueFilterText}
           >
-            {periodLabels[period]}
+            {displayPeriodLabel}
           </Text>
 
           <Text style={styles.revenueChevron}>
@@ -1839,7 +1987,7 @@ function RevenueOverviewCard({
         </Text>
 
         <Text style={styles.revenueChartPeriod}>
-          {periodLabels[period]}
+          {displayPeriodLabel}
         </Text>
       </View>
 
@@ -1948,9 +2096,8 @@ function RevenueOverviewCard({
               </Pressable>
             </View>
 
-            {(
-              Object.keys(periodLabels) as RevenuePeriod[]
-            ).map((key) => (
+            {!customInputsVisible ? (
+              (["today", "week", "month", "quarter", "year", "overall"] as RevenuePeriod[]).map((key) => (
               <Pressable
                 key={key}
                 style={[
@@ -2001,7 +2148,178 @@ function RevenueOverviewCard({
                   </Text>
                 ) : null}
               </Pressable>
-            ))}
+              ))
+            ) : null}
+
+            <Pressable
+              style={[
+                styles.revenuePeriodItem,
+                period === "custom" && styles.revenuePeriodItemActive,
+              ]}
+              onPress={() => {
+                setCustomStartInput(customStartDate);
+                setCustomEndInput(customEndDate);
+                setDateError("");
+                setCustomInputsVisible((visible) => !visible);
+              }}
+            >
+              <View style={styles.revenuePeriodLeft}>
+                <Text style={[styles.revenuePeriodIcon, period === "custom" && styles.revenuePeriodIconActive]}>
+                  ↔
+                </Text>
+                <Text style={[styles.revenuePeriodText, period === "custom" && styles.revenuePeriodTextActive]}>
+                  Custom Date Range
+                </Text>
+              </View>
+              {period === "custom" ? <Text style={styles.revenueCheck}>✓</Text> : null}
+            </Pressable>
+
+            {customInputsVisible ? (
+              <View style={styles.customDateFields}>
+                <Text style={styles.customDateHint}>
+                  Select a start and end date from the calendar
+                </Text>
+
+                <View style={styles.customDateSelectionRow}>
+                  <Pressable
+                    style={[
+                      styles.customDatePickerField,
+                      calendarTarget === "start" && styles.customDatePickerFieldActive,
+                    ]}
+                    onPress={() => {
+                      setCalendarTarget("start");
+                      const parsed = customStartInput ? new Date(`${customStartInput}T12:00:00`) : new Date();
+                      setCalendarMonth(new Date(parsed.getFullYear(), parsed.getMonth(), 1));
+                    }}
+                  >
+                    <Text style={styles.customDateFieldLabel}>FROM DATE</Text>
+                    <Text style={styles.customDateFieldValue}>
+                      {customStartInput ? new Date(`${customStartInput}T12:00:00`).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "Select date"}
+                    </Text>
+                  </Pressable>
+
+                  <Pressable
+                    style={[
+                      styles.customDatePickerField,
+                      calendarTarget === "end" && styles.customDatePickerFieldActive,
+                    ]}
+                    onPress={() => {
+                      setCalendarTarget("end");
+                      const parsed = customEndInput ? new Date(`${customEndInput}T12:00:00`) : new Date();
+                      setCalendarMonth(new Date(parsed.getFullYear(), parsed.getMonth(), 1));
+                    }}
+                  >
+                    <Text style={styles.customDateFieldLabel}>TO DATE</Text>
+                    <Text style={styles.customDateFieldValue}>
+                      {customEndInput ? new Date(`${customEndInput}T12:00:00`).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "Select date"}
+                    </Text>
+                  </Pressable>
+                </View>
+
+                {calendarTarget ? (
+                  <View style={styles.calendarContainer}>
+                    <View style={styles.calendarHeader}>
+                      <Pressable
+                        style={styles.calendarNavButton}
+                        onPress={() => setCalendarMonth((current) => new Date(current.getFullYear(), current.getMonth() - 1, 1))}
+                      >
+                        <Text style={styles.calendarNavText}>‹</Text>
+                      </Pressable>
+                      <Text style={styles.calendarMonthTitle}>
+                        {calendarMonth.toLocaleDateString("en-IN", { month: "long", year: "numeric" })}
+                      </Text>
+                      <Pressable
+                        style={styles.calendarNavButton}
+                        onPress={() => setCalendarMonth((current) => new Date(current.getFullYear(), current.getMonth() + 1, 1))}
+                      >
+                        <Text style={styles.calendarNavText}>›</Text>
+                      </Pressable>
+                    </View>
+
+                    <View style={styles.calendarWeekRow}>
+                      {["S", "M", "T", "W", "T", "F", "S"].map((day, index) => (
+                        <Text key={`${day}-${index}`} style={styles.calendarWeekDay}>{day}</Text>
+                      ))}
+                    </View>
+
+                    <View style={styles.calendarDaysGrid}>
+                      {Array.from({ length: new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), 1).getDay() }, (_, index) => (
+                        <View key={`empty-${index}`} style={styles.calendarDayCell} />
+                      ))}
+                      {Array.from({ length: new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 0).getDate() }, (_, index) => {
+                        const day = index + 1;
+                        const date = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), day);
+                        const dateKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+                        const isSelected = dateKey === (calendarTarget === "start" ? customStartInput : customEndInput);
+                        const isTodayDate = dateKey === (() => {
+                          const today = new Date();
+                          return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+                        })();
+                        const isBeforeStart = calendarTarget === "end" && !!customStartInput && dateKey < customStartInput;
+
+                        return (
+                          <Pressable
+                            key={dateKey}
+                            disabled={isBeforeStart}
+                            style={[
+                              styles.calendarDayCell,
+                              isSelected && styles.calendarDaySelected,
+                              isTodayDate && !isSelected && styles.calendarToday,
+                              isBeforeStart && styles.calendarDayDisabled,
+                            ]}
+                            onPress={() => {
+                              if (calendarTarget === "start") {
+                                setCustomStartInput(dateKey);
+                                if (customEndInput && dateKey > customEndInput) setCustomEndInput("");
+                                setCalendarTarget("end");
+                              } else {
+                                setCustomEndInput(dateKey);
+                                setCalendarTarget(null);
+                              }
+                              setDateError("");
+                            }}
+                          >
+                            <Text style={[
+                              styles.calendarDayText,
+                              isSelected && styles.calendarDaySelectedText,
+                              isBeforeStart && styles.calendarDayDisabledText,
+                            ]}>{day}</Text>
+                          </Pressable>
+                        );
+                      })}
+                    </View>
+                    <Text style={styles.calendarSelectionHint}>
+                      {calendarTarget === "start" ? "Choose the first day" : "Choose the last day"}
+                    </Text>
+                  </View>
+                ) : (
+                  <Pressable
+                    style={styles.openCalendarButton}
+                    onPress={() => {
+                      setCalendarTarget("start");
+                      setCalendarMonth(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
+                    }}
+                  >
+                    <Text style={styles.openCalendarButtonText}>▦  Open calendar</Text>
+                  </Pressable>
+                )}
+
+                {dateError ? (
+                  <Text style={styles.customDateError}>{dateError}</Text>
+                ) : null}
+
+                <Pressable
+                  style={[
+                    styles.customDateApplyButton,
+                    (!customStartInput || !customEndInput) && styles.customDateApplyButtonDisabled,
+                  ]}
+                  disabled={!customStartInput || !customEndInput}
+                  onPress={applyCustomRange}
+                >
+                  <Text style={styles.customDateApplyText}>Apply Date Range  →</Text>
+                </Pressable>
+              </View>
+            ) : null}
           </Pressable>
         </Pressable>
       </Modal>
@@ -2487,7 +2805,7 @@ const styles = StyleSheet.create({
   },
 
   smallText: {
-    fontSize: 11,
+    fontSize: 14,
     letterSpacing: 2,
     color: "#8C7770",
     fontWeight: "700",
@@ -2495,7 +2813,7 @@ const styles = StyleSheet.create({
 
   logo: {
     marginTop: 4,
-    fontSize: 27,
+    fontSize: 28,
     color: "#4E1D29",
     fontWeight: "700",
     letterSpacing: 0.2,
@@ -2514,7 +2832,7 @@ const styles = StyleSheet.create({
 
   profileInitial: {
     color: "#FFFFFF",
-    fontSize: 17,
+    fontSize: 19,
     fontWeight: "800",
   },
 
@@ -2534,13 +2852,13 @@ const styles = StyleSheet.create({
   errorTitle: {
     color: "#8D2020",
     fontWeight: "800",
-    fontSize: 14,
+    fontSize: 16,
   },
 
   errorText: {
     color: "#8D5555",
     marginTop: 5,
-    fontSize: 12,
+    fontSize: 14,
   },
 
   retryButton: {
@@ -2554,7 +2872,7 @@ const styles = StyleSheet.create({
 
   retryText: {
     color: "#FFFFFF",
-    fontSize: 12,
+    fontSize: 15,
     fontWeight: "700",
   },
 
@@ -2617,20 +2935,20 @@ profileLogo: {
   borderRadius: 21,
 },
 heroBrandIconText: {
-  fontSize: 18,
+  fontSize: 20,
   fontWeight: "700",
   color: "#7A263A",
 },
 
 heroBrandName: {
-  fontSize: 13,
+  fontSize: 16,
   fontWeight: "900",
   letterSpacing: 1.8,
   color: "#FFFFFF",
 },
 
 heroBrandSub: {
-  fontSize: 7,
+  fontSize: 11,
   fontWeight: "700",
   letterSpacing: 1.2,
   color: "rgba(255,255,255,0.72)",
@@ -2653,7 +2971,7 @@ heroWelcome: {
 },
 
 heroWelcomeSmall: {
-  fontSize: 9,
+  fontSize: 12,
   fontWeight: "800",
   letterSpacing: 1.5,
   color: "rgba(255,255,255,0.75)",
@@ -2661,7 +2979,7 @@ heroWelcomeSmall: {
 },
 
 heroTitle: {
-  fontSize: 28,
+  fontSize: 30,
   lineHeight: 31,
   fontWeight: "800",
   color: "#FFFFFF",
@@ -2672,7 +2990,7 @@ heroTitleAccent: {
 },
 
 heroDescription: {
-  fontSize: 10,
+  fontSize: 14,
   lineHeight: 15,
   color: "rgba(255,255,255,0.78)",
   marginTop: 7,
@@ -2694,13 +3012,13 @@ heroInfoItem: {
 },
 
 heroInfoValue: {
-  fontSize: 17,
+  fontSize: 19,
   fontWeight: "900",
   color: "#7A263A",
 },
 
 heroInfoLabel: {
-  fontSize: 8,
+  fontSize: 12,
   lineHeight: 11,
   fontWeight: "600",
   color: "#777",
@@ -2727,7 +3045,7 @@ heroInfoDivider: {
   },
 
   sectionTitle: {
-    fontSize: 19,
+    fontSize: 21,
     fontWeight: "800",
     color: "#4E1D29",
   },
@@ -2735,13 +3053,13 @@ heroInfoDivider: {
   sectionSubtitle: {
     marginTop: 3,
     color: "#927C76",
-    fontSize: 12,
+    fontSize: 15,
   },
 
   viewAll: {
     color: "#7A263A",
     fontWeight: "800",
-    fontSize: 12,
+    fontSize: 14,
   },
 
   // =======================================================
@@ -2790,7 +3108,7 @@ heroInfoDivider: {
 
   revenueTitleIconText: {
     color: "#7A263A",
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: "900",
   },
 
@@ -2801,13 +3119,13 @@ heroInfoDivider: {
 
   revenueCardTitle: {
     color: "#4E1D29",
-    fontSize: 18,
+    fontSize: 21,
     fontWeight: "900",
   },
 
   revenueCardSubtitle: {
     color: "#9A8580",
-    fontSize: 11,
+    fontSize: 14,
     marginTop: 4,
   },
 
@@ -2826,21 +3144,21 @@ heroInfoDivider: {
 
   revenueCalendarIcon: {
     color: "#7A263A",
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: "800",
     marginRight: 5,
   },
 
   revenueFilterText: {
     color: "#7A263A",
-    fontSize: 10,
+    fontSize: 13,
     fontWeight: "800",
     flexShrink: 1,
   },
 
   revenueChevron: {
     color: "#7A263A",
-    fontSize: 12,
+    fontSize: 14,
     marginLeft: 5,
   },
 
@@ -2860,7 +3178,7 @@ heroInfoDivider: {
 
   revenueAmountLabel: {
     color: "#9A8580",
-    fontSize: 11,
+    fontSize: 14,
     fontWeight: "600",
     marginTop: 2,
   },
@@ -2876,13 +3194,13 @@ heroInfoDivider: {
 
   revenueDetailsText: {
     color: "#7A263A",
-    fontSize: 10,
+    fontSize: 13,
     fontWeight: "800",
   },
 
   revenueArrow: {
     color: "#7A263A",
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: "900",
     marginLeft: 4,
   },
@@ -2896,13 +3214,13 @@ heroInfoDivider: {
 
   revenueChartTitle: {
     color: "#5E4943",
-    fontSize: 11,
+    fontSize: 14,
     fontWeight: "800",
   },
 
   revenueChartPeriod: {
     color: "#AA9790",
-    fontSize: 9,
+    fontSize: 12,
     fontWeight: "700",
   },
 
@@ -2931,7 +3249,7 @@ heroInfoDivider: {
 
   chartValue: {
     color: "#8A7069",
-    fontSize: 7,
+    fontSize: 11,
     fontWeight: "800",
   },
 
@@ -2952,7 +3270,7 @@ heroInfoDivider: {
 
   chartLabel: {
     color: "#A08D87",
-    fontSize: 8,
+    fontSize: 12,
     fontWeight: "700",
     marginTop: 7,
   },
@@ -2969,13 +3287,13 @@ heroInfoDivider: {
 
   revenueBottomText: {
     color: "#7A263A",
-    fontSize: 10,
+    fontSize: 14,
     fontWeight: "800",
   },
 
   revenueBottomArrow: {
     color: "#7A263A",
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: "900",
     marginLeft: 5,
   },
@@ -3016,7 +3334,7 @@ heroInfoDivider: {
 
   revenueMenuTitle: {
     color: "#4E1D29",
-    fontSize: 14,
+    fontSize: 17,
     fontWeight: "900",
     paddingHorizontal: 6,
     paddingTop: 4,
@@ -3024,7 +3342,7 @@ heroInfoDivider: {
 
   revenueMenuSubtitle: {
     color: "#9A8580",
-    fontSize: 10,
+    fontSize: 14,
     marginTop: 2,
     paddingHorizontal: 6,
   },
@@ -3040,7 +3358,7 @@ heroInfoDivider: {
 
   revenueMenuCloseText: {
     color: "#7A263A",
-    fontSize: 22,
+    fontSize: 24,
     lineHeight: 22,
     fontWeight: "600",
   },
@@ -3065,7 +3383,7 @@ heroInfoDivider: {
     borderRadius: 10,
     backgroundColor: "#FBF2EF",
     color: "#7A263A",
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: "900",
     textAlign: "center",
     textAlignVertical: "center",
@@ -3082,7 +3400,7 @@ heroInfoDivider: {
 
   revenuePeriodText: {
     color: "#6F5A54",
-    fontSize: 12,
+    fontSize: 15,
     fontWeight: "600",
   },
 
@@ -3093,8 +3411,216 @@ heroInfoDivider: {
 
   revenueCheck: {
     color: "#7A263A",
+    fontSize: 17,
+    fontWeight: "900",
+  },
+
+  customDateFields: {
+    borderTopWidth: 1,
+    borderTopColor: "#F0E2DE",
+    marginTop: 10,
+    paddingTop: 12,
+    paddingHorizontal: 6,
+  },
+
+  customDateHint: {
+    color: "#9A8580",
+    fontSize: 12,
+    marginBottom: 12,
+  },
+
+  customDateSelectionRow: {
+    flexDirection: "row",
+    gap: 9,
+  },
+
+  customDatePickerField: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: "#EADBD6",
+    backgroundColor: "#FFFCFB",
+    borderRadius: 13,
+    paddingVertical: 11,
+    paddingHorizontal: 12,
+  },
+
+  customDatePickerFieldActive: {
+    borderColor: "#7A263A",
+    backgroundColor: "#FFF6F3",
+  },
+
+  customDateFieldLabel: {
+    color: "#9A8580",
+    fontSize: 10,
+    fontWeight: "800",
+    letterSpacing: 0.7,
+    marginBottom: 5,
+  },
+
+  customDateFieldValue: {
+    color: "#4E1D29",
+    fontSize: 13,
+    fontWeight: "800",
+  },
+
+  calendarContainer: {
+    marginTop: 13,
+    borderWidth: 1,
+    borderColor: "#F0E2DE",
+    borderRadius: 16,
+    padding: 10,
+    backgroundColor: "#FFFEFD",
+  },
+
+  calendarHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 10,
+  },
+
+  calendarNavButton: {
+    width: 34,
+    height: 34,
+    borderRadius: 11,
+    backgroundColor: "#FBF0ED",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  calendarNavText: {
+    color: "#7A263A",
+    fontSize: 25,
+    lineHeight: 27,
+    fontWeight: "700",
+  },
+
+  calendarMonthTitle: {
+    color: "#4E1D29",
     fontSize: 15,
     fontWeight: "900",
+  },
+
+  calendarWeekRow: {
+    flexDirection: "row",
+    marginBottom: 5,
+  },
+
+  calendarWeekDay: {
+    width: "14.2857%",
+    textAlign: "center",
+    color: "#A28D87",
+    fontSize: 11,
+    fontWeight: "800",
+    paddingVertical: 6,
+  },
+
+  calendarDaysGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+  },
+
+  calendarDayCell: {
+    width: "14.2857%",
+    height: 36,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 10,
+    marginVertical: 1,
+  },
+
+  calendarDayText: {
+    color: "#594640",
+    fontSize: 13,
+    fontWeight: "600",
+  },
+
+  calendarDaySelected: {
+    backgroundColor: "#7A263A",
+  },
+
+  calendarDaySelectedText: {
+    color: "#FFFFFF",
+    fontWeight: "900",
+  },
+
+  calendarToday: {
+    borderWidth: 1,
+    borderColor: "#C58B98",
+  },
+
+  calendarDayDisabled: {
+    opacity: 0.25,
+  },
+
+  calendarDayDisabledText: {
+    color: "#B8AAA5",
+  },
+
+  calendarSelectionHint: {
+    textAlign: "center",
+    color: "#9A8580",
+    fontSize: 11,
+    marginTop: 7,
+  },
+
+  openCalendarButton: {
+    marginTop: 12,
+    height: 42,
+    borderRadius: 12,
+    backgroundColor: "#FBF0ED",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  openCalendarButtonText: {
+    color: "#7A263A",
+    fontSize: 13,
+    fontWeight: "800",
+  },
+
+  customDateLabel: {
+    color: "#6F5A54",
+    fontSize: 13,
+    fontWeight: "700",
+    marginBottom: 6,
+    marginTop: 5,
+  },
+
+  customDateInput: {
+    height: 44,
+    borderWidth: 1,
+    borderColor: "#E8D8D3",
+    borderRadius: 11,
+    paddingHorizontal: 12,
+    color: "#4E1D29",
+    fontSize: 15,
+    backgroundColor: "#FFFCFB",
+  },
+
+  customDateError: {
+    color: "#C0392B",
+    fontSize: 12,
+    marginTop: 8,
+  },
+
+  customDateApplyButton: {
+    height: 46,
+    borderRadius: 12,
+    backgroundColor: "#7A263A",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 12,
+  },
+
+  customDateApplyButtonDisabled: {
+    opacity: 0.45,
+  },
+
+  customDateApplyText: {
+    color: "#FFFFFF",
+    fontSize: 14,
+    fontWeight: "800",
   },
 
   // =======================================================
@@ -3132,26 +3658,26 @@ heroInfoDivider: {
 
   overviewIconText: {
     color: "#7A263A",
-    fontSize: 17,
+    fontSize: 19,
     fontWeight: "800",
   },
 
   overviewTitle: {
     color: "#806E68",
-    fontSize: 12,
+    fontSize: 15,
     fontWeight: "600",
   },
 
   overviewValue: {
     color: "#4E1D29",
-    fontSize: 23,
+    fontSize: 26,
     fontWeight: "800",
     marginTop: 4,
   },
 
   overviewSubtitle: {
     color: "#A18D87",
-    fontSize: 11,
+    fontSize: 14,
     marginTop: 2,
   },
 
@@ -3192,7 +3718,7 @@ heroInfoDivider: {
 
   quickIconText: {
     color: "#7A263A",
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: "700",
   },
 
@@ -3204,12 +3730,12 @@ heroInfoDivider: {
   quickTitle: {
     color: "#4E1D29",
     fontWeight: "800",
-    fontSize: 13,
+    fontSize: 16,
   },
 
   quickSubtitle: {
     color: "#9B8780",
-    fontSize: 10,
+    fontSize: 14,
     marginTop: 3,
   },
 
@@ -3241,7 +3767,7 @@ heroInfoDivider: {
   avatarText: {
     color: "#7A263A",
     fontWeight: "800",
-    fontSize: 16,
+    fontSize: 18,
   },
 
   appointmentInfo: {
@@ -3252,13 +3778,13 @@ heroInfoDivider: {
 
   appointmentName: {
     color: "#4E1D29",
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: "800",
   },
 
   appointmentService: {
     color: "#96817A",
-    fontSize: 11,
+    fontSize: 14,
     marginTop: 4,
   },
 
@@ -3268,7 +3794,7 @@ heroInfoDivider: {
 
   appointmentTime: {
     color: "#5E4943",
-    fontSize: 11,
+    fontSize: 14,
     fontWeight: "700",
     marginBottom: 6,
   },
@@ -3286,7 +3812,7 @@ heroInfoDivider: {
 
   statusText: {
     color: "#367045",
-    fontSize: 8,
+    fontSize: 12,
     fontWeight: "900",
   },
 
@@ -3317,13 +3843,13 @@ heroInfoDivider: {
 
   followName: {
     color: "#4E1D29",
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: "800",
   },
 
   followText: {
     color: "#96817A",
-    fontSize: 11,
+    fontSize: 14,
     marginTop: 4,
   },
 
@@ -3336,7 +3862,7 @@ heroInfoDivider: {
 
   contactText: {
     color: "#7A263A",
-    fontSize: 10,
+    fontSize: 14,
     fontWeight: "800",
   },
 
@@ -3371,7 +3897,7 @@ heroInfoDivider: {
 
   activityIconText: {
     color: "#7A263A",
-    fontSize: 17,
+    fontSize: 19,
     fontWeight: "800",
   },
 
@@ -3383,19 +3909,19 @@ heroInfoDivider: {
 
   activityTitle: {
     color: "#4E1D29",
-    fontSize: 13,
+    fontSize: 16,
     fontWeight: "800",
   },
 
   activitySubtitle: {
     color: "#958079",
-    fontSize: 10,
+    fontSize: 14,
     marginTop: 4,
   },
 
   activityTime: {
     color: "#AA9790",
-    fontSize: 9,
+    fontSize: 13,
   },
 
   // =======================================================
@@ -3416,7 +3942,7 @@ heroInfoDivider: {
 
   loadingText: {
     color: "#8E7A74",
-    fontSize: 11,
+    fontSize: 14,
     marginTop: 8,
   },
 
@@ -3434,13 +3960,13 @@ heroInfoDivider: {
 
   emptyTitle: {
     color: "#604A44",
-    fontSize: 13,
+    fontSize: 16,
     fontWeight: "800",
   },
 
   emptySubtitle: {
     color: "#9C8982",
-    fontSize: 11,
+    fontSize: 14,
     marginTop: 5,
     textAlign: "center",
   },

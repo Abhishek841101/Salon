@@ -1007,7 +1007,7 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontSize: 24,
+    fontSize: 25,
     fontWeight: "800",
     color: "#321923",
     letterSpacing: -0.4,
@@ -1015,7 +1015,7 @@ const styles = StyleSheet.create({
 
   subtitle: {
     marginTop: 3,
-    fontSize: 12,
+    fontSize: 16,
     color: "#95868C",
   },
 
@@ -1030,7 +1030,7 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    fontSize: 14,
+    fontSize: 18,
     fontWeight: "800",
     color: "#40252E",
     marginBottom: 9,
@@ -1065,20 +1065,20 @@ const styles = StyleSheet.create({
   },
 
   selectedValue: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: "700",
     color: "#38232B",
   },
 
   placeholder: {
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: "600",
     color: "#A29499",
   },
 
   smallText: {
     marginTop: 3,
-    fontSize: 11,
+    fontSize: 14,
     color: "#9B8D92",
   },
 
@@ -1115,13 +1115,13 @@ const styles = StyleSheet.create({
   },
 
   avatarText: {
-    fontSize: 15,
+    fontSize: 18,
     fontWeight: "800",
     color: "#76253A",
   },
 
   dropdownTitle: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: "700",
     color: "#3D2930",
   },
@@ -1154,7 +1154,7 @@ const styles = StyleSheet.create({
   },
 
   timeText: {
-    fontSize: 11,
+    fontSize: 14,
     fontWeight: "700",
     color: "#65545B",
   },
@@ -1183,7 +1183,7 @@ const styles = StyleSheet.create({
   },
 
   servicePrice: {
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: "800",
     color: "#4A2933",
     marginHorizontal: 9,
@@ -1223,7 +1223,7 @@ const styles = StyleSheet.create({
   },
 
   selectedServiceName: {
-    fontSize: 13,
+    fontSize: 16,
     fontWeight: "700",
     color: "#40252E",
   },
@@ -1252,7 +1252,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 10,
     minHeight: 75,
-    fontSize: 13,
+    fontSize: 15,
     color: "#3D2930",
     paddingTop: 0,
   },
@@ -1273,14 +1273,14 @@ const styles = StyleSheet.create({
   },
 
   summaryTitle: {
-    fontSize: 15,
+    fontSize: 18,
     fontWeight: "800",
     color: "#3D252D",
   },
 
   summarySub: {
     marginTop: 4,
-    fontSize: 11,
+    fontSize: 14,
     color: "#96878D",
   },
 
@@ -1302,7 +1302,7 @@ const styles = StyleSheet.create({
   },
 
   confirmedText: {
-    fontSize: 8,
+    fontSize: 12,
     fontWeight: "900",
     color: "#318051",
   },
@@ -1320,13 +1320,13 @@ const styles = StyleSheet.create({
   },
 
   totalLabel: {
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: "700",
     color: "#76666C",
   },
 
   totalAmount: {
-    fontSize: 23,
+    fontSize: 26,
     fontWeight: "900",
     color: "#76253A",
   },
@@ -1360,14 +1360,14 @@ const styles = StyleSheet.create({
   createButtonText: {
     marginLeft: 8,
     color: "#FFFFFF",
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: "800",
   },
 
   bottomHint: {
     textAlign: "center",
     marginTop: 10,
-    fontSize: 10,
+    fontSize: 13,
     color: "#A29499",
   },
 
@@ -1386,7 +1386,7 @@ const styles = StyleSheet.create({
 
   loadingText: {
     marginLeft: 9,
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: "600",
     color: "#8D7B82",
   },

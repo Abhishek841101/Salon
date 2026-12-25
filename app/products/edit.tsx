@@ -1040,7 +1040,7 @@ const styles = StyleSheet.create({
   },
 
   eyebrow: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 2,
     color: COLORS.primary,
@@ -1054,7 +1054,7 @@ const styles = StyleSheet.create({
   },
 
   headerSubtitle: {
-    fontSize: 11,
+    fontSize: 15,
     color: COLORS.muted,
     marginTop: 4,
   },
@@ -1107,13 +1107,13 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    fontSize: 16,
+    fontSize: 23,
     fontWeight: "900",
     color: COLORS.text,
   },
 
   sectionSubtitle: {
-    fontSize: 11,
+    fontSize: 15,
     color: COLORS.muted,
     marginTop: 4,
     lineHeight: 16,
@@ -1124,7 +1124,7 @@ const styles = StyleSheet.create({
   },
 
   fieldLabel: {
-    fontSize: 12,
+    fontSize: 15,
     fontWeight: "800",
     color: COLORS.textSecondary,
     marginBottom: 8,
@@ -1143,7 +1143,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     backgroundColor: "#FFFCFB",
     color: COLORS.text,
-    fontSize: 14,
+    fontSize: 16,
   },
 
   multilineInput: {
@@ -1166,7 +1166,7 @@ const styles = StyleSheet.create({
   selectText: {
     flex: 1,
     color: COLORS.text,
-    fontSize: 14,
+    fontSize: 16,
   },
 
   selectPlaceholder: {
@@ -1198,7 +1198,7 @@ const styles = StyleSheet.create({
   },
 
   dropdownText: {
-    fontSize: 13,
+    fontSize: 16,
     color: COLORS.textSecondary,
   },
 
@@ -1229,13 +1229,13 @@ const styles = StyleSheet.create({
 
   stockInfoText: {
     flex: 1,
-    fontSize: 11,
+    fontSize: 14,
     lineHeight: 17,
     color: COLORS.textSecondary,
   },
 
   characterCount: {
-    fontSize: 10,
+    fontSize: 13,
     color: COLORS.muted,
     textAlign: "right",
     marginTop: -9,
@@ -1260,7 +1260,7 @@ const styles = StyleSheet.create({
   },
 
   cancelButtonText: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: "800",
     color: COLORS.textSecondary,
   },
@@ -1278,7 +1278,7 @@ const styles = StyleSheet.create({
   },
 
   saveButtonText: {
-    fontSize: 14,
+    fontSize: 17,
     fontWeight: "900",
     color: COLORS.white,
   },
@@ -1300,14 +1300,14 @@ const styles = StyleSheet.create({
   },
 
   loadingTitle: {
-    fontSize: 18,
+    fontSize: 21,
     fontWeight: "900",
     color: COLORS.text,
     marginTop: 17,
   },
 
   loadingSubtitle: {
-    fontSize: 12,
+    fontSize: 15,
     color: COLORS.muted,
     marginTop: 7,
     textAlign: "center",
@@ -1337,7 +1337,7 @@ const styles = StyleSheet.create({
   },
 
   primaryButtonText: {
-    fontSize: 13,
+    fontSize: 16,
     fontWeight: "800",
     color: COLORS.white,
   },
@@ -1348,7 +1348,7 @@ const styles = StyleSheet.create({
   },
 
   backText: {
-    fontSize: 13,
+    fontSize: 16,
     fontWeight: "800",
     color: COLORS.primary,
   },

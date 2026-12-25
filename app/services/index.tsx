@@ -11,7 +11,8 @@ import {
   Text,
   View,
 } from "react-native";
-
+import { Asset } from "expo-asset";
+import * as FileSystem from "expo-file-system/legacy";
 import { router, useFocusEffect } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -723,6 +724,57 @@ const handleBulkUpload = async () => {
     setUploading(false);
   }
 };
+const handleDownloadServiceSample = async () => {
+  try {
+    const asset = Asset.fromModule(
+      require("../../assets/salon_services_test.xlsx")
+    );
+
+    await asset.downloadAsync();
+
+    const sourceUri = asset.localUri || asset.uri;
+
+    if (!sourceUri) {
+      throw new Error("Service sample Excel file not found.");
+    }
+
+    const permission =
+      await FileSystem.StorageAccessFramework
+        .requestDirectoryPermissionsAsync();
+
+    if (!permission.granted) {
+      return;
+    }
+
+    const destinationUri =
+      await FileSystem.StorageAccessFramework.createFileAsync(
+        permission.directoryUri,
+        "salon_services_test.xlsx",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      );
+
+    const base64 = await FileSystem.readAsStringAsync(sourceUri, {
+      encoding: FileSystem.EncodingType.Base64,
+    });
+
+    await FileSystem.writeAsStringAsync(destinationUri, base64, {
+      encoding: FileSystem.EncodingType.Base64,
+    });
+
+    Alert.alert(
+      "Download Complete",
+      "Service sample Excel file saved successfully."
+    );
+  } catch (error: any) {
+    console.log("SERVICE SAMPLE DOWNLOAD ERROR:", error);
+
+    Alert.alert(
+      "Download Failed",
+      error?.message || "Unable to download service sample."
+    );
+  }
+};
+
   const groupedServices = useMemo(() => {
     const groups: Record<
       string,
@@ -1055,9 +1107,7 @@ const handleBulkUpload = async () => {
       >
         <View style={styles.header}>
           <View style={styles.headerLeft}>
-            <Text style={styles.eyebrow}>
-              SALON MANAGEMENT
-            </Text>
+            
 
             <Text style={styles.title}>
               Services
@@ -1073,6 +1123,13 @@ const handleBulkUpload = async () => {
           <View
             style={styles.headerActions}
           >
+            <Pressable
+  style={styles.importButton}
+  onPress={handleDownloadServiceSample}
+>
+  <Text style={styles.importIcon}>↓</Text>
+  <Text style={styles.importText}>Sample</Text>
+</Pressable>
             <Pressable
               style={[
                 styles.importButton,
@@ -1260,125 +1317,7 @@ const handleBulkUpload = async () => {
           }
         />
 
-        <View style={styles.bottomNav}>
-          <Pressable
-            style={styles.navItem}
-            onPress={() =>
-              router.push("/")
-            }
-          >
-            <View
-              style={styles.navIconBox}
-            >
-              <Text
-                style={styles.navIcon}
-              >
-                ⌂
-              </Text>
-            </View>
-
-            <Text
-              style={styles.navText}
-            >
-              Home
-            </Text>
-          </Pressable>
-
-          <Pressable
-            style={styles.navItem}
-            onPress={() =>
-              router.push("/clients")
-            }
-          >
-            <View
-              style={styles.navIconBox}
-            >
-              <Text
-                style={styles.navIcon}
-              >
-                ♙
-              </Text>
-            </View>
-
-            <Text
-              style={styles.navText}
-            >
-              Clients
-            </Text>
-          </Pressable>
-
-          <Pressable
-            style={styles.navItem}
-            onPress={() =>
-              router.push("/billing")
-            }
-          >
-            <View
-              style={styles.navIconBox}
-            >
-              <Text
-                style={styles.navIcon}
-              >
-                ▣
-              </Text>
-            </View>
-
-            <Text
-              style={styles.navText}
-            >
-              Billing
-            </Text>
-          </Pressable>
-
-          <Pressable
-            style={styles.navItem}
-            onPress={() =>
-              router.push("/services")
-            }
-          >
-            <View
-              style={[
-                styles.navIconBox,
-                styles.navIconBoxActive,
-              ]}
-            >
-              <Text
-                style={styles.navIconActive}
-              >
-                ✦
-              </Text>
-            </View>
-
-            <Text
-              style={styles.navActive}
-            >
-              Services
-            </Text>
-          </Pressable>
-
-          <Pressable
-            style={styles.navItem}
-            onPress={() =>
-              router.push("/profile")
-            }
-          >
-            <View
-              style={styles.navIconBox}
-            >
-              <Text
-                style={styles.navIcon}
-              >
-                ♙
-              </Text>
-            </View>
-
-            <Text
-              style={styles.navText}
-            >
-              Profile
-            </Text>
-          </Pressable>
-        </View>
+        
       </SafeAreaView>
     </View>
   );
@@ -1397,8 +1336,8 @@ const styles = StyleSheet.create({
   header: {
     minHeight: 94,
     paddingHorizontal: 18,
-    paddingTop: 13,
-    paddingBottom: 13,
+    paddingTop: 0,
+    paddingBottom: 10,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -1411,16 +1350,11 @@ const styles = StyleSheet.create({
     paddingRight: 8,
   },
 
-  eyebrow: {
-    color: "#A09195",
-    fontSize: 7,
-    fontWeight: "800",
-    letterSpacing: 1.5,
-  },
+ 
 
   title: {
     color: "#602032",
-    fontSize: 26,
+    fontSize: 28,
     fontWeight: "600",
     fontFamily: "serif",
     marginTop: 2,
@@ -1428,7 +1362,7 @@ const styles = StyleSheet.create({
 
   subtitle: {
     color: "#9B8E91",
-    fontSize: 9,
+    fontSize: 15,
     marginTop: 2,
   },
 
@@ -1452,13 +1386,13 @@ const styles = StyleSheet.create({
 
   importIcon: {
     color: "#70243A",
-    fontSize: 17,
+    fontSize: 19,
     fontWeight: "800",
   },
 
   importText: {
     color: "#70243A",
-    fontSize: 9,
+    fontSize: 14,
     fontWeight: "800",
   },
 
@@ -1480,13 +1414,13 @@ const styles = StyleSheet.create({
 
   addIcon: {
     color: "#FFFFFF",
-    fontSize: 20,
+    fontSize: 22,
     lineHeight: 20,
   },
 
   addText: {
     color: "#FFFFFF",
-    fontSize: 10,
+    fontSize: 15,
     fontWeight: "800",
   },
 
@@ -1521,7 +1455,7 @@ const styles = StyleSheet.create({
 
   summaryIcon: {
     color: "#76253A",
-    fontSize: 21,
+    fontSize: 23,
   },
 
   summaryInfo: {
@@ -1531,13 +1465,13 @@ const styles = StyleSheet.create({
 
   summaryNumber: {
     color: "#FFFFFF",
-    fontSize: 18,
+    fontSize: 22,
     fontWeight: "800",
   },
 
   summaryLabel: {
     color: "#EBD4D5",
-    fontSize: 8,
+    fontSize: 13,
     marginTop: 2,
   },
 
@@ -1557,14 +1491,14 @@ const styles = StyleSheet.create({
 
   sectionTitle: {
     color: "#33292C",
-    fontSize: 20,
+    fontSize: 23,
     fontFamily: "serif",
     fontWeight: "600",
   },
 
   sectionSubtitle: {
     color: "#9B8E91",
-    fontSize: 8,
+    fontSize: 14,
     marginTop: 3,
   },
 
@@ -1580,7 +1514,7 @@ const styles = StyleSheet.create({
 
   countText: {
     color: "#76253A",
-    fontSize: 8,
+    fontSize: 13,
     fontWeight: "800",
   },
 
@@ -1618,7 +1552,7 @@ const styles = StyleSheet.create({
 
   groupIcon: {
     color: "#76253A",
-    fontSize: 16,
+    fontSize: 18,
   },
 
   groupTitleBox: {
@@ -1629,13 +1563,13 @@ const styles = StyleSheet.create({
 
   groupTitle: {
     color: "#602032",
-    fontSize: 12,
+    fontSize: 17,
     fontWeight: "900",
   },
 
   groupSubtitle: {
     color: "#9A8C90",
-    fontSize: 8,
+    fontSize: 14,
     marginTop: 2,
   },
 
@@ -1652,7 +1586,7 @@ const styles = StyleSheet.create({
 
   groupCountText: {
     color: "#76253A",
-    fontSize: 8,
+    fontSize: 13,
     fontWeight: "900",
   },
 
@@ -1684,7 +1618,7 @@ const styles = StyleSheet.create({
 
   serviceIcon: {
     color: "#76253A",
-    fontSize: 22,
+    fontSize: 24,
   },
 
   serviceInfo: {
@@ -1695,13 +1629,13 @@ const styles = StyleSheet.create({
 
   serviceName: {
     color: "#342A2D",
-    fontSize: 12,
+    fontSize: 17,
     fontWeight: "800",
   },
 
   serviceCategory: {
     color: "#9A8C90",
-    fontSize: 8,
+    fontSize: 14,
     marginTop: 3,
   },
 
@@ -1713,12 +1647,12 @@ const styles = StyleSheet.create({
 
   durationIcon: {
     color: "#9C8E91",
-    fontSize: 10,
+    fontSize: 13,
   },
 
   durationText: {
     color: "#8E8084",
-    fontSize: 8,
+    fontSize: 14,
     marginLeft: 3,
   },
 
@@ -1742,7 +1676,7 @@ const styles = StyleSheet.create({
 
   activeText: {
     color: "#5C8864",
-    fontSize: 7,
+    fontSize: 12,
     fontWeight: "800",
   },
 
@@ -1754,7 +1688,7 @@ const styles = StyleSheet.create({
 
   price: {
     color: "#70243A",
-    fontSize: 12,
+    fontSize: 17,
     fontWeight: "900",
   },
 
@@ -1770,7 +1704,7 @@ const styles = StyleSheet.create({
 
   editButtonText: {
     color: "#76253A",
-    fontSize: 8,
+    fontSize: 14,
     fontWeight: "800",
   },
 
@@ -1783,7 +1717,7 @@ const styles = StyleSheet.create({
 
   loadingText: {
     color: "#8E8084",
-    fontSize: 10,
+    fontSize: 15,
     marginTop: 10,
   },
 
@@ -1810,19 +1744,19 @@ const styles = StyleSheet.create({
 
   emptyIcon: {
     color: "#76253A",
-    fontSize: 25,
+    fontSize: 28,
     fontWeight: "800",
   },
 
   emptyTitle: {
     color: "#342A2D",
-    fontSize: 16,
+    fontSize: 22,
     fontWeight: "800",
   },
 
   emptySubtitle: {
     color: "#9A8C90",
-    fontSize: 10,
+    fontSize: 15,
     textAlign: "center",
     marginTop: 7,
     lineHeight: 16,
@@ -1846,7 +1780,7 @@ const styles = StyleSheet.create({
 
   retryText: {
     color: "#FFFFFF",
-    fontSize: 10,
+    fontSize: 15,
     fontWeight: "800",
   },
 
@@ -1863,75 +1797,13 @@ const styles = StyleSheet.create({
 
   secondaryButtonText: {
     color: "#76253A",
-    fontSize: 10,
+    fontSize: 15,
     fontWeight: "800",
   },
 
-  bottomSpace: {
-    height: 90,
-  },
+ bottomSpace: {
+  height: 20,
+},
 
-  bottomNav: {
-    position: "absolute",
-    left: 15,
-    right: 15,
-    bottom: 10,
-    height: 68,
-    borderRadius: 25,
-    backgroundColor: "#FFFFFF",
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-around",
-    shadowColor: "#32141E",
-    shadowOffset: {
-      width: 0,
-      height: 5,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 15,
-    elevation: 8,
-  },
 
-  navItem: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
-  navIconBox: {
-    width: 28,
-    height: 28,
-    borderRadius: 9,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
-  navIconBoxActive: {
-    backgroundColor: "#76253A",
-  },
-
-  navIcon: {
-    color: "#9D9193",
-    fontSize: 17,
-    fontWeight: "700",
-  },
-
-  navIconActive: {
-    color: "#FFFFFF",
-    fontSize: 17,
-    fontWeight: "700",
-  },
-
-  navText: {
-    color: "#9D9193",
-    fontSize: 8,
-    marginTop: 3,
-  },
-
-  navActive: {
-    color: "#76253A",
-    fontSize: 8,
-    fontWeight: "700",
-    marginTop: 3,
-  },
 });

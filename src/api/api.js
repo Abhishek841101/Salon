@@ -28,7 +28,7 @@ export const apiRequest = async (
       requestHeaders.Authorization =
         `Bearer ${token}`;
     }
-
+console.log("API TOKEN EXISTS:", !!token);
     const url = `${API_URL}${endpoint}`;
 
     console.log("API REQUEST:", method, url);

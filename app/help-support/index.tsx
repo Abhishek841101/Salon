@@ -101,7 +101,7 @@ export default function HelpSupportScreen() {
 
           <View style={styles.headerCenter}>
             <Text style={styles.headerSmall}>
-              COZ`E SALON
+              COZEE
             </Text>
 
             <Text style={styles.headerTitle}>
@@ -335,7 +335,7 @@ export default function HelpSupportScreen() {
           {/* FOOTER */}
 
           <Text style={styles.footer}>
-            COZ`E SALON • WE'RE HERE FOR YOU
+            COZEE • WE'RE HERE FOR YOU
           </Text>
 
           <View style={styles.bottomSpace} />
@@ -389,14 +389,14 @@ const styles = StyleSheet.create({
 
   headerSmall: {
     color: "#A18E94",
-    fontSize: 7,
+    fontSize: 11,
     fontWeight: "900",
     letterSpacing: 2,
   },
 
   headerTitle: {
     color: "#30272A",
-    fontSize: 20,
+    fontSize: 25,
     fontWeight: "700",
     marginTop: 3,
   },
@@ -434,20 +434,20 @@ const styles = StyleSheet.create({
 
   supportIconText: {
     color: "#FFFFFF",
-    fontSize: 28,
+    fontSize: 30,
     fontWeight: "800",
   },
 
   heroTitle: {
     color: "#FFFFFF",
-    fontSize: 25,
+    fontSize: 28,
     fontWeight: "700",
     marginTop: 15,
   },
 
   heroDescription: {
     color: "#E9D9DD",
-    fontSize: 11,
+    fontSize: 15,
     lineHeight: 17,
     textAlign: "center",
     marginTop: 8,
@@ -469,14 +469,14 @@ const styles = StyleSheet.create({
 
   searchIcon: {
     color: "#70253B",
-    fontSize: 22,
+    fontSize: 24,
     marginRight: 9,
   },
 
   searchInput: {
     flex: 1,
     color: "#30272A",
-    fontSize: 12,
+    fontSize: 16,
     paddingVertical: 0,
   },
 
@@ -484,7 +484,7 @@ const styles = StyleSheet.create({
 
   sectionTitle: {
     color: "#9B8A90",
-    fontSize: 7,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 1.5,
     marginTop: 23,
@@ -521,14 +521,14 @@ const styles = StyleSheet.create({
 
   questionIconText: {
     color: "#70253B",
-    fontSize: 15,
+    fontSize: 17,
     fontWeight: "800",
   },
 
   questionText: {
     flex: 1,
     color: "#3C3236",
-    fontSize: 10,
+    fontSize: 15,
     fontWeight: "700",
     marginLeft: 11,
     lineHeight: 15,
@@ -536,7 +536,7 @@ const styles = StyleSheet.create({
 
   faqArrow: {
     color: "#A99A9F",
-    fontSize: 23,
+    fontSize: 25,
     marginRight: 5,
   },
 
@@ -555,7 +555,7 @@ const styles = StyleSheet.create({
 
   answerText: {
     color: "#817276",
-    fontSize: 9,
+    fontSize: 14,
     lineHeight: 16,
   },
 
@@ -566,13 +566,13 @@ const styles = StyleSheet.create({
 
   emptyTitle: {
     color: "#3C3236",
-    fontSize: 12,
+    fontSize: 18,
     fontWeight: "800",
   },
 
   emptyText: {
     color: "#9B8A90",
-    fontSize: 9,
+    fontSize: 14,
     marginTop: 5,
   },
 
@@ -605,7 +605,7 @@ const styles = StyleSheet.create({
 
   contactIconText: {
     color: "#70253B",
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: "800",
   },
 
@@ -616,19 +616,19 @@ const styles = StyleSheet.create({
 
   contactTitle: {
     color: "#3C3236",
-    fontSize: 11,
+    fontSize: 16,
     fontWeight: "800",
   },
 
   contactSubtitle: {
     color: "#A09297",
-    fontSize: 7.5,
+    fontSize: 14,
     marginTop: 3,
   },
 
   contactArrow: {
     color: "#A99A9F",
-    fontSize: 23,
+    fontSize: 25,
     marginRight: 5,
   },
 
@@ -662,7 +662,7 @@ const styles = StyleSheet.create({
 
   clockText: {
     color: "#70253B",
-    fontSize: 21,
+    fontSize: 23,
   },
 
   hoursContent: {
@@ -671,19 +671,19 @@ const styles = StyleSheet.create({
 
   hoursTitle: {
     color: "#70253B",
-    fontSize: 11,
+    fontSize: 16,
     fontWeight: "800",
   },
 
   hoursText: {
     color: "#8C797F",
-    fontSize: 8,
+    fontSize: 14,
     marginTop: 3,
   },
 
   hoursTime: {
     color: "#6D5A60",
-    fontSize: 8,
+    fontSize: 14,
     fontWeight: "700",
     marginTop: 2,
   },
@@ -692,7 +692,7 @@ const styles = StyleSheet.create({
 
   footer: {
     color: "#B1A4A8",
-    fontSize: 6,
+    fontSize: 12,
     fontWeight: "800",
     letterSpacing: 1,
     textAlign: "center",

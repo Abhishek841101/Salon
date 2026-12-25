@@ -344,10 +344,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  headerTitle: { fontSize: 18, fontWeight: "800", color: COLORS.text },
-  headerSubtitle: { fontSize: 12, color: COLORS.muted, marginTop: 3 },
+  headerTitle: { fontSize: 25, fontWeight: "800", color: COLORS.text },
+  headerSubtitle: { fontSize: 15, color: COLORS.muted, marginTop: 3 },
   content: { padding: 16, paddingBottom: 36 },
-  sectionTitle: { fontSize: 16, fontWeight: "800", color: COLORS.text },
+  sectionTitle: { fontSize: 22, fontWeight: "800", color: COLORS.text },
   periodRow: { flexDirection: "row", gap: 8, paddingVertical: 14 },
   periodButton: {
     paddingHorizontal: 14,
@@ -358,7 +358,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
   },
   periodSelected: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
-  periodText: { color: COLORS.text, fontSize: 12, fontWeight: "700" },
+  periodText: { color: COLORS.text, fontSize: 15, fontWeight: "700" },
   periodTextSelected: { color: "#FFFFFF" },
   totalCard: {
     backgroundColor: COLORS.primary,
@@ -375,7 +375,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginBottom: 18,
   },
-  totalLabel: { color: "#F7DDE4", fontSize: 13, fontWeight: "600" },
+  totalLabel: { color: "#F7DDE4", fontSize: 16, fontWeight: "600" },
   totalAmount: {
     color: "#FFFFFF",
     fontSize: 32,
@@ -390,8 +390,8 @@ const styles = StyleSheet.create({
     borderTopColor: "#FFFFFF35",
   },
   statBox: { flex: 1, gap: 5 },
-  statValue: { color: "#FFFFFF", fontSize: 19, fontWeight: "800" },
-  statLabel: { color: "#F7DDE4", fontSize: 12 },
+  statValue: { color: "#FFFFFF", fontSize: 22, fontWeight: "800" },
+  statLabel: { color: "#F7DDE4", fontSize: 14 },
   statDivider: { width: 1, backgroundColor: "#FFFFFF35", marginHorizontal: 18 },
   sectionHeader: {
     flexDirection: "row",
@@ -408,7 +408,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  sectionSubtitle: { color: COLORS.muted, fontSize: 12, marginTop: 4 },
+  sectionSubtitle: { color: COLORS.muted, fontSize: 15, marginTop: 4 },
   itemCard: {
     backgroundColor: COLORS.card,
     padding: 14,
@@ -427,9 +427,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   numberText: { color: COLORS.primary, fontWeight: "800" },
-  itemTitle: { fontSize: 14, fontWeight: "800", color: COLORS.text },
-  itemSubtitle: { color: COLORS.muted, fontSize: 11, marginTop: 5 },
-  itemAmount: { color: COLORS.success, fontSize: 14, fontWeight: "800" },
+  itemTitle: { fontSize: 17, fontWeight: "800", color: COLORS.text },
+  itemSubtitle: { color: COLORS.muted, fontSize: 14, marginTop: 5 },
+  itemAmount: { color: COLORS.success, fontSize: 17, fontWeight: "800" },
   staffCard: {
     backgroundColor: COLORS.card,
     borderRadius: 18,
@@ -447,8 +447,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  staffName: { fontSize: 15, fontWeight: "800", color: COLORS.text },
-  staffAmount: { fontSize: 16, fontWeight: "900", color: COLORS.success },
+  staffName: { fontSize: 18, fontWeight: "800", color: COLORS.text },
+  staffAmount: { fontSize: 18, fontWeight: "900", color: COLORS.success },
   separator: {
     height: 1,
     backgroundColor: COLORS.border,
@@ -460,8 +460,8 @@ const styles = StyleSheet.create({
     paddingVertical: 9,
     gap: 10,
   },
-  serviceName: { fontSize: 13, fontWeight: "700", color: COLORS.text },
-  serviceAmount: { fontSize: 13, fontWeight: "800", color: COLORS.text },
+  serviceName: { fontSize: 16, fontWeight: "700", color: COLORS.text },
+  serviceAmount: { fontSize: 16, fontWeight: "800", color: COLORS.text },
   emptyText: {
     color: COLORS.muted,
     textAlign: "center",
@@ -470,7 +470,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
   },
   center: { alignItems: "center", justifyContent: "center", padding: 40, gap: 12 },
-  muted: { color: COLORS.muted, fontSize: 13 },
+  muted: { color: COLORS.muted, fontSize: 15 },
   errorCard: {
     backgroundColor: COLORS.card,
     padding: 22,
@@ -479,7 +479,7 @@ const styles = StyleSheet.create({
     gap: 12,
     marginTop: 12,
   },
-  errorText: { color: COLORS.danger, textAlign: "center", fontSize: 13 },
+  errorText: { color: COLORS.danger, textAlign: "center", fontSize: 15 },
   retryButton: {
     backgroundColor: COLORS.primary,
     paddingHorizontal: 22,
@@ -489,7 +489,7 @@ const styles = StyleSheet.create({
   retryText: { color: "#FFFFFF", fontWeight: "800" },
   footerNote: {
     color: COLORS.muted,
-    fontSize: 11,
+    fontSize: 14,
     lineHeight: 17,
     marginTop: 14,
   },

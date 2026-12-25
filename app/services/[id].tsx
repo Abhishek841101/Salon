@@ -877,14 +877,14 @@ const styles = StyleSheet.create({
   loadingTitle: {
     marginTop: 18,
     color: "#3A2C31",
-    fontSize: 19,
+    fontSize: 21,
     fontWeight: "800",
   },
 
   loadingText: {
     marginTop: 6,
     color: "#938487",
-    fontSize: 12,
+    fontSize: 15,
   },
 
   errorIcon: {
@@ -898,21 +898,21 @@ const styles = StyleSheet.create({
 
   errorIconText: {
     color: "#A94442",
-    fontSize: 28,
+    fontSize: 30,
     fontWeight: "900",
   },
 
   errorTitle: {
     marginTop: 18,
     color: "#3A2C31",
-    fontSize: 20,
+    fontSize: 24,
     fontWeight: "800",
   },
 
   errorText: {
     marginTop: 8,
     color: "#8E8084",
-    fontSize: 12,
+    fontSize: 15,
     textAlign: "center",
     lineHeight: 18,
   },
@@ -930,7 +930,7 @@ const styles = StyleSheet.create({
 
   retryText: {
     color: "#FFFFFF",
-    fontSize: 12,
+    fontSize: 16,
     fontWeight: "900",
   },
 
@@ -941,7 +941,7 @@ const styles = StyleSheet.create({
 
   backText: {
     color: "#70253B",
-    fontSize: 12,
+    fontSize: 15,
     fontWeight: "800",
   },
 
@@ -978,7 +978,7 @@ const styles = StyleSheet.create({
 
   placeholderText: {
     color: "#70253B",
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: "800",
     textAlign: "center",
   },
@@ -1040,7 +1040,7 @@ const styles = StyleSheet.create({
 
   favoriteIcon: {
     color: "#70253B",
-    fontSize: 26,
+    fontSize: 28,
   },
 
   categoryBadge: {
@@ -1059,7 +1059,7 @@ const styles = StyleSheet.create({
 
   categoryText: {
     color: "#70253B",
-    fontSize: 8,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 1.5,
   },
@@ -1082,7 +1082,7 @@ const styles = StyleSheet.create({
 
   tagline: {
     color: "#9A8C90",
-    fontSize: 8,
+    fontSize: 12,
     fontWeight: "800",
     letterSpacing: 1.8,
     marginTop: 5,
@@ -1127,20 +1127,20 @@ const styles = StyleSheet.create({
 
   infoIcon: {
     color: "#74263C",
-    fontSize: 15,
+    fontSize: 17,
     fontWeight: "900",
   },
 
   infoLabel: {
     color: "#A09296",
-    fontSize: 7,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 1.2,
   },
 
   infoValue: {
     color: "#352B2E",
-    fontSize: 15,
+    fontSize: 17,
     fontWeight: "900",
     marginTop: 2,
   },
@@ -1168,7 +1168,7 @@ const styles = StyleSheet.create({
 
   statusText: {
     color: "#817478",
-    fontSize: 10,
+    fontSize: 14,
     fontWeight: "600",
   },
 
@@ -1188,7 +1188,7 @@ const styles = StyleSheet.create({
 
   sectionEyebrow: {
     color: "#A77B85",
-    fontSize: 7,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 1.7,
     marginBottom: 3,
@@ -1196,7 +1196,7 @@ const styles = StyleSheet.create({
 
   sectionTitle: {
     color: "#332A2D",
-    fontSize: 21,
+    fontSize: 23,
     fontWeight: "600",
   },
 
@@ -1210,7 +1210,7 @@ const styles = StyleSheet.create({
 
   description: {
     color: "#817478",
-    fontSize: 11,
+    fontSize: 15,
     lineHeight: 19,
     marginTop: 10,
   },
@@ -1245,13 +1245,13 @@ const styles = StyleSheet.create({
 
   check: {
     color: "#72263C",
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: "900",
   },
 
   includedText: {
     color: "#514649",
-    fontSize: 10,
+    fontSize: 14,
     lineHeight: 14,
     fontWeight: "600",
     flex: 1,
@@ -1291,13 +1291,13 @@ const styles = StyleSheet.create({
 
   experienceTitle: {
     color: "#643144",
-    fontSize: 12,
+    fontSize: 16,
     fontWeight: "900",
   },
 
   experienceText: {
     color: "#806F74",
-    fontSize: 9,
+    fontSize: 14,
     lineHeight: 15,
     marginTop: 4,
   },
@@ -1335,13 +1335,13 @@ const styles = StyleSheet.create({
 
   noteTitle: {
     color: "#443639",
-    fontSize: 11,
+    fontSize: 15,
     fontWeight: "800",
   },
 
   noteText: {
     color: "#978A8E",
-    fontSize: 9,
+    fontSize: 14,
     lineHeight: 14,
     marginTop: 3,
   },
@@ -1384,14 +1384,14 @@ const styles = StyleSheet.create({
 
   totalLabel: {
     color: "#A09295",
-    fontSize: 6.5,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 1.2,
   },
 
   totalPrice: {
     color: "#72263C",
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: "900",
     marginTop: 2,
   },
@@ -1422,7 +1422,7 @@ const styles = StyleSheet.create({
 
   bookButtonText: {
     color: "#FFFFFF",
-    fontSize: 10,
+    fontSize: 15,
     fontWeight: "900",
   },
 

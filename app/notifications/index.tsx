@@ -168,8 +168,8 @@ const NotificationsScreen = () => {
 
     const message =
       notification.type === "birthday"
-        ? `Hello ${client.name}, GLOW Salon wishes you a very Happy Birthday!`
-        : `Hello ${client.name},  GLOW Salon wishes you a very Happy Anniversary!`;
+        ? `Hello ${client.name},COZEE  wishes you a very Happy Birthday!`
+        : `Hello ${client.name},  COZEE  wishes you a very Happy Anniversary!`;
 
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
       message
@@ -713,14 +713,14 @@ const styles = StyleSheet.create({
   },
 
   headerTitle: {
-    fontSize: 21,
+    fontSize: 25,
     fontWeight: "800",
     color: DARK,
   },
 
   headerSubtitle: {
     marginTop: 3,
-    fontSize: 12,
+    fontSize: 15,
     color: MUTED,
   },
 
@@ -751,7 +751,7 @@ const styles = StyleSheet.create({
 
   badgeText: {
     color: WHITE,
-    fontSize: 9,
+    fontSize: 12,
     fontWeight: "800",
   },
 
@@ -770,7 +770,7 @@ const styles = StyleSheet.create({
   errorText: {
     flex: 1,
     color: "#C62828",
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: "500",
   },
 
@@ -781,7 +781,7 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    fontSize: 18,
+    fontSize: 21,
     fontWeight: "800",
     color: DARK,
   },
@@ -794,7 +794,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: "#F2DCE1",
     color: MAROON,
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: "800",
     textAlign: "center",
     textAlignVertical: "center",
@@ -844,7 +844,7 @@ const styles = StyleSheet.create({
   },
 
   notificationTitle: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: "800",
     color: DARK,
   },
@@ -860,7 +860,7 @@ const styles = StyleSheet.create({
 
   eventBadgeText: {
     color: MAROON,
-    fontSize: 10,
+    fontSize: 13,
     fontWeight: "700",
   },
 
@@ -879,7 +879,7 @@ const styles = StyleSheet.create({
   },
 
   clientName: {
-    fontSize: 17,
+    fontSize: 19,
     fontWeight: "800",
     color: DARK,
   },
@@ -887,7 +887,7 @@ const styles = StyleSheet.create({
   notificationMessage: {
     marginTop: 5,
     color: "#555555",
-    fontSize: 13,
+    fontSize: 15,
     lineHeight: 20,
   },
 
@@ -900,7 +900,7 @@ const styles = StyleSheet.create({
 
   dateText: {
     color: MUTED,
-    fontSize: 12,
+    fontSize: 14,
   },
 
   actions: {
@@ -922,7 +922,7 @@ const styles = StyleSheet.create({
 
   whatsappText: {
     color: WHITE,
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: "700",
   },
 
@@ -939,7 +939,7 @@ const styles = StyleSheet.create({
 
   callText: {
     color: DARK,
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: "700",
   },
 
@@ -958,7 +958,7 @@ const styles = StyleSheet.create({
 
   markReadText: {
     color: MAROON,
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: "700",
   },
 
@@ -979,7 +979,7 @@ const styles = StyleSheet.create({
   },
 
   emptyTitle: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: "800",
     color: DARK,
     textAlign: "center",
@@ -988,7 +988,7 @@ const styles = StyleSheet.create({
   emptyText: {
     marginTop: 8,
     color: MUTED,
-    fontSize: 13,
+    fontSize: 15,
     lineHeight: 20,
     textAlign: "center",
   },
@@ -1002,6 +1002,6 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 10,
     color: MUTED,
-    fontSize: 13,
+    fontSize: 15,
   },
 });

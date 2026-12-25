@@ -1,17 +1,58 @@
+
+// {
+//   "expo": {
+//     "name": "COZEE",
+//     "slug": "Salon",
+//     "version": "1.0.1",
+//     "orientation": "portrait",
+//     "icon": "./assets/images/logo.png",
+//     "userInterfaceStyle": "light",
+//     "ios": {
+//       "supportsTablet": true
+//     },
+//     "android": {
+//       "versionCode": 4,
+//       "adaptiveIcon": {
+//         "backgroundColor": "#FFFFFF",
+//         "foregroundImage": "./assets/images/logo.png",
+//         "monochromeImage": "./assets/images/logo.png"
+//       },
+//       "predictiveBackGestureEnabled": false,
+//       "package": "com.abhi8411.Salon"
+//     },
+//     "web": {
+//       "favicon": "./assets/favicon.png"
+//     },
+//     "plugins": [
+//       "expo-image",
+//       "expo-router",
+//       "expo-sharing",
+//       "expo-asset"
+//     ],
+//     "extra": {
+//       "router": {},
+//       "eas": {
+//         "projectId": "9888897e-ef2f-46b2-9215-07a3a26791b0"
+//       }
+//     }
+//   }
+// }
+
+
+
 {
   "expo": {
-    "name": "Salon",
+    "name": "COZEE",
     "slug": "Salon",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/images/logo.png",
     "userInterfaceStyle": "light",
-
     "ios": {
       "supportsTablet": true
     },
-
     "android": {
+      "versionCode": 4,
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/images/logo.png",
@@ -20,17 +61,17 @@
       "predictiveBackGestureEnabled": false,
       "package": "com.abhi8411.Salon"
     },
-
     "web": {
+      "bundler": "metro",
+      "output": "static",
       "favicon": "./assets/favicon.png"
     },
-
     "plugins": [
       "expo-image",
       "expo-router",
-      "expo-sharing"
+      "expo-sharing",
+      "expo-asset"
     ],
-
     "extra": {
       "router": {},
       "eas": {

@@ -1058,14 +1058,14 @@ const styles = StyleSheet.create({
 
   eyebrow: {
     color: "#A09195",
-    fontSize: 7,
+    fontSize: 12,
     fontWeight: "800",
     letterSpacing: 1.4,
   },
 
   title: {
     color: "#602032",
-    fontSize: 24,
+    fontSize: 25,
     fontWeight: "600",
     fontFamily: "serif",
     marginTop: 2,
@@ -1073,7 +1073,7 @@ const styles = StyleSheet.create({
 
   subtitle: {
     color: "#9B8E91",
-    fontSize: 9,
+    fontSize: 15,
     marginTop: 2,
   },
 
@@ -1101,7 +1101,7 @@ const styles = StyleSheet.create({
 
   label: {
     color: "#6F6266",
-    fontSize: 8,
+    fontSize: 14,
     fontWeight: "900",
     letterSpacing: 0.8,
     marginBottom: 7,
@@ -1113,7 +1113,7 @@ const styles = StyleSheet.create({
 
   helperText: {
     color: "#A19498",
-    fontSize: 8,
+    fontSize: 14,
     marginTop: 5,
     lineHeight: 12,
   },
@@ -1126,7 +1126,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
     paddingHorizontal: 14,
     color: "#342A2D",
-    fontSize: 12,
+    fontSize: 16,
   },
 
   inputWithIcon: {
@@ -1142,7 +1142,7 @@ const styles = StyleSheet.create({
 
   rupee: {
     color: "#70243A",
-    fontSize: 15,
+    fontSize: 18,
     fontWeight: "800",
     marginRight: 7,
   },
@@ -1152,12 +1152,12 @@ const styles = StyleSheet.create({
     minHeight: 48,
     padding: 0,
     color: "#342A2D",
-    fontSize: 12,
+    fontSize: 16,
   },
 
   unit: {
     color: "#8F8185",
-    fontSize: 9,
+    fontSize: 14,
     fontWeight: "700",
   },
 
@@ -1169,7 +1169,7 @@ const styles = StyleSheet.create({
 
   characterCount: {
     color: "#AA9C9F",
-    fontSize: 8,
+    fontSize: 13,
     textAlign: "right",
     marginTop: 4,
   },
@@ -1207,19 +1207,19 @@ const styles = StyleSheet.create({
 
   imagePickerIconText: {
     color: "#70243A",
-    fontSize: 27,
+    fontSize: 29,
     fontWeight: "300",
   },
 
   imagePickerTitle: {
     color: "#4C3D41",
-    fontSize: 11,
+    fontSize: 16,
     fontWeight: "800",
   },
 
   imagePickerSubtitle: {
     color: "#A19498",
-    fontSize: 8,
+    fontSize: 14,
     marginTop: 4,
   },
 
@@ -1258,7 +1258,7 @@ const styles = StyleSheet.create({
 
   changeImageText: {
     color: "#70243A",
-    fontSize: 9,
+    fontSize: 15,
     fontWeight: "800",
   },
 
@@ -1271,7 +1271,7 @@ const styles = StyleSheet.create({
 
   removeImageText: {
     color: "#FFFFFF",
-    fontSize: 9,
+    fontSize: 15,
     fontWeight: "800",
   },
 
@@ -1310,7 +1310,7 @@ const styles = StyleSheet.create({
 
   previewIconText: {
     color: "#76253A",
-    fontSize: 21,
+    fontSize: 23,
   },
 
   previewInfo: {
@@ -1321,7 +1321,7 @@ const styles = StyleSheet.create({
 
   previewGroup: {
     color: "#70243A",
-    fontSize: 7,
+    fontSize: 12,
     fontWeight: "900",
     textTransform: "uppercase",
     letterSpacing: 0.6,
@@ -1330,25 +1330,25 @@ const styles = StyleSheet.create({
 
   previewTitle: {
     color: "#342A2D",
-    fontSize: 11,
+    fontSize: 16,
     fontWeight: "800",
   },
 
   previewCategory: {
     color: "#9A8C90",
-    fontSize: 8,
+    fontSize: 14,
     marginTop: 3,
   },
 
   previewDuration: {
     color: "#8E8084",
-    fontSize: 8,
+    fontSize: 14,
     marginTop: 5,
   },
 
   previewPrice: {
     color: "#70243A",
-    fontSize: 13,
+    fontSize: 17,
     fontWeight: "900",
     marginLeft: 8,
   },
@@ -1378,13 +1378,13 @@ const styles = StyleSheet.create({
 
   submitIcon: {
     color: "#FFFFFF",
-    fontSize: 21,
+    fontSize: 23,
     lineHeight: 21,
   },
 
   submitButtonText: {
     color: "#FFFFFF",
-    fontSize: 11,
+    fontSize: 17,
     fontWeight: "900",
   },
 
@@ -1398,7 +1398,7 @@ const styles = StyleSheet.create({
 
   cancelText: {
     color: "#8C7E82",
-    fontSize: 10,
+    fontSize: 16,
     fontWeight: "700",
   },
 

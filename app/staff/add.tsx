@@ -855,7 +855,7 @@ const styles = StyleSheet.create({
 
   eyebrow: {
     color: "#9A6B78",
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 1.5,
   },
@@ -868,7 +868,7 @@ const styles = StyleSheet.create({
 
   subtitle: {
     color: "#8C7D84",
-    fontSize: 11,
+    fontSize: 15,
     marginTop: 2,
   },
 
@@ -899,13 +899,13 @@ const styles = StyleSheet.create({
 
   profileTitle: {
     color: "#FFFFFF",
-    fontSize: 19,
+    fontSize: 22,
     fontWeight: "900",
   },
 
   profileSubtitle: {
     color: "#F5DCE4",
-    fontSize: 12,
+    fontSize: 15,
     marginTop: 4,
   },
 
@@ -920,14 +920,14 @@ const styles = StyleSheet.create({
 
   sectionTitle: {
     color: "#3D2930",
-    fontSize: 16,
+    fontSize: 22,
     fontWeight: "900",
     marginBottom: 13,
   },
 
   label: {
     color: "#75636A",
-    fontSize: 10,
+    fontSize: 14,
     fontWeight: "900",
     marginBottom: 6,
     marginTop: 5,
@@ -941,7 +941,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#FCFAF9",
     paddingHorizontal: 14,
     color: "#3B2930",
-    fontSize: 14,
+    fontSize: 16,
     marginBottom: 8,
   },
 
@@ -984,13 +984,13 @@ const styles = StyleSheet.create({
   infoTitle: {
     color: "#7E243A",
     fontWeight: "900",
-    fontSize: 12,
+    fontSize: 16,
     marginBottom: 6,
   },
 
   infoText: {
     color: "#806F76",
-    fontSize: 11,
+    fontSize: 14,
     marginTop: 3,
   },
 
@@ -1018,12 +1018,12 @@ const styles = StyleSheet.create({
   statusTitle: {
     color: "#44333A",
     fontWeight: "900",
-    fontSize: 13,
+    fontSize: 16,
   },
 
   statusSub: {
     color: "#918188",
-    fontSize: 10,
+    fontSize: 14,
     marginTop: 3,
   },
 
@@ -1035,7 +1035,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#FCFAF9",
     padding: 13,
     color: "#3B2930",
-    fontSize: 13,
+    fontSize: 16,
   },
 
   saveButton: {
@@ -1052,7 +1052,7 @@ const styles = StyleSheet.create({
 
   saveText: {
     color: "#FFFFFF",
-    fontSize: 15,
+    fontSize: 17,
     fontWeight: "900",
   },
 

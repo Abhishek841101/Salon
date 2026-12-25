@@ -18,7 +18,7 @@ import { StatusBar } from "expo-status-bar";
 const MAROON = "#70253B";
 
 export default function PersonalDetailsScreen() {
-  const [name, setName] = useState("COZ`E Guest");
+  const [name, setName] = useState("COZEE Guest");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
 
@@ -158,7 +158,7 @@ export default function PersonalDetailsScreen() {
 
               <View style={styles.headerCenter}>
                 <Text style={styles.brand}>
-                  COZ`E SALON
+                  COZEE
                 </Text>
 
                 <Text style={styles.headerTitle}>
@@ -611,7 +611,7 @@ const styles = StyleSheet.create({
 
   backIcon: {
     color: MAROON,
-    fontSize: 32,
+    fontSize: 34,
     lineHeight: 35,
     marginTop: -5,
   },
@@ -626,14 +626,14 @@ const styles = StyleSheet.create({
 
   brand: {
     color: "#A18E94",
-    fontSize: 7,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 2,
   },
 
   headerTitle: {
     color: "#30272A",
-    fontSize: 20,
+    fontSize: 25,
     fontFamily: "serif",
     fontWeight: "600",
     marginTop: 2,
@@ -648,14 +648,14 @@ const styles = StyleSheet.create({
 
   eyebrow: {
     color: "#A07983",
-    fontSize: 7,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 1.8,
   },
 
   pageTitle: {
     color: "#31282B",
-    fontSize: 29,
+    fontSize: 31,
     fontFamily: "serif",
     fontWeight: "600",
     marginTop: 5,
@@ -663,7 +663,7 @@ const styles = StyleSheet.create({
 
   pageSubtitle: {
     color: "#93868A",
-    fontSize: 10,
+    fontSize: 15,
     lineHeight: 16,
     marginTop: 5,
     maxWidth: 350,
@@ -689,7 +689,7 @@ const styles = StyleSheet.create({
 
   avatarText: {
     color: "#FFFFFF",
-    fontSize: 36,
+    fontSize: 38,
     fontFamily: "serif",
     fontWeight: "700",
   },
@@ -702,7 +702,7 @@ const styles = StyleSheet.create({
 
   photoButtonText: {
     color: MAROON,
-    fontSize: 8,
+    fontSize: 14,
     fontWeight: "900",
   },
 
@@ -710,7 +710,7 @@ const styles = StyleSheet.create({
 
   sectionTitle: {
     color: "#9B8A90",
-    fontSize: 7,
+    fontSize: 13,
     fontWeight: "900",
     letterSpacing: 1.6,
     marginTop: 20,
@@ -742,7 +742,7 @@ const styles = StyleSheet.create({
 
   inputLabel: {
     color: "#A09297",
-    fontSize: 6.5,
+    fontSize: 14,
     fontWeight: "900",
     letterSpacing: 1.2,
     marginBottom: 7,
@@ -754,7 +754,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#FAF5F3",
     paddingHorizontal: 13,
     color: "#423438",
-    fontSize: 10,
+    fontSize: 16,
     fontWeight: "600",
     borderWidth: 1,
     borderColor: "#F0E8E5",
@@ -781,7 +781,7 @@ const styles = StyleSheet.create({
 
   dateText: {
     color: "#423438",
-    fontSize: 10,
+    fontSize: 16,
     fontWeight: "600",
   },
 
@@ -800,7 +800,7 @@ const styles = StyleSheet.create({
 
   calendarIcon: {
     color: MAROON,
-    fontSize: 14,
+    fontSize: 17,
   },
 
   doneDateButton: {
@@ -814,7 +814,7 @@ const styles = StyleSheet.create({
 
   doneDateText: {
     color: MAROON,
-    fontSize: 9,
+    fontSize: 14,
     fontWeight: "900",
   },
 
@@ -822,7 +822,7 @@ const styles = StyleSheet.create({
 
   preferenceTitle: {
     color: "#403337",
-    fontSize: 11,
+    fontSize: 16,
     fontWeight: "800",
     marginBottom: 4,
   },
@@ -871,7 +871,7 @@ const styles = StyleSheet.create({
 
   genderText: {
     color: "#8E7F84",
-    fontSize: 9,
+    fontSize: 15,
     fontWeight: "700",
   },
 
@@ -883,7 +883,7 @@ const styles = StyleSheet.create({
 
   preferenceSubtitle: {
     color: "#9B8E92",
-    fontSize: 8,
+    fontSize: 14,
     marginTop: 1,
   },
 
@@ -914,14 +914,14 @@ const styles = StyleSheet.create({
 
   check: {
     color: "#FFFFFF",
-    fontSize: 10,
+    fontSize: 13,
     fontWeight: "900",
     marginRight: 5,
   },
 
   chipText: {
     color: "#8E7F84",
-    fontSize: 8,
+    fontSize: 15,
     fontWeight: "800",
   },
 
@@ -949,7 +949,7 @@ const styles = StyleSheet.create({
 
   saveText: {
     color: "#FFFFFF",
-    fontSize: 10,
+    fontSize: 17,
     fontWeight: "900",
   },
 
@@ -964,12 +964,12 @@ const styles = StyleSheet.create({
 
   arrow: {
     color: "#FFFFFF",
-    fontSize: 19,
+    fontSize: 21,
   },
 
   privateText: {
     color: "#A79A9E",
-    fontSize: 7,
+    fontSize: 13,
     lineHeight: 12,
     textAlign: "center",
     marginTop: 13,

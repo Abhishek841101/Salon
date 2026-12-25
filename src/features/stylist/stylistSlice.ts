@@ -2560,7 +2560,8 @@ const stylistsSlice =
 
               const attendance =
                 action.payload?.attendance;
-
+const salary =
+  action.payload?.salary;
               if (attendance) {
                 state.attendanceSummary = {
                   totalDays:
@@ -2598,20 +2599,20 @@ const stylistsSlice =
                       attendance.totalOvertimeHours
                     ),
 
-                  basicSalaryEarned:
-                    toNumber(
-                      attendance.basicSalaryEarned
-                    ),
+                 basicSalaryEarned:
+  toNumber(
+    salary?.basicSalaryEarned
+  ),
 
-                  overtimeSalary:
-                    toNumber(
-                      attendance.overtimeSalary
-                    ),
+overtimeSalary:
+  toNumber(
+    salary?.overtimeSalary
+  ),
 
-                  totalSalaryEarned:
-                    toNumber(
-                      attendance.totalSalaryEarned
-                    ),
+totalSalaryEarned:
+  toNumber(
+    salary?.totalSalaryEarned
+  ),
                 };
               } else {
                 state.attendanceSummary =

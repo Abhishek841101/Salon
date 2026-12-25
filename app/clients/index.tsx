@@ -21,7 +21,10 @@ import {
   clearClientError,
   bulkImportClients,
 } from "../../src/features/clients/clientsSlice";
-import { File } from "expo-file-system";
+import { Asset } from "expo-asset";
+import * as Sharing from "expo-sharing";
+
+import * as FileSystem from "expo-file-system/legacy";
 // import { router } from "expo-router";
 type Client = {
   _id: string;
@@ -214,6 +217,89 @@ export default function ClientsScreen() {
       setBulkImporting(false);
     }
   };
+  
+// const handleDownloadSample = async () => {
+//   try {
+//     const asset = Asset.fromModule(
+//       require("../../assets/clients_bulk_upload_sample.xlsx")
+//     );
+
+//     await asset.downloadAsync();
+
+//     const uri = asset.localUri || asset.uri;
+
+//     if (!uri) {
+//       throw new Error("Sample Excel file not found.");
+//     }
+
+//     await Sharing.shareAsync(uri, {
+//       mimeType:
+//         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+//       dialogTitle: "View or Save Clients Sample Excel",
+//     });
+//   } catch (error: any) {
+//      console.log("SAMPLE EXCEL ERROR:", error);
+
+//     Alert.alert(
+//       "Unable to open sample",
+//       error?.message || "Please try again."
+//     );
+//   }
+// };
+
+
+const handleDownloadSample = async () => {
+  try {
+    const asset = Asset.fromModule(
+      require("../../assets/clients_bulk_upload_sample.xlsx")
+    );
+
+    await asset.downloadAsync();
+
+    const sourceUri = asset.localUri || asset.uri;
+
+    if (!sourceUri) {
+      throw new Error("Sample Excel file not found.");
+    }
+
+    const permission =
+      await FileSystem.StorageAccessFramework
+        .requestDirectoryPermissionsAsync();
+
+    if (!permission.granted) {
+      return;
+    }
+
+    const fileUri =
+      await FileSystem.StorageAccessFramework
+        .createFileAsync(
+          permission.directoryUri,
+          "clients_bulk_upload_sample.xlsx",
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        );
+
+    const base64 = await FileSystem.readAsStringAsync(
+      sourceUri,
+      { encoding: FileSystem.EncodingType.Base64 }
+    );
+
+    await FileSystem.writeAsStringAsync(fileUri, base64, {
+      encoding: FileSystem.EncodingType.Base64,
+    });
+
+    Alert.alert(
+      "Download Complete",
+      "Sample Excel file successfully saved."
+    );
+  } catch (error: any) {
+    console.log("SAMPLE EXCEL DOWNLOAD ERROR:", error);
+
+    Alert.alert(
+      "Download Failed",
+      error?.message || "Unable to save sample Excel."
+    );
+  }
+};
 
   useEffect(() => {
     if (!error) return;
@@ -412,6 +498,20 @@ export default function ClientsScreen() {
           </View>
         </View>
 
+<Pressable
+  onPress={handleDownloadSample}
+  style={styles.importButton}
+>
+  <Ionicons
+    name="download-outline"
+    size={12}
+    color="#A93650"
+  />
+  <Text style={styles.importButtonText}>
+    Download
+  </Text>
+</Pressable>
+
         <View style={styles.headerActions}>
           <Pressable
             onPress={handleBulkImport}
@@ -569,7 +669,7 @@ const styles = StyleSheet.create({
   },
 
   heading: {
-    fontSize: 30,
+    fontSize: 28,
     fontWeight: "800",
     color: "#351B23",
     letterSpacing: -0.7,
@@ -590,7 +690,7 @@ const styles = StyleSheet.create({
   },
 
   subHeading: {
-    fontSize: 13,
+    fontSize: 16,
     color: "#94747C",
     fontWeight: "500",
   },
@@ -616,7 +716,7 @@ const styles = StyleSheet.create({
 
   importButtonText: {
     color: "#A93650",
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: "800",
   },
 
@@ -655,7 +755,7 @@ const styles = StyleSheet.create({
 
   addButtonText: {
     color: "#FFFFFF",
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: "800",
   },
 
@@ -687,7 +787,7 @@ const styles = StyleSheet.create({
     height: "100%",
     marginLeft: 9,
     color: "#351B23",
-    fontSize: 14,
+    fontSize: 16,
   },
 
   clearSearchButton: {
@@ -772,7 +872,7 @@ const styles = StyleSheet.create({
 
   avatarText: {
     color: "#8E2F48",
-    fontSize: 17,
+    fontSize: 19,
     fontWeight: "800",
   },
 
@@ -790,7 +890,7 @@ const styles = StyleSheet.create({
 
   clientName: {
     color: "#351B23",
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: "750",
     flex: 1,
   },
@@ -805,19 +905,19 @@ const styles = StyleSheet.create({
 
   phone: {
     color: "#70545C",
-    fontSize: 13,
+    fontSize: 15,
     flexShrink: 1,
   },
 
   email: {
     color: "#967B82",
-    fontSize: 12,
+    fontSize: 14,
     flexShrink: 1,
   },
 
   address: {
     color: "#967B82",
-    fontSize: 12,
+    fontSize: 14,
     flexShrink: 1,
   },
 
@@ -861,7 +961,7 @@ const styles = StyleSheet.create({
   },
 
   statusText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: "800",
   },
 
@@ -892,14 +992,14 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 14,
     color: "#70545C",
-    fontSize: 15,
+    fontSize: 17,
     fontWeight: "700",
   },
 
   loadingSubText: {
     marginTop: 4,
     color: "#B49BA2",
-    fontSize: 12,
+    fontSize: 14,
   },
 
   // EMPTY STATE
@@ -921,7 +1021,7 @@ const styles = StyleSheet.create({
   },
 
   emptyTitle: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: "800",
     color: "#351B23",
     textAlign: "center",
@@ -930,7 +1030,7 @@ const styles = StyleSheet.create({
   emptyText: {
     marginTop: 8,
     color: "#967B82",
-    fontSize: 13,
+    fontSize: 15,
     lineHeight: 20,
     textAlign: "center",
   },
@@ -957,7 +1057,7 @@ const styles = StyleSheet.create({
   emptyButtonText: {
     color: "#FFFFFF",
     fontWeight: "800",
-    fontSize: 13,
+    fontSize: 15,
   },
 
   // PAGINATION
@@ -989,7 +1089,7 @@ const styles = StyleSheet.create({
 
   paginationText: {
     color: "#896D75",
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: "700",
   },
 });

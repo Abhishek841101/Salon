@@ -578,7 +578,7 @@ const styles = StyleSheet.create({
 
   categoryText: {
     color: "#70253B",
-    fontSize: 8,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 1.5,
   },
@@ -602,7 +602,7 @@ const styles = StyleSheet.create({
 
   tagline: {
     color: "#9A8C90",
-    fontSize: 8,
+    fontSize: 12,
     fontWeight: "800",
     letterSpacing: 1.8,
     marginTop: 5,
@@ -657,14 +657,14 @@ const styles = StyleSheet.create({
 
   infoLabel: {
     color: "#A09296",
-    fontSize: 7,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 1.2,
   },
 
   infoValue: {
     color: "#352B2E",
-    fontSize: 15,
+    fontSize: 17,
     fontWeight: "900",
     marginTop: 2,
   },
@@ -692,7 +692,7 @@ const styles = StyleSheet.create({
 
   sectionEyebrow: {
     color: "#A77B85",
-    fontSize: 7,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 1.7,
     marginBottom: 3,
@@ -700,7 +700,7 @@ const styles = StyleSheet.create({
 
   sectionTitle: {
     color: "#332A2D",
-    fontSize: 21,
+    fontSize: 23,
     fontFamily: "serif",
     fontWeight: "600",
   },
@@ -715,7 +715,7 @@ const styles = StyleSheet.create({
 
   description: {
     color: "#817478",
-    fontSize: 11,
+    fontSize: 15,
     lineHeight: 19,
     marginTop: 10,
   },
@@ -750,13 +750,13 @@ const styles = StyleSheet.create({
 
   check: {
     color: "#72263C",
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: "900",
   },
 
   includedText: {
     color: "#514649",
-    fontSize: 10,
+    fontSize: 14,
     lineHeight: 14,
     fontWeight: "600",
     flex: 1,
@@ -796,13 +796,13 @@ const styles = StyleSheet.create({
 
   experienceTitle: {
     color: "#643144",
-    fontSize: 12,
+    fontSize: 16,
     fontWeight: "900",
   },
 
   experienceText: {
     color: "#806F74",
-    fontSize: 9,
+    fontSize: 14,
     lineHeight: 15,
     marginTop: 4,
   },
@@ -840,13 +840,13 @@ const styles = StyleSheet.create({
 
   noteTitle: {
     color: "#443639",
-    fontSize: 11,
+    fontSize: 15,
     fontWeight: "800",
   },
 
   noteText: {
     color: "#978A8E",
-    fontSize: 9,
+    fontSize: 14,
     lineHeight: 14,
     marginTop: 3,
   },
@@ -893,14 +893,14 @@ const styles = StyleSheet.create({
 
   totalLabel: {
     color: "#A09295",
-    fontSize: 6.5,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 1.2,
   },
 
   totalPrice: {
     color: "#72263C",
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: "900",
     marginTop: 2,
   },
@@ -927,7 +927,7 @@ const styles = StyleSheet.create({
 
   bookButtonText: {
     color: "#FFFFFF",
-    fontSize: 10,
+    fontSize: 15,
     fontWeight: "900",
   },
 

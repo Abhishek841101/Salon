@@ -820,7 +820,7 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 12,
     color: "#817478",
-    fontSize: 12,
+    fontSize: 15,
   },
 
   header: {
@@ -852,7 +852,7 @@ const styles = StyleSheet.create({
   },
 
   eyebrow: {
-    fontSize: 8,
+    fontSize: 12,
     fontWeight: "800",
     letterSpacing: 1.8,
     color: "#A17B61",
@@ -877,7 +877,7 @@ const styles = StyleSheet.create({
 
   countText: {
     color: "#FFF",
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: "800",
   },
 
@@ -903,7 +903,7 @@ const styles = StyleSheet.create({
     flex: 1,
     height: "100%",
     color: "#30282B",
-    fontSize: 12,
+    fontSize: 16,
   },
 
   filterRow: {
@@ -929,7 +929,7 @@ const styles = StyleSheet.create({
   },
 
   filterText: {
-    fontSize: 11,
+    fontSize: 14,
     fontWeight: "700",
     color: "#706368",
   },
@@ -939,7 +939,7 @@ const styles = StyleSheet.create({
   },
 
   filterCount: {
-    fontSize: 9,
+    fontSize: 12,
     fontWeight: "800",
     color: "#A29699",
   },
@@ -954,13 +954,13 @@ const styles = StyleSheet.create({
   },
 
   resultTitle: {
-    fontSize: 16,
+    fontSize: 19,
     fontWeight: "800",
     color: "#30282B",
   },
 
   resultSubtitle: {
-    fontSize: 10,
+    fontSize: 14,
     color: "#988B8F",
     marginTop: 3,
   },
@@ -994,7 +994,7 @@ const styles = StyleSheet.create({
 
   avatarText: {
     color: "#70243A",
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: "800",
   },
 
@@ -1005,13 +1005,13 @@ const styles = StyleSheet.create({
   },
 
   salonName: {
-    fontSize: 15,
+    fontSize: 18,
     fontWeight: "800",
     color: "#30282B",
   },
 
   owner: {
-    fontSize: 10,
+    fontSize: 14,
     color: "#918488",
     marginTop: 4,
   },
@@ -1032,7 +1032,7 @@ const styles = StyleSheet.create({
   },
 
   statusText: {
-    fontSize: 8,
+    fontSize: 12,
     fontWeight: "900",
   },
 
@@ -1048,7 +1048,7 @@ const styles = StyleSheet.create({
 
   contactText: {
     flex: 1,
-    fontSize: 9,
+    fontSize: 14,
     color: "#7D7075",
   },
 
@@ -1066,21 +1066,21 @@ const styles = StyleSheet.create({
   },
 
   smallLabel: {
-    fontSize: 7,
+    fontSize: 12,
     fontWeight: "800",
     letterSpacing: 1,
     color: "#A3979A",
   },
 
   planName: {
-    fontSize: 15,
+    fontSize: 18,
     fontWeight: "800",
     color: "#70243A",
     marginTop: 3,
   },
 
   amount: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: "800",
     color: "#30282B",
   },
@@ -1092,12 +1092,12 @@ const styles = StyleSheet.create({
   },
 
   dateLabel: {
-    fontSize: 8,
+    fontSize: 12,
     color: "#A09598",
   },
 
   dateValue: {
-    fontSize: 10,
+    fontSize: 14,
     fontWeight: "700",
     color: "#51464A",
     marginTop: 3,
@@ -1108,13 +1108,13 @@ const styles = StyleSheet.create({
   },
 
   remainingNumber: {
-    fontSize: 14,
+    fontSize: 17,
     fontWeight: "900",
     color: "#24884B",
   },
 
   remainingLabel: {
-    fontSize: 7,
+    fontSize: 12,
     color: "#8C7F83",
     marginTop: 1,
   },
@@ -1140,18 +1140,18 @@ const styles = StyleSheet.create({
   },
 
   trialText: {
-    fontSize: 9,
+    fontSize: 14,
     color: "#8B7D72",
   },
 
   trialRemaining: {
-    fontSize: 9,
+    fontSize: 14,
     fontWeight: "800",
     color: "#A36A00",
   },
 
   expiredText: {
-    fontSize: 9,
+    fontSize: 14,
     color: "#B23A3A",
     marginTop: 10,
     fontWeight: "600",
@@ -1165,7 +1165,7 @@ const styles = StyleSheet.create({
   },
 
   viewText: {
-    fontSize: 10,
+    fontSize: 15,
     fontWeight: "700",
     color: "#70243A",
   },
@@ -1194,14 +1194,14 @@ const styles = StyleSheet.create({
 
   emptyTitle: {
     marginTop: 14,
-    fontSize: 16,
+    fontSize: 22,
     fontWeight: "800",
     color: "#30282B",
   },
 
   emptyText: {
     marginTop: 5,
-    fontSize: 10,
+    fontSize: 15,
     color: "#96898D",
   },
 

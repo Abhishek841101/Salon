@@ -2391,7 +2391,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     color: COLORS.textDark,
 
-    fontSize: 22,
+    fontSize: 25,
 
     fontWeight: "800",
   },
@@ -2399,7 +2399,7 @@ const styles = StyleSheet.create({
   headerSubtitle: {
     color: COLORS.textMuted,
 
-    fontSize: 12,
+    fontSize: 16,
 
     marginTop: 2,
   },
@@ -2426,7 +2426,7 @@ const styles = StyleSheet.create({
   addButtonText: {
     color: COLORS.white,
 
-    fontSize: 14,
+    fontSize: 16,
 
     fontWeight: "800",
   },
@@ -2466,7 +2466,7 @@ const styles = StyleSheet.create({
   periodButtonText: {
     color: COLORS.textDark,
 
-    fontSize: 13,
+    fontSize: 15,
 
     fontWeight: "700",
   },
@@ -2515,7 +2515,7 @@ const styles = StyleSheet.create({
   periodOptionText: {
     color: COLORS.text,
 
-    fontSize: 13,
+    fontSize: 15,
 
     fontWeight: "600",
   },
@@ -2583,7 +2583,7 @@ const styles = StyleSheet.create({
   summaryLabel: {
     color: COLORS.textMuted,
 
-    fontSize: 12,
+    fontSize: 14,
 
     fontWeight: "600",
   },
@@ -2592,7 +2592,7 @@ const styles = StyleSheet.create({
     color:
       "rgba(255,255,255,0.82)",
 
-    fontSize: 12,
+    fontSize: 14,
 
     fontWeight: "600",
   },
@@ -2600,7 +2600,7 @@ const styles = StyleSheet.create({
   summaryValue: {
     color: COLORS.textDark,
 
-    fontSize: 19,
+    fontSize: 22,
 
     fontWeight: "800",
 
@@ -2610,7 +2610,7 @@ const styles = StyleSheet.create({
   summaryValuePrimary: {
     color: COLORS.white,
 
-    fontSize: 20,
+    fontSize: 23,
 
     fontWeight: "800",
 
@@ -2620,7 +2620,7 @@ const styles = StyleSheet.create({
   summarySmall: {
     color: COLORS.textLight,
 
-    fontSize: 10,
+    fontSize: 13,
 
     marginTop: 3,
   },
@@ -2629,7 +2629,7 @@ const styles = StyleSheet.create({
     color:
       "rgba(255,255,255,0.65)",
 
-    fontSize: 10,
+    fontSize: 13,
 
     marginTop: 3,
   },
@@ -2668,7 +2668,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     color: COLORS.textDark,
 
-    fontSize: 16,
+    fontSize: 23,
 
     fontWeight: "800",
   },
@@ -2676,7 +2676,7 @@ const styles = StyleSheet.create({
   sectionSubtitle: {
     color: COLORS.textMuted,
 
-    fontSize: 11,
+    fontSize: 15,
 
     marginTop: 2,
   },
@@ -2726,7 +2726,7 @@ const styles = StyleSheet.create({
   categoryName: {
     color: COLORS.text,
 
-    fontSize: 12,
+    fontSize: 15,
 
     fontWeight: "700",
 
@@ -2762,7 +2762,7 @@ const styles = StyleSheet.create({
   categoryAmount: {
     color: COLORS.textDark,
 
-    fontSize: 12,
+    fontSize: 15,
 
     fontWeight: "800",
   },
@@ -2770,7 +2770,7 @@ const styles = StyleSheet.create({
   categoryPercentage: {
     color: COLORS.textMuted,
 
-    fontSize: 10,
+    fontSize: 13,
 
     marginTop: 2,
   },
@@ -2806,7 +2806,7 @@ const styles = StyleSheet.create({
 
     color: COLORS.text,
 
-    fontSize: 13,
+    fontSize: 16,
 
     paddingVertical: 8,
 
@@ -2842,7 +2842,7 @@ const styles = StyleSheet.create({
   errorText: {
     color: COLORS.danger,
 
-    fontSize: 12,
+    fontSize: 15,
 
     fontWeight: "600",
 
@@ -2869,7 +2869,7 @@ const styles = StyleSheet.create({
   listTitle: {
     color: COLORS.textDark,
 
-    fontSize: 16,
+    fontSize: 23,
 
     fontWeight: "800",
   },
@@ -2877,7 +2877,7 @@ const styles = StyleSheet.create({
   listSubtitle: {
     color: COLORS.textMuted,
 
-    fontSize: 11,
+    fontSize: 15,
 
     marginTop: 2,
   },
@@ -2962,7 +2962,7 @@ const styles = StyleSheet.create({
   expenseTitle: {
     color: COLORS.textDark,
 
-    fontSize: 13,
+    fontSize: 16,
 
     fontWeight: "800",
   },
@@ -2970,7 +2970,7 @@ const styles = StyleSheet.create({
   expenseCategory: {
     color: COLORS.primary,
 
-    fontSize: 10,
+    fontSize: 14,
 
     fontWeight: "700",
 
@@ -2990,7 +2990,7 @@ const styles = StyleSheet.create({
   expenseMetaText: {
     color: COLORS.textMuted,
 
-    fontSize: 9,
+    fontSize: 13,
 
     marginLeft: 3,
 
@@ -3019,7 +3019,7 @@ const styles = StyleSheet.create({
   expenseAmount: {
     color: COLORS.textDark,
 
-    fontSize: 14,
+    fontSize: 17,
 
     fontWeight: "800",
   },
@@ -3035,7 +3035,7 @@ const styles = StyleSheet.create({
   },
 
   statusText: {
-    fontSize: 9,
+    fontSize: 13,
 
     fontWeight: "800",
   },
@@ -3107,7 +3107,7 @@ const styles = StyleSheet.create({
   emptyTitle: {
     color: COLORS.textDark,
 
-    fontSize: 16,
+    fontSize: 22,
 
     fontWeight: "800",
   },
@@ -3115,7 +3115,7 @@ const styles = StyleSheet.create({
   emptyText: {
     color: COLORS.textMuted,
 
-    fontSize: 12,
+    fontSize: 15,
 
     textAlign: "center",
 
@@ -3148,7 +3148,7 @@ const styles = StyleSheet.create({
   emptyButtonText: {
     color: COLORS.white,
 
-    fontSize: 12,
+    fontSize: 16,
 
     fontWeight: "800",
   },
@@ -3200,7 +3200,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     color: COLORS.textDark,
 
-    fontSize: 19,
+    fontSize: 25,
 
     fontWeight: "800",
   },
@@ -3208,7 +3208,7 @@ const styles = StyleSheet.create({
   modalSubtitle: {
     color: COLORS.textMuted,
 
-    fontSize: 11,
+    fontSize: 15,
 
     marginTop: 2,
   },
@@ -3244,7 +3244,7 @@ const styles = StyleSheet.create({
   fieldLabel: {
     color: COLORS.textDark,
 
-    fontSize: 12,
+    fontSize: 15,
 
     fontWeight: "800",
 
@@ -3278,7 +3278,7 @@ const styles = StyleSheet.create({
 
     color: COLORS.text,
 
-    fontSize: 13,
+    fontSize: 16,
 
     marginLeft: 8,
 
@@ -3288,7 +3288,7 @@ const styles = StyleSheet.create({
   rupeeSymbol: {
     color: COLORS.primary,
 
-    fontSize: 18,
+    fontSize: 20,
 
     fontWeight: "800",
   },
@@ -3327,7 +3327,7 @@ const styles = StyleSheet.create({
   selectText: {
     color: COLORS.text,
 
-    fontSize: 13,
+    fontSize: 16,
 
     fontWeight: "600",
 
@@ -3370,7 +3370,7 @@ const styles = StyleSheet.create({
   dropdownText: {
     color: COLORS.text,
 
-    fontSize: 12,
+    fontSize: 15,
 
     fontWeight: "600",
 
@@ -3440,7 +3440,7 @@ const styles = StyleSheet.create({
   statusOptionText: {
     color: COLORS.textDark,
 
-    fontSize: 12,
+    fontSize: 15,
 
     fontWeight: "700",
   },
@@ -3479,7 +3479,7 @@ const styles = StyleSheet.create({
   saveButtonText: {
     color: COLORS.white,
 
-    fontSize: 14,
+    fontSize: 17,
 
     fontWeight: "800",
   },
@@ -3524,7 +3524,7 @@ const styles = StyleSheet.create({
   loadingText: {
     color: COLORS.textDark,
 
-    fontSize: 12,
+    fontSize: 15,
 
     fontWeight: "700",
 

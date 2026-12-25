@@ -1681,13 +1681,13 @@ const styles = StyleSheet.create({
 
   title: {
     color: COLORS.text,
-    fontSize: 24,
+    fontSize: 25,
     fontWeight: "800",
   },
 
   subtitle: {
     color: COLORS.textMuted,
-    fontSize: 13,
+    fontSize: 16,
     marginTop: 3,
   },
 
@@ -1703,7 +1703,7 @@ const styles = StyleSheet.create({
 
   filterLabel: {
     color: COLORS.textMuted,
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: "800",
     marginBottom: 7,
   },
@@ -1732,7 +1732,7 @@ const styles = StyleSheet.create({
 
   periodText: {
     color: COLORS.textDark,
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: "700",
   },
 
@@ -1768,7 +1768,7 @@ const styles = StyleSheet.create({
 
   dropText: {
     color: COLORS.textDark,
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: "600",
   },
 
@@ -1792,7 +1792,7 @@ const styles = StyleSheet.create({
   errorText: {
     flex: 1,
     color: COLORS.danger,
-    fontSize: 12,
+    fontSize: 15,
     fontWeight: "600",
     marginLeft: 8,
   },
@@ -1805,20 +1805,20 @@ const styles = StyleSheet.create({
 
   loadingText: {
     color: COLORS.textMuted,
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: "600",
     marginTop: 10,
   },
 
   sectionTitle: {
     color: COLORS.text,
-    fontSize: 19,
+    fontSize: 23,
     fontWeight: "800",
   },
 
   sectionSub: {
     color: COLORS.textMuted,
-    fontSize: 12,
+    fontSize: 15,
     marginTop: 3,
     marginBottom: 12,
   },
@@ -1853,19 +1853,19 @@ const styles = StyleSheet.create({
 
   smallLabel: {
     color: COLORS.textMuted,
-    fontSize: 12,
+    fontSize: 15,
     fontWeight: "700",
   },
 
   summaryValue: {
-    fontSize: 20,
+    fontSize: 23,
     fontWeight: "900",
     marginTop: 5,
   },
 
   muted: {
     color: COLORS.textLight,
-    fontSize: 10.5,
+    fontSize: 14,
     marginTop: 5,
   },
 
@@ -1899,13 +1899,13 @@ const styles = StyleSheet.create({
 
   cardTitle: {
     color: COLORS.text,
-    fontSize: 16,
+    fontSize: 21,
     fontWeight: "800",
   },
 
   cardSub: {
     color: COLORS.textMuted,
-    fontSize: 10.5,
+    fontSize: 14,
     marginTop: 2,
   },
 
@@ -1936,12 +1936,12 @@ const styles = StyleSheet.create({
 
   rowLabel: {
     color: COLORS.textDark,
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: "600",
   },
 
   rowValue: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: "800",
   },
 
@@ -1964,7 +1964,7 @@ const styles = StyleSheet.create({
 
   total: {
     color: COLORS.success,
-    fontSize: 19,
+    fontSize: 22,
     fontWeight: "900",
     marginBottom: 8,
   },
@@ -1989,14 +1989,14 @@ const styles = StyleSheet.create({
 
   breakText: {
     color: COLORS.textDark,
-    fontSize: 11.5,
+    fontSize: 14,
     fontWeight: "600",
     flexShrink: 1,
   },
 
   breakValue: {
     color: COLORS.textDark,
-    fontSize: 11.5,
+    fontSize: 14,
     fontWeight: "800",
     marginLeft: 5,
   },
@@ -2026,19 +2026,19 @@ const styles = StyleSheet.create({
 
   profitTitle: {
     color: COLORS.text,
-    fontSize: 16,
+    fontSize: 20,
     fontWeight: "900",
   },
 
   profitSub: {
     color: COLORS.textMuted,
-    fontSize: 10.5,
+    fontSize: 14,
     marginTop: 3,
   },
 
   profit: {
     color: COLORS.success,
-    fontSize: 19,
+    fontSize: 22,
     fontWeight: "900",
   },
 
@@ -2066,13 +2066,13 @@ const styles = StyleSheet.create({
 
   emptyTitle: {
     color: COLORS.textDark,
-    fontSize: 14,
+    fontSize: 18,
     fontWeight: "800",
   },
 
   emptyText: {
     color: COLORS.textMuted,
-    fontSize: 11,
+    fontSize: 14,
     marginTop: 4,
     textAlign: "center",
   },
@@ -2092,7 +2092,7 @@ const styles = StyleSheet.create({
 
   expenseButtonText: {
     color: COLORS.white,
-    fontSize: 12,
+    fontSize: 16,
     fontWeight: "800",
     marginLeft: 6,
   },
@@ -2127,19 +2127,19 @@ const styles = StyleSheet.create({
 
   expenseTitle: {
     color: COLORS.textDark,
-    fontSize: 13,
+    fontSize: 16,
     fontWeight: "700",
   },
 
   expenseCategory: {
     color: COLORS.textMuted,
-    fontSize: 10.5,
+    fontSize: 14,
     marginTop: 2,
   },
 
   expenseAmount: {
     color: COLORS.danger,
-    fontSize: 13,
+    fontSize: 16,
     fontWeight: "900",
     marginLeft: 8,
   },
@@ -2153,7 +2153,7 @@ const styles = StyleSheet.create({
 
   noteText: {
     color: COLORS.textMuted,
-    fontSize: 11,
+    fontSize: 14,
     marginLeft: 6,
     textAlign: "center",
     flex: 1,

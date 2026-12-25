@@ -806,14 +806,14 @@ const styles = StyleSheet.create({
   },
 
   headerTitle: {
-    fontSize: 21,
+    fontSize: 25,
     fontWeight: "800",
     color: COLORS.text,
   },
 
   headerSubtitle: {
     marginTop: 2,
-    fontSize: 12,
+    fontSize: 15,
     color: COLORS.muted,
   },
 
@@ -864,14 +864,14 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    fontSize: 16,
+    fontSize: 23,
     fontWeight: "800",
     color: COLORS.text,
   },
 
   sectionSubtitle: {
     marginTop: 2,
-    fontSize: 10,
+    fontSize: 15,
     color: COLORS.muted,
   },
 
@@ -888,14 +888,14 @@ const styles = StyleSheet.create({
   },
 
   label: {
-    fontSize: 12,
+    fontSize: 15,
     fontWeight: "700",
     color: COLORS.textSecondary,
     marginBottom: 7,
   },
 
   helperText: {
-    fontSize: 10,
+    fontSize: 14,
     color: COLORS.muted,
     marginBottom: 6,
   },
@@ -914,7 +914,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     marginLeft: 9,
-    fontSize: 14,
+    fontSize: 16,
     color: COLORS.text,
     paddingVertical: 10,
   },
@@ -922,7 +922,7 @@ const styles = StyleSheet.create({
   selectText: {
     flex: 1,
     marginLeft: 9,
-    fontSize: 14,
+    fontSize: 16,
     color: COLORS.text,
     fontWeight: "500",
   },
@@ -933,7 +933,7 @@ const styles = StyleSheet.create({
   },
 
   rupee: {
-    fontSize: 17,
+    fontSize: 20,
     fontWeight: "800",
     color: COLORS.primary,
   },
@@ -945,7 +945,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
     padding: 13,
-    fontSize: 14,
+    fontSize: 16,
     color: COLORS.text,
   },
 
@@ -977,7 +977,7 @@ const styles = StyleSheet.create({
   },
 
   dropdownText: {
-    fontSize: 13,
+    fontSize: 16,
     color: COLORS.textSecondary,
     fontWeight: "600",
   },
@@ -987,7 +987,8 @@ const styles = StyleSheet.create({
   // ==========================================================
 
   createButton: {
-    height: 54,
+    height: 58,
+    
     borderRadius: 15,
     backgroundColor: COLORS.primary,
     flexDirection: "row",
@@ -1016,7 +1017,7 @@ const styles = StyleSheet.create({
 
   createButtonText: {
     color: COLORS.white,
-    fontSize: 15,
+    fontSize: 17,
     fontWeight: "800",
   },
 });

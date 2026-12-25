@@ -132,7 +132,7 @@ export default function ProfileScreen() {
 
             <View style={styles.headerCenter}>
               <Text style={styles.brand}>
-                COZ`E SALON
+                COZEE
               </Text>
 
               <Text style={styles.title}>
@@ -173,7 +173,7 @@ export default function ProfileScreen() {
                 </Text>
 
                 <Text style={styles.name}>
-                  COZ`E Guest
+                  COZEE Guest
                 </Text>
 
                 <Text style={styles.email}>
@@ -312,97 +312,8 @@ export default function ProfileScreen() {
             />
           </View>
 
-          {/* =================================================
-              PREFERENCES
-          ================================================= */}
-
-          <Text style={styles.sectionTitle}>
-            PREFERENCES
-          </Text>
-
-          <View style={styles.menuCard}>
-            <MenuItem
-              icon="♧"
-              title="Notifications"
-              subtitle="Manage appointment updates"
-              rightText="ON"
-              onPress={() => {}}
-            />
-
-            <View style={styles.menuDivider} />
-
-            <MenuItem
-              icon="◐"
-              title="Language"
-              subtitle="Choose your preferred language"
-              rightText="English"
-              onPress={() =>
-                router.push("/notifications")
-              }
-            />
-          </View>
-
-          {/* =================================================
-              SUPPORT
-          ================================================= */}
-
-          <Text style={styles.sectionTitle}>
-            SUPPORT
-          </Text>
-
-          <View style={styles.menuCard}>
-            <MenuItem
-              icon="?"
-              title="Help & Support"
-              subtitle="Need help? We're here for you"
-              onPress={() =>
-                router.push("/help-support")
-              }
-            />
-
-            <View style={styles.menuDivider} />
-
-            <MenuItem
-              icon="i"
-              title="About COZ`E Salon"
-              subtitle="Learn more about us"
-              onPress={() => {}}
-            />
-
-            <View style={styles.menuDivider} />
-
-            <MenuItem
-              icon="⌕"
-              title="Privacy Policy"
-              subtitle="Your privacy matters to us"
-              onPress={() => {}}
-            />
-          </View>
-
-          {/* =================================================
-              LOGIN
-          ================================================= */}
-
-          <Pressable
-            style={styles.loginButton}
-            onPress={() =>
-              Alert.alert(
-                "Account",
-                "Login and account management will be connected here."
-              )
-            }
-          >
-            <Text style={styles.loginText}>
-              Login / Create Account
-            </Text>
-
-            <Text style={styles.loginArrow}>
-              →
-            </Text>
-          </Pressable>
-
           <Text style={styles.version}>
-            COZ`E SALON • CLIENT APP
+            COZEE SALON • CLIENT APP
           </Text>
 
           <View style={styles.bottomSpace} />
@@ -412,38 +323,7 @@ export default function ProfileScreen() {
             BOTTOM NAV
         ================================================= */}
 
-        <View style={styles.bottomNav}>
-          <NavItem
-            icon="⌂"
-            label="Home"
-            onPress={() => router.push("/")}
-          />
-
-          <NavItem
-            icon="✦"
-            label="Services"
-            onPress={() =>
-              router.push("/services")
-            }
-          />
-
-          <NavItem
-            icon="▣"
-            label="Bookings"
-            onPress={() =>
-              router.push("/bookings")
-            }
-          />
-
-          <NavItem
-            icon="◯"
-            label="Profile"
-            active
-            onPress={() =>
-              router.push("/profile")
-            }
-          />
-        </View>
+        
       </SafeAreaView>
     </View>
   );
@@ -588,13 +468,13 @@ const styles = StyleSheet.create({
 
   backIcon: {
     color: "#70253B",
-    fontSize: 32,
+    fontSize: 34,
     marginTop: -5,
   },
 
   settings: {
     color: "#70253B",
-    fontSize: 18,
+    fontSize: 20,
   },
 
   headerCenter: {
@@ -603,14 +483,14 @@ const styles = StyleSheet.create({
 
   brand: {
     color: "#A18E94",
-    fontSize: 7,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 2,
   },
 
   title: {
     color: "#30272A",
-    fontSize: 20,
+    fontSize: 25,
     fontFamily: "serif",
     fontWeight: "600",
     marginTop: 2,
@@ -640,7 +520,7 @@ const styles = StyleSheet.create({
 
   avatarText: {
     color: "#FFFFFF",
-    fontSize: 28,
+    fontSize: 32,
     fontFamily: "serif",
     fontWeight: "700",
   },
@@ -652,14 +532,14 @@ const styles = StyleSheet.create({
 
   welcome: {
     color: "#A18E94",
-    fontSize: 6.5,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 1.4,
   },
 
   name: {
     color: "#352B2F",
-    fontSize: 19,
+    fontSize: 23,
     fontFamily: "serif",
     fontWeight: "600",
     marginTop: 3,
@@ -667,7 +547,7 @@ const styles = StyleSheet.create({
 
   email: {
     color: "#9A8D91",
-    fontSize: 8,
+    fontSize: 14,
     marginTop: 3,
   },
 
@@ -684,7 +564,7 @@ const styles = StyleSheet.create({
 
   editIcon: {
     color: "#70253B",
-    fontSize: 18,
+    fontSize: 21,
   },
 
   divider: {
@@ -705,13 +585,13 @@ const styles = StyleSheet.create({
 
   statNumber: {
     color: "#70253B",
-    fontSize: 18,
+    fontSize: 22,
     fontWeight: "800",
   },
 
   statLabel: {
     color: "#A09398",
-    fontSize: 6,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 1,
     marginTop: 3,
@@ -751,19 +631,19 @@ const styles = StyleSheet.create({
 
   bookIconText: {
     color: "#FFFFFF",
-    fontSize: 17,
+    fontSize: 19,
   },
 
   bookSmall: {
     color: "#E9D9DD",
-    fontSize: 6,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 1.2,
   },
 
   bookTitle: {
     color: "#FFFFFF",
-    fontSize: 17,
+    fontSize: 21,
     fontFamily: "serif",
     fontWeight: "600",
     marginTop: 2,
@@ -771,18 +651,18 @@ const styles = StyleSheet.create({
 
   bookSubtitle: {
     color: "#E3D1D6",
-    fontSize: 8,
+    fontSize: 14,
     marginTop: 2,
   },
 
   bookArrow: {
     color: "#FFFFFF",
-    fontSize: 20,
+    fontSize: 22,
   },
 
   sectionTitle: {
     color: "#9B8A90",
-    fontSize: 7,
+    fontSize: 13,
     fontWeight: "900",
     letterSpacing: 1.6,
     marginTop: 22,
@@ -816,7 +696,7 @@ const styles = StyleSheet.create({
 
   menuIconText: {
     color: "#70253B",
-    fontSize: 17,
+    fontSize: 19,
   },
 
   menuContent: {
@@ -826,24 +706,24 @@ const styles = StyleSheet.create({
 
   menuTitle: {
     color: "#3C3236",
-    fontSize: 10,
+    fontSize: 16,
     fontWeight: "800",
   },
 
   menuSubtitle: {
     color: "#A09297",
-    fontSize: 7.5,
+    fontSize: 14,
     marginTop: 3,
   },
 
   menuArrow: {
     color: "#B4A5AA",
-    fontSize: 23,
+    fontSize: 25,
   },
 
   rightText: {
     color: "#70253B",
-    fontSize: 7,
+    fontSize: 13,
     fontWeight: "900",
     marginRight: 8,
   },
@@ -854,32 +734,9 @@ const styles = StyleSheet.create({
     marginHorizontal: 10,
   },
 
-  loginButton: {
-    height: 54,
-    borderRadius: 19,
-    borderWidth: 1,
-    borderColor: "#DCCBC8",
-    marginTop: 20,
-    paddingHorizontal: 17,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-
-  loginText: {
-    color: "#70253B",
-    fontSize: 9,
-    fontWeight: "900",
-  },
-
-  loginArrow: {
-    color: "#70253B",
-    fontSize: 18,
-  },
-
   version: {
     color: "#B1A4A8",
-    fontSize: 6,
+    fontSize: 16,
     fontWeight: "800",
     letterSpacing: 1,
     textAlign: "center",
@@ -924,7 +781,7 @@ const styles = StyleSheet.create({
 
   navIconText: {
     color: "#A99A9F",
-    fontSize: 17,
+    fontSize: 19,
   },
 
   navIconTextActive: {
@@ -933,7 +790,7 @@ const styles = StyleSheet.create({
 
   navText: {
     color: "#A99A9F",
-    fontSize: 6.5,
+    fontSize: 12,
     fontWeight: "800",
     marginTop: 2,
   },

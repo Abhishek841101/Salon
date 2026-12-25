@@ -366,7 +366,7 @@ export default function SuperAdminPaymentsScreen() {
         </Pressable>
 
         <View style={styles.headerText}>
-          <Text style={styles.brand}>GLOW SALON</Text>
+          <Text style={styles.brand}>COZEE</Text>
           <Text style={styles.headerTitle}>Payment Approvals</Text>
         </View>
 

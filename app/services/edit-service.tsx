@@ -1223,14 +1223,14 @@ const styles = StyleSheet.create({
 
   eyebrow: {
     color: "#A09195",
-    fontSize: 7,
+    fontSize: 12,
     fontWeight: "800",
     letterSpacing: 1.5,
   },
 
   title: {
     color: "#602032",
-    fontSize: 24,
+    fontSize: 25,
     fontWeight: "600",
     fontFamily: "serif",
     marginTop: 2,
@@ -1238,7 +1238,7 @@ const styles = StyleSheet.create({
 
   subtitle: {
     color: "#9B8E91",
-    fontSize: 9,
+    fontSize: 15,
     marginTop: 2,
   },
 
@@ -1269,7 +1269,7 @@ const styles = StyleSheet.create({
 
   heroIcon: {
     color: "#76253A",
-    fontSize: 22,
+    fontSize: 24,
   },
 
   heroTextBox: {
@@ -1279,13 +1279,13 @@ const styles = StyleSheet.create({
 
   heroTitle: {
     color: "#FFFFFF",
-    fontSize: 16,
+    fontSize: 21,
     fontWeight: "800",
   },
 
   heroSubtitle: {
     color: "#EBD4D5",
-    fontSize: 9,
+    fontSize: 15,
     lineHeight: 14,
     marginTop: 5,
   },
@@ -1296,14 +1296,14 @@ const styles = StyleSheet.create({
 
   sectionTitle: {
     color: "#342A2D",
-    fontSize: 19,
+    fontSize: 23,
     fontFamily: "serif",
     fontWeight: "600",
   },
 
   sectionSubtitle: {
     color: "#9B8E91",
-    fontSize: 8,
+    fontSize: 14,
     lineHeight: 13,
     marginTop: 3,
     marginBottom: 11,
@@ -1332,12 +1332,12 @@ const styles = StyleSheet.create({
 
   imagePlaceholderIcon: {
     color: "#76253A",
-    fontSize: 28,
+    fontSize: 30,
   },
 
   imagePlaceholderTitle: {
     color: "#8E8084",
-    fontSize: 10,
+    fontSize: 15,
     fontWeight: "700",
     marginTop: 8,
   },
@@ -1364,13 +1364,13 @@ const styles = StyleSheet.create({
 
   changeImageIcon: {
     color: "#FFFFFF",
-    fontSize: 13,
+    fontSize: 16,
     marginRight: 6,
   },
 
   changeImageText: {
     color: "#FFFFFF",
-    fontSize: 9,
+    fontSize: 15,
     fontWeight: "800",
   },
 
@@ -1380,7 +1380,7 @@ const styles = StyleSheet.create({
 
   label: {
     color: "#514549",
-    fontSize: 9,
+    fontSize: 15,
     fontWeight: "800",
     marginBottom: 6,
   },
@@ -1399,7 +1399,7 @@ const styles = StyleSheet.create({
   inputIcon: {
     width: 23,
     color: "#8B3B50",
-    fontSize: 13,
+    fontSize: 16,
     fontWeight: "800",
     textAlign: "center",
   },
@@ -1407,7 +1407,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     color: "#342A2D",
-    fontSize: 11,
+    fontSize: 16,
     paddingVertical: 0,
     marginLeft: 6,
     minHeight: 46,
@@ -1424,7 +1424,7 @@ const styles = StyleSheet.create({
 
   helperText: {
     color: "#A09195",
-    fontSize: 7,
+    fontSize: 14,
     marginTop: 4,
   },
 
@@ -1501,13 +1501,13 @@ const styles = StyleSheet.create({
 
   statusTitle: {
     color: "#342A2D",
-    fontSize: 10,
+    fontSize: 16,
     fontWeight: "800",
   },
 
   statusSubtitle: {
     color: "#9A8C90",
-    fontSize: 7,
+    fontSize: 14,
     lineHeight: 12,
     marginTop: 3,
   },
@@ -1535,7 +1535,7 @@ const styles = StyleSheet.create({
 
   warningIcon: {
     color: "#9A6330",
-    fontSize: 15,
+    fontSize: 17,
     fontWeight: "900",
   },
 
@@ -1546,13 +1546,13 @@ const styles = StyleSheet.create({
 
   warningTitle: {
     color: "#654A37",
-    fontSize: 9,
+    fontSize: 15,
     fontWeight: "800",
   },
 
   warningText: {
     color: "#9A8170",
-    fontSize: 7,
+    fontSize: 14,
     lineHeight: 12,
     marginTop: 3,
   },
@@ -1573,14 +1573,14 @@ const styles = StyleSheet.create({
 
   saveIcon: {
     color: "#FFFFFF",
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: "900",
     marginRight: 8,
   },
 
   saveText: {
     color: "#FFFFFF",
-    fontSize: 11,
+    fontSize: 17,
     fontWeight: "900",
   },
 
@@ -1595,7 +1595,7 @@ const styles = StyleSheet.create({
 
   cancelText: {
     color: "#70243A",
-    fontSize: 10,
+    fontSize: 16,
     fontWeight: "800",
   },
 
@@ -1613,14 +1613,14 @@ const styles = StyleSheet.create({
 
   loadingTitle: {
     color: "#342A2D",
-    fontSize: 16,
+    fontSize: 21,
     fontWeight: "800",
     marginTop: 15,
   },
 
   loadingSubtitle: {
     color: "#9A8C90",
-    fontSize: 9,
+    fontSize: 15,
     lineHeight: 15,
     textAlign: "center",
     marginTop: 6,
@@ -1637,7 +1637,7 @@ const styles = StyleSheet.create({
 
   errorIcon: {
     color: "#76253A",
-    fontSize: 25,
+    fontSize: 28,
     fontWeight: "900",
   },
 
@@ -1654,7 +1654,7 @@ const styles = StyleSheet.create({
 
   retryButtonText: {
     color: "#FFFFFF",
-    fontSize: 10,
+    fontSize: 15,
     fontWeight: "800",
   },
 
@@ -1671,7 +1671,7 @@ const styles = StyleSheet.create({
 
   backSecondaryText: {
     color: "#70243A",
-    fontSize: 10,
+    fontSize: 15,
     fontWeight: "800",
   },
 });
