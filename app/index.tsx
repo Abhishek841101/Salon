@@ -1,37 +1,49 @@
+
 import React from "react";
 import {
-  Dimensions,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
+  useWindowDimensions,
 } from "react-native";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 
-const { width, height } = Dimensions.get("window");
-
 export default function SplashScreen() {
+  const { width, height } = useWindowDimensions();
+
+  const isSmallScreen = width < 360;
+  const isDesktop = width >= 768;
+  const isShortScreen = height < 650;
+
+  const horizontalPadding = isDesktop ? 40 : isSmallScreen ? 18 : 24;
+
   const handleBegin = () => {
     router.replace("/auth/login");
   };
+
+  const titleSize = isSmallScreen ? 36 : isDesktop ? 52 : 46;
+  const titleLineHeight = titleSize * 1.12;
 
   return (
     <View style={styles.container}>
       <StatusBar style="light" />
 
+      {/* FULL SCREEN BACKGROUND */}
       <Image
         source={{
-          uri: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=90",
+          uri: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1600&q=90",
         }}
-        style={styles.background}
+        style={StyleSheet.absoluteFillObject}
         contentFit="cover"
         transition={300}
       />
 
-      {/* Dark overlay */}
+      {/* DARK OVERLAY */}
       <LinearGradient
         colors={[
           "rgba(15,10,11,0.18)",
@@ -43,101 +55,142 @@ export default function SplashScreen() {
         style={StyleSheet.absoluteFill}
       />
 
-      {/* Extra bottom gradient */}
+      {/* BOTTOM GRADIENT */}
       <LinearGradient
         colors={["transparent", "rgba(18,10,12,0.82)"]}
-        style={styles.bottomGradient}
+        style={[
+          styles.bottomGradient,
+          { height: height * 0.55 },
+        ]}
       />
 
-      <View style={styles.content}>
+      {/* RESPONSIVE SCROLL CONTAINER */}
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={[
+          styles.scrollContent,
+          {
+            minHeight: height,
+            paddingHorizontal: horizontalPadding,
+            paddingTop: isShortScreen ? 22 : isDesktop ? 40 : 38,
+            paddingBottom: isShortScreen ? 18 : 25,
+          },
+        ]}
+        showsVerticalScrollIndicator={false}
+        bounces={false}
+      >
+        <View
+          style={[
+            styles.content,
+            {
+              maxWidth: isDesktop ? 520 : 460,
+              minHeight: Math.max(
+                0,
+                height - (isShortScreen ? 40 : 63)
+              ),
+            },
+          ]}
+        >
+          {/* ================= TOP ================= */}
 
-        {/* ================= TOP ================= */}
+          <View style={styles.top}>
+            <View style={styles.logoIcon}>
+              <View style={styles.leafLeft} />
+              <View style={styles.leafRight} />
+              <View style={styles.stem} />
+            </View>
 
-        <View style={styles.top}>
-          <View style={styles.logoIcon}>
-            <View style={styles.leafLeft} />
-            <View style={styles.leafRight} />
-            <View style={styles.stem} />
-          </View>
+            <Text style={styles.logo}>GLOW Salon</Text>
 
-          <Text style={styles.logo}>
-          GLOW Salon
-          </Text>
-
-          <Text style={styles.logoSub}>
-            BEAUTY <Text style={styles.dot}>•</Text> CARE{" "}
-            <Text style={styles.dot}>•</Text> YOU
-          </Text>
-        </View>
-
-        {/* ================= CENTER ================= */}
-
-        <View style={styles.center}>
-
-          <View style={styles.labelRow}>
-            <View style={styles.line} />
-
-            <Text style={styles.label}>
-              YOUR SELF-CARE SPACE
-            </Text>
-
-            <View style={styles.line} />
-          </View>
-
-          <Text style={styles.title}>
-            Look Good
-          </Text>
-
-          <Text style={styles.titleItalic}>
-            Feel Greater
-          </Text>
-
-          <Text style={styles.description}>
-            Beauty, care and confidence{"\n"}
-            made just for you.
-          </Text>
-
-        </View>
-
-        {/* ================= BOTTOM ================= */}
-
-        <View style={styles.bottom}>
-
-          <View style={styles.quote}>
-            <Text style={styles.quoteText}>
-              Good Hair
-            </Text>
-
-            <Text style={styles.quoteText}>
-              Good Mood
-            </Text>
-
-            <Text style={styles.heart}>
-              ♡
+            <Text style={styles.logoSub}>
+              BEAUTY <Text style={styles.dot}>•</Text> CARE{" "}
+              <Text style={styles.dot}>•</Text> YOU
             </Text>
           </View>
 
-          <Pressable
-            onPress={handleBegin}
-            style={({ pressed }) => [
-              styles.button,
-              pressed && styles.buttonPressed,
+          {/* ================= CENTER ================= */}
+
+          <View
+            style={[
+              styles.center,
+              {
+                marginVertical: isShortScreen ? 22 : 35,
+              },
             ]}
           >
-            <Text style={styles.buttonText}>
-              Let's Begin
+            <View style={styles.labelRow}>
+              <View style={styles.line} />
+
+              <Text style={styles.label}>
+                YOUR SELF-CARE SPACE
+              </Text>
+
+              <View style={styles.line} />
+            </View>
+
+            <Text
+              style={[
+                styles.title,
+                {
+                  fontSize: titleSize,
+                  lineHeight: titleLineHeight,
+                },
+              ]}
+            >
+              Look Good
             </Text>
 
-            <Text style={styles.arrow}>
-              →
+            <Text
+              style={[
+                styles.titleItalic,
+                {
+                  fontSize: titleSize,
+                  lineHeight: titleLineHeight,
+                },
+              ]}
+            >
+              Feel Greater
             </Text>
-          </Pressable>
 
-          <View style={styles.indicator} />
+            <Text style={styles.description}>
+              Beauty, care and confidence{"\n"}
+              made just for you.
+            </Text>
+          </View>
 
+          {/* ================= BOTTOM ================= */}
+
+          <View style={styles.bottom}>
+            <View style={styles.quote}>
+              <Text style={styles.quoteText}>
+                Good Hair
+              </Text>
+
+              <Text style={styles.quoteText}>
+                Good Mood
+              </Text>
+
+              <Text style={styles.heart}>♡</Text>
+            </View>
+
+            <Pressable
+              onPress={handleBegin}
+              style={({ pressed }) => [
+                styles.button,
+                pressed && styles.buttonPressed,
+              ]}
+            >
+              <Text style={styles.buttonText}>
+                Let's Begin
+              </Text>
+
+              <Text style={styles.arrow}>→</Text>
+            </Pressable>
+
+            <View style={styles.indicator} />
+          </View>
         </View>
-
-      </View>
+      </ScrollView>
     </View>
   );
 }
@@ -146,12 +199,26 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#160D10",
+    overflow: "hidden",
   },
 
-  background: {
-    position: "absolute",
-    width,
-    height,
+  scrollView: {
+    flex: 1,
+    width: "100%",
+  },
+
+  scrollContent: {
+    flexGrow: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    width: "100%",
+  },
+
+  content: {
+    width: "100%",
+    flexGrow: 1,
+    alignSelf: "center",
+    justifyContent: "space-between",
   },
 
   bottomGradient: {
@@ -159,18 +226,9 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    height: height * 0.55,
   },
 
-  content: {
-    flex: 1,
-    paddingHorizontal: 24,
-    paddingTop: 55,
-    paddingBottom: 15,
-    justifyContent: "space-between",
-  },
-
-  /* ================= TOP ================= */
+  // TOP
 
   top: {
     alignItems: "center",
@@ -190,14 +248,8 @@ const styles = StyleSheet.create({
     left: 5,
     top: 1,
     backgroundColor: "#F1C8C8",
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    borderBottomLeftRadius: 20,
-    transform: [
-      {
-        rotate: "-32deg",
-      },
-    ],
+    borderRadius: 20,
+    transform: [{ rotate: "-32deg" }],
   },
 
   leafRight: {
@@ -207,14 +259,8 @@ const styles = StyleSheet.create({
     right: 5,
     top: 1,
     backgroundColor: "#A93650",
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    borderBottomRightRadius: 20,
-    transform: [
-      {
-        rotate: "32deg",
-      },
-    ],
+    borderRadius: 20,
+    transform: [{ rotate: "32deg" }],
   },
 
   stem: {
@@ -225,11 +271,7 @@ const styles = StyleSheet.create({
     left: 20,
     top: 10,
     borderRadius: 5,
-    transform: [
-      {
-        rotate: "5deg",
-      },
-    ],
+    transform: [{ rotate: "5deg" }],
   },
 
   logo: {
@@ -252,17 +294,19 @@ const styles = StyleSheet.create({
     color: "#D06B7C",
   },
 
-  /* ================= CENTER ================= */
+  // CENTER
 
   center: {
     alignItems: "center",
-    marginTop: height * 0.10,
+    width: "100%",
   },
 
   labelRow: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: 20,
+    justifyContent: "center",
+    marginBottom: 18,
+    width: "100%",
   },
 
   line: {
@@ -281,21 +325,19 @@ const styles = StyleSheet.create({
 
   title: {
     color: "#FFF8F5",
-    fontSize: 48,
-    lineHeight: 52,
     fontWeight: "500",
     fontFamily: "serif",
     letterSpacing: -1,
+    textAlign: "center",
   },
 
   titleItalic: {
     color: "#FFF8F5",
-    fontSize: 49,
-    lineHeight: 54,
     fontWeight: "500",
     fontStyle: "italic",
     fontFamily: "serif",
     letterSpacing: -1,
+    textAlign: "center",
   },
 
   description: {
@@ -303,14 +345,15 @@ const styles = StyleSheet.create({
     textAlign: "center",
     fontSize: 14,
     lineHeight: 21,
-    marginTop: 17,
+    marginTop: 16,
     letterSpacing: 0.2,
   },
 
-  /* ================= BOTTOM ================= */
+  // BOTTOM
 
   bottom: {
     alignItems: "center",
+    width: "100%",
   },
 
   quote: {
@@ -322,7 +365,7 @@ const styles = StyleSheet.create({
   quoteText: {
     color: "#FFF1EE",
     fontSize: 17,
-    lineHeight: 20,
+    lineHeight: 22,
     fontStyle: "italic",
     fontFamily: "serif",
   },
@@ -337,14 +380,13 @@ const styles = StyleSheet.create({
 
   button: {
     width: "100%",
+    maxWidth: 460,
     height: 56,
     borderRadius: 30,
     backgroundColor: "#F8DEDA",
-
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-
     gap: 12,
 
     shadowColor: "#000",
@@ -358,11 +400,7 @@ const styles = StyleSheet.create({
   },
 
   buttonPressed: {
-    transform: [
-      {
-        scale: 0.98,
-      },
-    ],
+    transform: [{ scale: 0.98 }],
     opacity: 0.9,
   },
 
