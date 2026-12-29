@@ -3,11 +3,13 @@ import React from "react";
 
 import {
   Alert,
+  Platform,
   Pressable,
   SafeAreaView,
   ScrollView,
   StatusBar,
-  StyleSheet,Image,
+  StyleSheet,
+  Image,
   Text,
   View,
 } from "react-native";
@@ -18,14 +20,43 @@ import { useDispatch } from "react-redux";
 
 import { logoutUser } from "../../src/features/auth/authSlice";
 import Logo from "../../assets/images/logo.png";
+
 export default function MoreScreen() {
   const dispatch = useDispatch<any>();
 
   // ============================================================
-  // LOGOUT
+  // LOGOUT - WEB + ANDROID + IOS
   // ============================================================
 
+  const performLogout = async () => {
+    try {
+      // Clear Redux and AsyncStorage through existing thunk
+      await dispatch(logoutUser()).unwrap();
+
+      router.replace("/auth/login");
+    } catch (error) {
+      console.error("LOGOUT ERROR:", error);
+
+      // Navigate to login even if logout request fails
+      router.replace("/auth/login");
+    }
+  };
+
   const handleLogout = () => {
+    // WEB BROWSER
+    if (Platform.OS === "web") {
+      const confirmed = window.confirm(
+        "Are you sure you want to logout?"
+      );
+
+      if (confirmed) {
+        void performLogout();
+      }
+
+      return;
+    }
+
+    // ANDROID / IOS
     Alert.alert(
       "Logout",
       "Are you sure you want to logout?",
@@ -37,21 +68,8 @@ export default function MoreScreen() {
         {
           text: "Logout",
           style: "destructive",
-          onPress: async () => {
-            try {
-              // Clear Redux + AsyncStorage
-              await dispatch(logoutUser()).unwrap();
-
-              // IMPORTANT:
-              // Actual login route is /auth/login
-              router.replace("/auth/login");
-            } catch (error) {
-              console.error("LOGOUT ERROR:", error);
-
-              // Even if logout thunk has an issue,
-              // still send user to login
-              router.replace("/auth/login");
-            }
+          onPress: () => {
+            void performLogout();
           },
         },
       ]
@@ -67,9 +85,7 @@ export default function MoreScreen() {
 
       <View style={styles.container}>
 
-        {/* =====================================================
-            HEADER
-        ===================================================== */}
+        {/* HEADER */}
 
         <View style={styles.header}>
           <View>
@@ -81,8 +97,6 @@ export default function MoreScreen() {
               More
             </Text>
           </View>
-
-         
         </View>
 
         <ScrollView
@@ -90,42 +104,38 @@ export default function MoreScreen() {
           contentContainerStyle={styles.content}
         >
 
-          {/* =====================================================
-              PROFILE CARD
-          ===================================================== */}
+          {/* PROFILE CARD */}
 
           <Pressable
-  style={styles.profileCard}
-  onPress={() => router.push("/profile")}
->
-  <View style={styles.profileAvatar}>
-    <Image
-      source={Logo}
-      style={styles.profileAvatarLogo}
-      resizeMode="contain"
-    />
-  </View>
+            style={styles.profileCard}
+            onPress={() => router.push("/profile")}
+          >
+            <View style={styles.profileAvatar}>
+              <Image
+                source={Logo}
+                style={styles.profileAvatarLogo}
+                resizeMode="contain"
+              />
+            </View>
 
-  <View style={styles.profileInfo}>
-    <Text style={styles.profileName}>
-      Salon Admin
-    </Text>
+            <View style={styles.profileInfo}>
+              <Text style={styles.profileName}>
+                Salon Admin
+              </Text>
 
-    <Text style={styles.profileRole}>
-      Owner • COZEE 
-    </Text>
-  </View>
+              <Text style={styles.profileRole}>
+                Owner • COZEE
+              </Text>
+            </View>
 
-  <View style={styles.profileArrow}>
-    <Text style={styles.profileArrowText}>
-      ›
-    </Text>
-  </View>
-</Pressable>
+            <View style={styles.profileArrow}>
+              <Text style={styles.profileArrowText}>
+                ›
+              </Text>
+            </View>
+          </Pressable>
 
-          {/* =====================================================
-              QUICK ACCESS
-          ===================================================== */}
+          {/* QUICK ACCESS */}
 
           <Text style={styles.sectionTitle}>
             QUICK ACCESS
@@ -161,9 +171,7 @@ export default function MoreScreen() {
             />
           </View>
 
-          {/* =====================================================
-              PRODUCTS
-          ===================================================== */}
+          {/* PRODUCTS */}
 
           <Pressable
             style={styles.productsCard}
@@ -194,9 +202,7 @@ export default function MoreScreen() {
             />
           </Pressable>
 
-          {/* =====================================================
-              MANAGEMENT
-          ===================================================== */}
+          {/* MANAGEMENT */}
 
           <Text style={styles.sectionTitle}>
             MANAGEMENT
@@ -238,9 +244,7 @@ export default function MoreScreen() {
             />
           </View>
 
-          {/* =====================================================
-              BUSINESS
-          ===================================================== */}
+          {/* BUSINESS */}
 
           <Text style={styles.sectionTitle}>
             BUSINESS
@@ -279,7 +283,7 @@ export default function MoreScreen() {
               title="Salon Information"
               subtitle="Business details and contact"
               onPress={() =>
-                Alert.alert(
+                showMessage(
                   "Salon Information",
                   "Salon information settings will be added here."
                 )
@@ -287,9 +291,7 @@ export default function MoreScreen() {
             />
           </View>
 
-          {/* =====================================================
-              SETTINGS
-          ===================================================== */}
+          {/* SETTINGS */}
 
           <Text style={styles.sectionTitle}>
             SETTINGS
@@ -301,7 +303,7 @@ export default function MoreScreen() {
               title="Salon Settings"
               subtitle="Working hours and preferences"
               onPress={() =>
-                Alert.alert(
+                showMessage(
                   "Salon Settings",
                   "Salon settings will be connected here."
                 )
@@ -333,7 +335,7 @@ export default function MoreScreen() {
               title="Security"
               subtitle="Password and account security"
               onPress={() =>
-                Alert.alert(
+                showMessage(
                   "Security",
                   "Security settings will be connected here."
                 )
@@ -341,9 +343,7 @@ export default function MoreScreen() {
             />
           </View>
 
-          {/* =====================================================
-              SUPPORT
-          ===================================================== */}
+          {/* SUPPORT */}
 
           <Text style={styles.sectionTitle}>
             SUPPORT
@@ -369,7 +369,7 @@ export default function MoreScreen() {
             <Pressable
               style={styles.helpButton}
               onPress={() =>
-                Alert.alert(
+                showMessage(
                   "Help & Support",
                   "Support section will be connected here."
                 )
@@ -381,9 +381,7 @@ export default function MoreScreen() {
             </Pressable>
           </View>
 
-          {/* =====================================================
-              APP VERSION
-          ===================================================== */}
+          {/* APP VERSION */}
 
           <View style={styles.versionBox}>
             <Text style={styles.versionText}>
@@ -395,12 +393,13 @@ export default function MoreScreen() {
             </Text>
           </View>
 
-          {/* =====================================================
-              LOGOUT
-          ===================================================== */}
+          {/* LOGOUT BUTTON */}
 
           <Pressable
-            style={styles.logoutButton}
+            style={({ pressed }) => [
+              styles.logoutButton,
+              pressed && styles.pressed,
+            ]}
             onPress={handleLogout}
           >
             <View style={styles.logoutIconBox}>
@@ -415,17 +414,28 @@ export default function MoreScreen() {
           </Pressable>
 
           <View style={{ height: 105 }} />
-        </ScrollView>
 
-      
+        </ScrollView>
       </View>
     </SafeAreaView>
   );
 }
 
-/* =========================================================
-   QUICK CARD
-========================================================= */
+// ============================================================
+// MESSAGE HELPER
+// ============================================================
+
+function showMessage(title: string, message: string) {
+  if (Platform.OS === "web") {
+    window.alert(`${title}\n\n${message}`);
+  } else {
+    Alert.alert(title, message);
+  }
+}
+
+// ============================================================
+// QUICK CARD
+// ============================================================
 
 function QuickCard({
   icon,
@@ -463,9 +473,9 @@ function QuickCard({
   );
 }
 
-/* =========================================================
-   MENU ITEM
-========================================================= */
+// ============================================================
+// MENU ITEM
+// ============================================================
 
 function MenuItem({
   icon,
@@ -511,65 +521,17 @@ function MenuItem({
   );
 }
 
-/* =========================================================
-   DIVIDER
-========================================================= */
+// ============================================================
+// DIVIDER
+// ============================================================
 
 function Divider() {
   return <View style={styles.divider} />;
 }
 
-/* =========================================================
-   NAV ITEM
-========================================================= */
-
-function NavItem({
-  icon,
-  label,
-  active,
-  onPress,
-}: {
-  icon: string;
-  label: string;
-  active?: boolean;
-  onPress: () => void;
-}) {
-  return (
-    <Pressable
-      style={styles.navItem}
-      onPress={onPress}
-    >
-      <View
-        style={[
-          styles.navIconBox,
-          active && styles.navIconBoxActive,
-        ]}
-      >
-        <Text
-          style={[
-            styles.navIcon,
-            active && styles.navIconActive,
-          ]}
-        >
-          {icon}
-        </Text>
-      </View>
-
-      <Text
-        style={[
-          styles.navLabel,
-          active && styles.navLabelActive,
-        ]}
-      >
-        {label}
-      </Text>
-    </Pressable>
-  );
-}
-
-/* =========================================================
-   STYLES
-========================================================= */
+// ============================================================
+// STYLES
+// ============================================================
 
 const styles = StyleSheet.create({
   safeArea: {
@@ -582,7 +544,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#F8F2EF",
   },
 
-  /* HEADER */
+  // HEADER
 
   header: {
     height: 72,
@@ -606,29 +568,14 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
 
-  headerProfile: {
-    width: 38,
-    height: 38,
-    borderRadius: 13,
-    backgroundColor: "#7E243A",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
-  headerProfileText: {
-    color: "#FFFFFF",
-    fontSize: 18,
-    fontWeight: "900",
-  },
-
-  /* CONTENT */
+  // CONTENT
 
   content: {
     paddingHorizontal: 15,
     paddingBottom: 25,
   },
 
-  /* PROFILE */
+  // PROFILE
 
   profileCard: {
     minHeight: 78,
@@ -656,15 +603,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-profileAvatarLogo: {
-  width: 45,
-  height: 49,
-  borderRadius: 9,
-},
-  profileAvatarText: {
-    color: "#7E243A",
-    fontSize: 22,
-    fontWeight: "900",
+
+  profileAvatarLogo: {
+    width: 45,
+    height: 49,
+    borderRadius: 9,
   },
 
   profileInfo: {
@@ -700,7 +643,7 @@ profileAvatarLogo: {
     marginTop: -2,
   },
 
-  /* SECTION */
+  // SECTION
 
   sectionTitle: {
     color: "#9B8A90",
@@ -711,7 +654,7 @@ profileAvatarLogo: {
     marginBottom: 8,
   },
 
-  /* QUICK GRID */
+  // QUICK GRID
 
   quickGrid: {
     flexDirection: "row",
@@ -757,7 +700,42 @@ profileAvatarLogo: {
     marginTop: 3,
   },
 
-  /* MENU CARD */
+  // PRODUCTS
+
+  productsCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#FFFFFF",
+    borderRadius: 18,
+    padding: 16,
+    marginTop: 12,
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+  },
+
+  productsIcon: {
+    width: 52,
+    height: 52,
+    borderRadius: 15,
+    backgroundColor: "#EEF2FF",
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 13,
+  },
+
+  productsTitle: {
+    fontSize: 18,
+    fontWeight: "800",
+    color: "#0F172A",
+  },
+
+  productsSubtitle: {
+    fontSize: 15,
+    color: "#64748B",
+    marginTop: 4,
+  },
+
+  // MENU CARD
 
   menuCard: {
     backgroundColor: "#FFFFFF",
@@ -828,7 +806,7 @@ profileAvatarLogo: {
     marginLeft: 58,
   },
 
-  /* SUPPORT */
+  // SUPPORT
 
   supportCard: {
     minHeight: 70,
@@ -888,7 +866,7 @@ profileAvatarLogo: {
     fontWeight: "900",
   },
 
-  /* VERSION */
+  // VERSION
 
   versionBox: {
     alignItems: "center",
@@ -907,7 +885,7 @@ profileAvatarLogo: {
     marginTop: 3,
   },
 
-  /* LOGOUT */
+  // LOGOUT
 
   logoutButton: {
     height: 48,
@@ -943,48 +921,7 @@ profileAvatarLogo: {
     fontWeight: "900",
   },
 
-  /* PRESS */
-
   pressed: {
     opacity: 0.72,
-  },
-
-  /* BOTTOM NAV */
-
- 
-
-  /* PRODUCTS */
-
-  productsCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "#FFFFFF",
-    borderRadius: 18,
-    padding: 16,
-    marginTop: 12,
-    borderWidth: 1,
-    borderColor: "#E2E8F0",
-  },
-
-  productsIcon: {
-    width: 52,
-    height: 52,
-    borderRadius: 15,
-    backgroundColor: "#EEF2FF",
-    alignItems: "center",
-    justifyContent: "center",
-    marginRight: 13,
-  },
-
-  productsTitle: {
-    fontSize: 18,
-    fontWeight: "800",
-    color: "#0F172A",
-  },
-
-  productsSubtitle: {
-    fontSize: 15,
-    color: "#64748B",
-    marginTop: 4,
   },
 });
