@@ -8,6 +8,7 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
+
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
@@ -18,22 +19,30 @@ export default function SplashScreen() {
 
   const isSmallScreen = width < 360;
   const isDesktop = width >= 768;
-  const isShortScreen = height < 650;
+  const isShortScreen = height < 680;
 
-  const horizontalPadding = isDesktop ? 40 : isSmallScreen ? 18 : 24;
+  const horizontalPadding = isDesktop
+    ? 40
+    : isSmallScreen
+    ? 18
+    : 24;
+
+  const titleSize = isSmallScreen
+    ? 34
+    : isDesktop
+    ? 52
+    : 44;
 
   const handleBegin = () => {
     router.replace("/auth/login");
   };
 
-  const titleSize = isSmallScreen ? 36 : isDesktop ? 52 : 46;
-  const titleLineHeight = titleSize * 1.12;
-
   return (
     <View style={styles.container}>
       <StatusBar style="light" />
 
-      {/* FULL SCREEN BACKGROUND */}
+      {/* BACKGROUND IMAGE */}
+
       <Image
         source={{
           uri: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1600&q=90",
@@ -44,6 +53,7 @@ export default function SplashScreen() {
       />
 
       {/* DARK OVERLAY */}
+
       <LinearGradient
         colors={[
           "rgba(15,10,11,0.18)",
@@ -52,19 +62,25 @@ export default function SplashScreen() {
           "rgba(15,10,11,0.96)",
         ]}
         locations={[0, 0.32, 0.58, 1]}
-        style={StyleSheet.absoluteFill}
+        style={StyleSheet.absoluteFillObject}
       />
 
       {/* BOTTOM GRADIENT */}
+
       <LinearGradient
-        colors={["transparent", "rgba(18,10,12,0.82)"]}
+        colors={[
+          "transparent",
+          "rgba(18,10,12,0.82)",
+        ]}
         style={[
           styles.bottomGradient,
           { height: height * 0.55 },
         ]}
+        pointerEvents="none"
       />
 
-      {/* RESPONSIVE SCROLL CONTAINER */}
+      {/* MAIN SCROLL VIEW */}
+
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={[
@@ -72,8 +88,8 @@ export default function SplashScreen() {
           {
             minHeight: height,
             paddingHorizontal: horizontalPadding,
-            paddingTop: isShortScreen ? 22 : isDesktop ? 40 : 38,
-            paddingBottom: isShortScreen ? 18 : 25,
+            paddingTop: isShortScreen ? 18 : isDesktop ? 35 : 28,
+            paddingBottom: isShortScreen ? 20 : 28,
           },
         ]}
         showsVerticalScrollIndicator={false}
@@ -84,14 +100,11 @@ export default function SplashScreen() {
             styles.content,
             {
               maxWidth: isDesktop ? 520 : 460,
-              minHeight: Math.max(
-                0,
-                height - (isShortScreen ? 40 : 63)
-              ),
+              minHeight: isShortScreen ? undefined : height - 63,
             },
           ]}
         >
-          {/* ================= TOP ================= */}
+          {/* TOP SECTION */}
 
           <View style={styles.top}>
             <View style={styles.logoIcon}>
@@ -100,7 +113,9 @@ export default function SplashScreen() {
               <View style={styles.stem} />
             </View>
 
-            <Text style={styles.logo}>GLOW Salon</Text>
+            <Text style={styles.logo}>
+              GLOW Salon
+            </Text>
 
             <Text style={styles.logoSub}>
               BEAUTY <Text style={styles.dot}>•</Text> CARE{" "}
@@ -108,13 +123,14 @@ export default function SplashScreen() {
             </Text>
           </View>
 
-          {/* ================= CENTER ================= */}
+          {/* CENTER SECTION */}
 
           <View
             style={[
               styles.center,
               {
-                marginVertical: isShortScreen ? 22 : 35,
+                marginTop: isShortScreen ? 25 : isDesktop ? 0 : 20,
+                marginBottom: isShortScreen ? 25 : 30,
               },
             ]}
           >
@@ -133,7 +149,7 @@ export default function SplashScreen() {
                 styles.title,
                 {
                   fontSize: titleSize,
-                  lineHeight: titleLineHeight,
+                  lineHeight: titleSize * 1.12,
                 },
               ]}
             >
@@ -145,7 +161,7 @@ export default function SplashScreen() {
                 styles.titleItalic,
                 {
                   fontSize: titleSize,
-                  lineHeight: titleLineHeight,
+                  lineHeight: titleSize * 1.12,
                 },
               ]}
             >
@@ -158,7 +174,7 @@ export default function SplashScreen() {
             </Text>
           </View>
 
-          {/* ================= BOTTOM ================= */}
+          {/* BOTTOM SECTION */}
 
           <View style={styles.bottom}>
             <View style={styles.quote}>
@@ -170,7 +186,9 @@ export default function SplashScreen() {
                 Good Mood
               </Text>
 
-              <Text style={styles.heart}>♡</Text>
+              <Text style={styles.heart}>
+                ♡
+              </Text>
             </View>
 
             <Pressable
@@ -184,7 +202,9 @@ export default function SplashScreen() {
                 Let's Begin
               </Text>
 
-              <Text style={styles.arrow}>→</Text>
+              <Text style={styles.arrow}>
+                →
+              </Text>
             </Pressable>
 
             <View style={styles.indicator} />
@@ -198,8 +218,8 @@ export default function SplashScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    width: "100%",
     backgroundColor: "#160D10",
-    overflow: "hidden",
   },
 
   scrollView: {
@@ -209,8 +229,8 @@ const styles = StyleSheet.create({
 
   scrollContent: {
     flexGrow: 1,
-    justifyContent: "center",
     alignItems: "center",
+    justifyContent: "flex-start",
     width: "100%",
   },
 
@@ -232,6 +252,7 @@ const styles = StyleSheet.create({
 
   top: {
     alignItems: "center",
+    width: "100%",
   },
 
   logoIcon: {
@@ -288,6 +309,7 @@ const styles = StyleSheet.create({
     letterSpacing: 2.8,
     marginTop: 4,
     fontWeight: "500",
+    textAlign: "center",
   },
 
   dot: {
@@ -321,6 +343,7 @@ const styles = StyleSheet.create({
     fontSize: 8,
     fontWeight: "700",
     letterSpacing: 1.8,
+    textAlign: "center",
   },
 
   title: {
@@ -329,6 +352,7 @@ const styles = StyleSheet.create({
     fontFamily: "serif",
     letterSpacing: -1,
     textAlign: "center",
+    flexShrink: 1,
   },
 
   titleItalic: {
@@ -338,6 +362,7 @@ const styles = StyleSheet.create({
     fontFamily: "serif",
     letterSpacing: -1,
     textAlign: "center",
+    flexShrink: 1,
   },
 
   description: {
@@ -354,6 +379,7 @@ const styles = StyleSheet.create({
   bottom: {
     alignItems: "center",
     width: "100%",
+    paddingBottom: 4,
   },
 
   quote: {
@@ -382,6 +408,7 @@ const styles = StyleSheet.create({
     width: "100%",
     maxWidth: 460,
     height: 56,
+    minHeight: 56,
     borderRadius: 30,
     backgroundColor: "#F8DEDA",
     flexDirection: "row",
