@@ -1,9 +1,15 @@
-import React, { useCallback, useEffect, useState } from "react";
+
+import React, {
+  useCallback,
+  useEffect,
+  useState,
+} from "react";
+
 import {
   ActivityIndicator,
   Alert,
   FlatList,
-  Image as RNImage,
+  Image,
   Pressable,
   RefreshControl,
   SafeAreaView,
@@ -11,21 +17,25 @@ import {
   Text,
   TextInput,
   View,
+  useWindowDimensions,
 } from "react-native";
+
 import { router, useFocusEffect } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useDispatch, useSelector } from "react-redux";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Asset } from "expo-asset";
+import * as FileSystem from "expo-file-system/legacy";
+
 import {
   fetchClients,
   clearClientError,
   bulkImportClients,
 } from "../../src/features/clients/clientsSlice";
-import { Asset } from "expo-asset";
-import * as Sharing from "expo-sharing";
 
-import * as FileSystem from "expo-file-system/legacy";
-// import { router } from "expo-router";
+// --------------------------------------------------
+// TYPES
+// --------------------------------------------------
+
 type Client = {
   _id: string;
   name?: string;
@@ -64,9 +74,36 @@ type RootState = {
   };
 };
 
+// --------------------------------------------------
+// SCREEN
+// --------------------------------------------------
+
 export default function ClientsScreen() {
   const dispatch = useDispatch<any>();
 
+  const { width, height } = useWindowDimensions();
+
+  // Responsive breakpoints
+  const isSmallPhone = width < 360;
+  const isMediumPhone = width >= 360 && width < 400;
+  const isLargePhone = width >= 400 && width < 600;
+  const isTablet = width >= 600;
+
+  // Responsive dimensions
+  const horizontalPadding = isSmallPhone
+    ? 12
+    : isTablet
+    ? 28
+    : 16;
+
+  const contentMaxWidth = isTablet ? 850 : width;
+
+  const scale = Math.min(width / 390, 1.15);
+
+  const responsiveSize = (size: number) =>
+    Math.round(size * scale);
+
+  // Redux
   const clientsState = useSelector(
     (state: RootState) => state.clients
   );
@@ -104,9 +141,14 @@ export default function ClientsScreen() {
       ? pagination.totalPages
       : 1;
 
+  // Local states
   const [search, setSearch] = useState("");
   const [refreshing, setRefreshing] = useState(false);
   const [bulkImporting, setBulkImporting] = useState(false);
+
+  // --------------------------------------------------
+  // FETCH CLIENTS
+  // --------------------------------------------------
 
   const loadClients = useCallback(
     async (searchText = "", page = 1) => {
@@ -131,10 +173,14 @@ export default function ClientsScreen() {
   useFocusEffect(
     useCallback(() => {
       if (token) {
-        loadClients(search, 1);
+        loadClients(search.trim(), 1);
       }
     }, [token, loadClients])
   );
+
+  // --------------------------------------------------
+  // REFRESH
+  // --------------------------------------------------
 
   const handleRefresh = async () => {
     if (!token) return;
@@ -148,6 +194,10 @@ export default function ClientsScreen() {
     }
   };
 
+  // --------------------------------------------------
+  // SEARCH
+  // --------------------------------------------------
+
   const handleSearch = () => {
     loadClients(search.trim(), 1);
   };
@@ -156,6 +206,10 @@ export default function ClientsScreen() {
     setSearch("");
     loadClients("", 1);
   };
+
+  // --------------------------------------------------
+  // BULK IMPORT
+  // --------------------------------------------------
 
   const handleBulkImport = async () => {
     if (bulkImporting) return;
@@ -217,89 +271,68 @@ export default function ClientsScreen() {
       setBulkImporting(false);
     }
   };
-  
-// const handleDownloadSample = async () => {
-//   try {
-//     const asset = Asset.fromModule(
-//       require("../../assets/clients_bulk_upload_sample.xlsx")
-//     );
 
-//     await asset.downloadAsync();
+  // --------------------------------------------------
+  // DOWNLOAD SAMPLE EXCEL
+  // --------------------------------------------------
 
-//     const uri = asset.localUri || asset.uri;
+  const handleDownloadSample = async () => {
+    try {
+      const asset = Asset.fromModule(
+        require("../../assets/clients_bulk_upload_sample.xlsx")
+      );
 
-//     if (!uri) {
-//       throw new Error("Sample Excel file not found.");
-//     }
+      await asset.downloadAsync();
 
-//     await Sharing.shareAsync(uri, {
-//       mimeType:
-//         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-//       dialogTitle: "View or Save Clients Sample Excel",
-//     });
-//   } catch (error: any) {
-//      console.log("SAMPLE EXCEL ERROR:", error);
+      const sourceUri = asset.localUri || asset.uri;
 
-//     Alert.alert(
-//       "Unable to open sample",
-//       error?.message || "Please try again."
-//     );
-//   }
-// };
+      if (!sourceUri) {
+        throw new Error("Sample Excel file not found.");
+      }
 
+      const permission =
+        await FileSystem.StorageAccessFramework
+          .requestDirectoryPermissionsAsync();
 
-const handleDownloadSample = async () => {
-  try {
-    const asset = Asset.fromModule(
-      require("../../assets/clients_bulk_upload_sample.xlsx")
-    );
+      if (!permission.granted) {
+        return;
+      }
 
-    await asset.downloadAsync();
-
-    const sourceUri = asset.localUri || asset.uri;
-
-    if (!sourceUri) {
-      throw new Error("Sample Excel file not found.");
-    }
-
-    const permission =
-      await FileSystem.StorageAccessFramework
-        .requestDirectoryPermissionsAsync();
-
-    if (!permission.granted) {
-      return;
-    }
-
-    const fileUri =
-      await FileSystem.StorageAccessFramework
-        .createFileAsync(
+      const fileUri =
+        await FileSystem.StorageAccessFramework.createFileAsync(
           permission.directoryUri,
           "clients_bulk_upload_sample.xlsx",
           "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         );
 
-    const base64 = await FileSystem.readAsStringAsync(
-      sourceUri,
-      { encoding: FileSystem.EncodingType.Base64 }
-    );
+      const base64 = await FileSystem.readAsStringAsync(
+        sourceUri,
+        {
+          encoding: FileSystem.EncodingType.Base64,
+        }
+      );
 
-    await FileSystem.writeAsStringAsync(fileUri, base64, {
-      encoding: FileSystem.EncodingType.Base64,
-    });
+      await FileSystem.writeAsStringAsync(fileUri, base64, {
+        encoding: FileSystem.EncodingType.Base64,
+      });
 
-    Alert.alert(
-      "Download Complete",
-      "Sample Excel file successfully saved."
-    );
-  } catch (error: any) {
-    console.log("SAMPLE EXCEL DOWNLOAD ERROR:", error);
+      Alert.alert(
+        "Download Complete",
+        "Sample Excel file successfully saved."
+      );
+    } catch (error: any) {
+      console.log("SAMPLE EXCEL DOWNLOAD ERROR:", error);
 
-    Alert.alert(
-      "Download Failed",
-      error?.message || "Unable to save sample Excel."
-    );
-  }
-};
+      Alert.alert(
+        "Download Failed",
+        error?.message || "Unable to save sample Excel."
+      );
+    }
+  };
+
+  // --------------------------------------------------
+  // ERROR HANDLING
+  // --------------------------------------------------
 
   useEffect(() => {
     if (!error) return;
@@ -307,6 +340,10 @@ const handleDownloadSample = async () => {
     Alert.alert("Error", error);
     dispatch(clearClientError());
   }, [error, dispatch]);
+
+  // --------------------------------------------------
+  // INITIALS
+  // --------------------------------------------------
 
   const getInitials = (name?: string) => {
     if (!name?.trim()) return "CL";
@@ -322,6 +359,10 @@ const handleDownloadSample = async () => {
     ).toUpperCase();
   };
 
+  // --------------------------------------------------
+  // CLIENT CARD
+  // --------------------------------------------------
+
   const renderClient = ({ item }: { item: Client }) => {
     const initials = getInitials(item.name);
 
@@ -335,41 +376,87 @@ const handleDownloadSample = async () => {
         onPress={() => router.push(`/clients/${item._id}`)}
         style={({ pressed }) => [
           styles.card,
+          {
+            paddingVertical: responsiveSize(13),
+            paddingHorizontal: isSmallPhone ? 10 : 13,
+            borderRadius: responsiveSize(17),
+          },
           pressed && styles.cardPressed,
         ]}
       >
-        <View style={styles.avatarWrapper}>
+        {/* PROFILE IMAGE */}
+
+        <View
+          style={[
+            styles.avatarWrapper,
+            {
+              width: isSmallPhone ? 45 : 53,
+              height: isSmallPhone ? 45 : 53,
+              borderRadius: isSmallPhone ? 23 : 27,
+              marginRight: isSmallPhone ? 9 : 12,
+            },
+          ]}
+        >
           {imageUrl ? (
-            <RNImage
+            <Image
               source={{ uri: imageUrl }}
               style={styles.profileImage}
               resizeMode="cover"
               onError={() =>
-                console.log("CLIENT IMAGE LOAD ERROR:", imageUrl)
+                console.log(
+                  "CLIENT IMAGE LOAD ERROR:",
+                  imageUrl
+                )
               }
             />
           ) : (
             <View style={styles.avatarFallback}>
-              <Text style={styles.avatarText}>{initials}</Text>
+              <Text
+                style={[
+                  styles.avatarText,
+                  {
+                    fontSize: isSmallPhone ? 15 : 18,
+                  },
+                ]}
+              >
+                {initials}
+              </Text>
             </View>
           )}
         </View>
 
+        {/* CLIENT INFORMATION */}
+
         <View style={styles.clientInfo}>
-          <View style={styles.nameRow}>
-            <Text style={styles.clientName} numberOfLines={1}>
-              {item.name?.trim() || "Unknown Client"}
-            </Text>
-          </View>
+          <Text
+            style={[
+              styles.clientName,
+              {
+                fontSize: isSmallPhone ? 14 : 16,
+              },
+            ]}
+            numberOfLines={1}
+          >
+            {item.name?.trim() || "Unknown Client"}
+          </Text>
 
           {item.phone ? (
             <View style={styles.infoRow}>
               <Ionicons
                 name="call-outline"
-                size={14}
+                size={13}
                 color="#8C6870"
               />
-              <Text style={styles.phone} numberOfLines={1}>
+
+              <Text
+                style={[
+                  styles.phone,
+                  {
+                    fontSize: isSmallPhone ? 12 : 14,
+                  },
+                ]}
+                numberOfLines={1}
+              >
                 {item.phone}
               </Text>
             </View>
@@ -379,10 +466,19 @@ const handleDownloadSample = async () => {
             <View style={styles.infoRow}>
               <Ionicons
                 name="mail-outline"
-                size={14}
+                size={13}
                 color="#8C6870"
               />
-              <Text style={styles.email} numberOfLines={1}>
+
+              <Text
+                style={[
+                  styles.email,
+                  {
+                    fontSize: isSmallPhone ? 11 : 13,
+                  },
+                ]}
+                numberOfLines={1}
+              >
                 {item.email}
               </Text>
             </View>
@@ -392,15 +488,26 @@ const handleDownloadSample = async () => {
             <View style={styles.infoRow}>
               <Ionicons
                 name="location-outline"
-                size={14}
+                size={13}
                 color="#8C6870"
               />
-              <Text style={styles.address} numberOfLines={1}>
+
+              <Text
+                style={[
+                  styles.address,
+                  {
+                    fontSize: isSmallPhone ? 11 : 13,
+                  },
+                ]}
+                numberOfLines={1}
+              >
                 {item.address}
               </Text>
             </View>
           ) : null}
         </View>
+
+        {/* STATUS */}
 
         <View style={styles.rightSide}>
           <View
@@ -409,6 +516,9 @@ const handleDownloadSample = async () => {
               item.isActive
                 ? styles.activeStatus
                 : styles.inactiveStatus,
+              {
+                paddingHorizontal: isSmallPhone ? 6 : 8,
+              },
             ]}
           >
             <View
@@ -419,12 +529,16 @@ const handleDownloadSample = async () => {
                   : styles.inactiveDot,
               ]}
             />
+
             <Text
               style={[
                 styles.statusText,
                 item.isActive
                   ? styles.activeText
                   : styles.inactiveText,
+                {
+                  fontSize: isSmallPhone ? 9 : 11,
+                },
               ]}
             >
               {item.isActive ? "Active" : "Inactive"}
@@ -433,28 +547,39 @@ const handleDownloadSample = async () => {
 
           <Ionicons
             name="chevron-forward"
-            size={20}
+            size={18}
             color="#B99BA2"
           />
         </View>
       </Pressable>
     );
   };
-    const renderEmpty = () => {
+
+  // --------------------------------------------------
+  // EMPTY STATE
+  // --------------------------------------------------
+
+  const renderEmpty = () => {
     if (loading) return null;
 
     return (
       <View style={styles.empty}>
         <View style={styles.emptyIcon}>
           <Ionicons
-            name={search.trim() ? "search-outline" : "people-outline"}
-            size={38}
+            name={
+              search.trim()
+                ? "search-outline"
+                : "people-outline"
+            }
+            size={35}
             color="#A93650"
           />
         </View>
 
         <Text style={styles.emptyTitle}>
-          {search.trim() ? "No Clients Found" : "No Clients Yet"}
+          {search.trim()
+            ? "No Clients Found"
+            : "No Clients Yet"}
         </Text>
 
         <Text style={styles.emptyText}>
@@ -468,199 +593,340 @@ const handleDownloadSample = async () => {
             onPress={clearSearch}
             style={styles.emptyButton}
           >
-            <Text style={styles.emptyButtonText}>Clear Search</Text>
+            <Text style={styles.emptyButtonText}>
+              Clear Search
+            </Text>
           </Pressable>
         ) : (
           <Pressable
             onPress={() => router.push("/clients/add-client")}
             style={styles.emptyButton}
           >
-            <Ionicons name="add" size={18} color="#FFFFFF" />
-            <Text style={styles.emptyButtonText}>Add Client</Text>
+            <Ionicons
+              name="add"
+              size={19}
+              color="#FFFFFF"
+            />
+
+            <Text style={styles.emptyButtonText}>
+              Add Client
+            </Text>
           </Pressable>
         )}
       </View>
     );
   };
 
+  // --------------------------------------------------
+  // HEADER ACTION BUTTON
+  // --------------------------------------------------
+
+  const renderActionButton = (
+    title: string,
+    icon: keyof typeof Ionicons.glyphMap,
+    onPress: () => void,
+    primary = false,
+    disabled = false
+  ) => (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      style={({ pressed }) => [
+        styles.actionButton,
+        primary
+          ? styles.primaryAction
+          : styles.secondaryAction,
+        {
+          minHeight: isSmallPhone ? 39 : 43,
+          paddingHorizontal: isSmallPhone ? 10 : 13,
+        },
+        pressed && styles.buttonPressed,
+        disabled && styles.disabledButton,
+      ]}
+    >
+      {disabled && title === "Importing" ? (
+        <ActivityIndicator
+          size="small"
+          color={primary ? "#FFFFFF" : "#A93650"}
+        />
+      ) : (
+        <Ionicons
+          name={icon}
+          size={isSmallPhone ? 15 : 17}
+          color={primary ? "#FFFFFF" : "#A93650"}
+        />
+      )}
+
+      <Text
+        style={[
+          styles.actionButtonText,
+          primary
+            ? styles.primaryActionText
+            : styles.secondaryActionText,
+          {
+            fontSize: isSmallPhone ? 11 : 12,
+          },
+        ]}
+      >
+        {title}
+      </Text>
+    </Pressable>
+  );
+
+  // --------------------------------------------------
+  // MAIN UI
+  // --------------------------------------------------
+
   return (
     <SafeAreaView style={styles.container}>
-      {/* HEADER */}
-      <View style={styles.header}>
-        <View style={styles.headerLeft}>
-          <Text style={styles.heading}>Clients</Text>
+      <View
+        style={[
+          styles.contentWrapper,
+          {
+            width: "100%",
+            maxWidth: contentMaxWidth,
+            alignSelf: "center",
+          },
+        ]}
+      >
+        {/* HEADER */}
 
-          <View style={styles.countRow}>
-            <View style={styles.countDot} />
-            <Text style={styles.subHeading}>
-              {totalClients} {totalClients === 1 ? "client" : "clients"}
-            </Text>
-          </View>
-        </View>
-
-<Pressable
-  onPress={handleDownloadSample}
-  style={styles.importButton}
->
-  <Ionicons
-    name="download-outline"
-    size={12}
-    color="#A93650"
-  />
-  <Text style={styles.importButtonText}>
-    Download
-  </Text>
-</Pressable>
-
-        <View style={styles.headerActions}>
-          <Pressable
-            onPress={handleBulkImport}
-            disabled={bulkImporting}
-            style={({ pressed }) => [
-              styles.importButton,
-              pressed && styles.buttonPressed,
-              bulkImporting && styles.disabledButton,
-            ]}
-          >
-            {bulkImporting ? (
-              <ActivityIndicator size="small" color="#A93650" />
-            ) : (
-              <Ionicons
-                name="cloud-upload-outline"
-                size={18}
-                color="#A93650"
-              />
-            )}
-
-            <Text style={styles.importButtonText}>
-              {bulkImporting ? "Importing" : "Import"}
-            </Text>
-          </Pressable>
-
-          <Pressable
-            onPress={() => router.push("/clients/add-client")}
-            style={({ pressed }) => [
-              styles.addButton,
-              pressed && styles.addButtonPressed,
-            ]}
-          >
-            <Ionicons name="add" size={21} color="#FFFFFF" />
-            <Text style={styles.addButtonText}>Add</Text>
-          </Pressable>
-        </View>
-      </View>
-
-      {/* SEARCH */}
-      <View style={styles.searchContainer}>
-        <Ionicons
-          name="search-outline"
-          size={20}
-          color="#9D7D85"
-        />
-
-        <TextInput
-          value={search}
-          onChangeText={setSearch}
-          onSubmitEditing={handleSearch}
-          placeholder="Search name, phone or email..."
-          placeholderTextColor="#B9A2A8"
-          style={styles.searchInput}
-          returnKeyType="search"
-          autoCorrect={false}
-          autoCapitalize="none"
-        />
-
-        {search.length > 0 && (
-          <Pressable
-            onPress={clearSearch}
-            hitSlop={8}
-            style={styles.clearSearchButton}
-          >
-            <Ionicons
-              name="close-circle"
-              size={20}
-              color="#A98B93"
-            />
-          </Pressable>
-        )}
-
-        <Pressable
-          onPress={handleSearch}
-          style={({ pressed }) => [
-            styles.searchButton,
-            pressed && styles.searchButtonPressed,
+        <View
+          style={[
+            styles.header,
+            {
+              paddingHorizontal: horizontalPadding,
+              paddingTop: isSmallPhone ? 15 : 20,
+            },
           ]}
         >
-          <Ionicons name="search" size={18} color="#FFFFFF" />
-        </Pressable>
-      </View>
+          {/* TITLE */}
 
-      {/* CLIENT LIST */}
-      {loading && clients.length === 0 ? (
-        <View style={styles.loader}>
-          <View style={styles.loaderCircle}>
-            <ActivityIndicator size="large" color="#A93650" />
+          <View style={styles.headerTop}>
+            <View style={styles.headerLeft}>
+              <Text
+                style={[
+                  styles.heading,
+                  {
+                    fontSize: responsiveSize(25),
+                  },
+                ]}
+              >
+                Clients
+              </Text>
+
+              <View style={styles.countRow}>
+                <View style={styles.countDot} />
+
+                <Text style={styles.subHeading}>
+                  {totalClients}{" "}
+                  {totalClients === 1 ? "client" : "clients"}
+                </Text>
+              </View>
+            </View>
+
+            <View style={styles.headerIcon}>
+              <Ionicons
+                name="people-outline"
+                size={23}
+                color="#A93650"
+              />
+            </View>
           </View>
 
-          <Text style={styles.loadingText}>Loading clients...</Text>
-          <Text style={styles.loadingSubText}>Please wait</Text>
-        </View>
-      ) : (
-        <FlatList
-          data={clients}
-          keyExtractor={(item, index) => item?._id || `client-${index}`}
-          renderItem={renderClient}
-          ListEmptyComponent={renderEmpty}
-          contentContainerStyle={[
-            styles.list,
-            clients.length === 0 && styles.emptyList,
-          ]}
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-          refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={handleRefresh}
-              tintColor="#A93650"
-              colors={["#A93650"]}
-            />
-          }
-        />
-      )}
+          {/* HEADER ACTIONS */}
 
-      {/* PAGINATION */}
-      {clients.length > 0 && (
-        <View style={styles.pagination}>
-          <View style={styles.paginationInner}>
+          <View
+            style={[
+              styles.headerActions,
+              {
+                gap: isSmallPhone ? 6 : 9,
+              },
+            ]}
+          >
+            {renderActionButton(
+              "Download",
+              "download-outline",
+              handleDownloadSample
+            )}
+
+            {renderActionButton(
+              bulkImporting ? "Importing" : "Import",
+              "cloud-upload-outline",
+              handleBulkImport,
+              false,
+              bulkImporting
+            )}
+
+            {renderActionButton(
+              "Add Client",
+              "add",
+              () => router.push("/clients/add-client"),
+              true
+            )}
+          </View>
+        </View>
+
+        {/* SEARCH BAR */}
+
+        <View
+          style={[
+            styles.searchContainer,
+            {
+              marginHorizontal: horizontalPadding,
+              height: isSmallPhone ? 48 : 53,
+              marginTop: 5,
+            },
+          ]}
+        >
+          <Ionicons
+            name="search-outline"
+            size={19}
+            color="#9D7D85"
+          />
+
+          <TextInput
+            value={search}
+            onChangeText={setSearch}
+            onSubmitEditing={handleSearch}
+            placeholder="Search name, phone or email..."
+            placeholderTextColor="#B9A2A8"
+            style={styles.searchInput}
+            returnKeyType="search"
+            autoCorrect={false}
+            autoCapitalize="none"
+          />
+
+          {search.length > 0 && (
+            <Pressable
+              onPress={clearSearch}
+              hitSlop={8}
+              style={styles.clearSearchButton}
+            >
+              <Ionicons
+                name="close-circle"
+                size={19}
+                color="#A98B93"
+              />
+            </Pressable>
+          )}
+
+          <Pressable
+            onPress={handleSearch}
+            style={({ pressed }) => [
+              styles.searchButton,
+              {
+                width: isSmallPhone ? 39 : 43,
+                height: isSmallPhone ? 39 : 43,
+              },
+              pressed && styles.buttonPressed,
+            ]}
+          >
             <Ionicons
-              name="people-outline"
-              size={14}
-              color="#A93650"
+              name="search"
+              size={17}
+              color="#FFFFFF"
             />
-            <Text style={styles.paginationText}>
-              Page {currentPage} of {totalPages}
+          </Pressable>
+        </View>
+
+        {/* CLIENT LIST */}
+
+        {loading && clients.length === 0 ? (
+          <View style={styles.loader}>
+            <View style={styles.loaderCircle}>
+              <ActivityIndicator
+                size="large"
+                color="#A93650"
+              />
+            </View>
+
+            <Text style={styles.loadingText}>
+              Loading clients...
+            </Text>
+
+            <Text style={styles.loadingSubText}>
+              Please wait
             </Text>
           </View>
-        </View>
-      )}
+        ) : (
+          <FlatList
+            style={styles.flatList}
+            data={clients}
+            keyExtractor={(item, index) =>
+              item?._id || `client-${index}`
+            }
+            renderItem={renderClient}
+            ListEmptyComponent={renderEmpty}
+            contentContainerStyle={[
+              styles.list,
+              {
+                paddingHorizontal: horizontalPadding,
+                paddingBottom: isTablet ? 35 : 25,
+              },
+              clients.length === 0 && styles.emptyList,
+            ]}
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="on-drag"
+            refreshControl={
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={handleRefresh}
+                tintColor="#A93650"
+                colors={["#A93650"]}
+              />
+            }
+          />
+        )}
+
+        {/* PAGINATION */}
+
+        {clients.length > 0 && (
+          <View style={styles.pagination}>
+            <View style={styles.paginationInner}>
+              <Ionicons
+                name="people-outline"
+                size={15}
+                color="#A93650"
+              />
+
+              <Text style={styles.paginationText}>
+                Page {currentPage} of {totalPages}
+              </Text>
+            </View>
+          </View>
+        )}
+      </View>
     </SafeAreaView>
   );
 }
+
+// --------------------------------------------------
+// RESPONSIVE STYLES
+// --------------------------------------------------
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#FFF9F7",
   },
 
+  contentWrapper: {
+    flex: 1,
+  },
+
   // HEADER
+
   header: {
-    paddingHorizontal: 20,
-    paddingTop: 45,
     paddingBottom: 15,
+    gap: 15,
+  },
+
+  headerTop: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 10,
   },
 
   headerLeft: {
@@ -669,10 +935,9 @@ const styles = StyleSheet.create({
   },
 
   heading: {
-    fontSize: 28,
-    fontWeight: "800",
     color: "#351B23",
-    letterSpacing: -0.7,
+    fontWeight: "800",
+    letterSpacing: -0.8,
   },
 
   countRow: {
@@ -690,104 +955,107 @@ const styles = StyleSheet.create({
   },
 
   subHeading: {
-    fontSize: 16,
+    fontSize: 14,
     color: "#94747C",
-    fontWeight: "500",
+    fontWeight: "600",
   },
+
+  headerIcon: {
+    width: 43,
+    height: 43,
+    borderRadius: 15,
+    backgroundColor: "#F9E8EB",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  // HEADER ACTIONS
 
   headerActions: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 7,
+    justifyContent: "flex-start",
+    flexWrap: "wrap",
   },
 
-  importButton: {
-    minHeight: 44,
-    paddingHorizontal: 11,
-    borderRadius: 22,
-    backgroundColor: "#FFFFFF",
-    borderWidth: 1,
-    borderColor: "#E7C6CE",
+  actionButton: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
+    borderRadius: 25,
     gap: 5,
+    borderWidth: 1,
   },
 
-  importButtonText: {
-    color: "#A93650",
-    fontSize: 13,
+  secondaryAction: {
+    backgroundColor: "#FFFFFF",
+    borderColor: "#E7C6CE",
+  },
+
+  primaryAction: {
+    backgroundColor: "#A93650",
+    borderColor: "#A93650",
+    shadowColor: "#A93650",
+    shadowOffset: {
+      width: 0,
+      height: 3,
+    },
+    shadowOpacity: 0.16,
+    shadowRadius: 5,
+    elevation: 3,
+  },
+
+  actionButtonText: {
     fontWeight: "800",
+  },
+
+  primaryActionText: {
+    color: "#FFFFFF",
+  },
+
+  secondaryActionText: {
+    color: "#A93650",
+  },
+
+  buttonPressed: {
+    opacity: 0.75,
+    transform: [{ scale: 0.97 }],
   },
 
   disabledButton: {
     opacity: 0.6,
   },
 
-  buttonPressed: {
-    opacity: 0.8,
-    transform: [{ scale: 0.97 }],
-  },
-
-  addButton: {
-    minHeight: 44,
-    paddingHorizontal: 13,
-    borderRadius: 24,
-    backgroundColor: "#A93650",
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 4,
-    shadowColor: "#A93650",
-    shadowOffset: {
-      width: 0,
-      height: 5,
-    },
-    shadowOpacity: 0.22,
-    shadowRadius: 9,
-    elevation: 5,
-  },
-
-  addButtonPressed: {
-    opacity: 0.85,
-    transform: [{ scale: 0.97 }],
-  },
-
-  addButtonText: {
-    color: "#FFFFFF",
-    fontSize: 15,
-    fontWeight: "800",
-  },
-
   // SEARCH
+
   searchContainer: {
-    marginHorizontal: 20,
-    marginBottom: 12,
-    height: 54,
     backgroundColor: "#FFFFFF",
     borderWidth: 1,
     borderColor: "#EEDDE1",
-    borderRadius: 17,
+    borderRadius: 16,
     flexDirection: "row",
     alignItems: "center",
-    paddingLeft: 15,
+    paddingLeft: 13,
     paddingRight: 5,
+
     shadowColor: "#3D1B25",
     shadowOffset: {
       width: 0,
-      height: 3,
+      height: 2,
     },
-    shadowOpacity: 0.045,
-    shadowRadius: 8,
+    shadowOpacity: 0.04,
+    shadowRadius: 6,
     elevation: 2,
   },
 
   searchInput: {
     flex: 1,
+    minWidth: 0,
     height: "100%",
     marginLeft: 9,
     color: "#351B23",
-    fontSize: 16,
+    fontSize: 14,
+    paddingVertical: 0,
   },
 
   clearSearchButton: {
@@ -796,24 +1064,20 @@ const styles = StyleSheet.create({
   },
 
   searchButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 13,
+    borderRadius: 12,
     backgroundColor: "#A93650",
     alignItems: "center",
     justifyContent: "center",
   },
 
-  searchButtonPressed: {
-    opacity: 0.8,
-    transform: [{ scale: 0.96 }],
+  // LIST
+
+  flatList: {
+    flex: 1,
   },
 
-  // LIST
   list: {
-    paddingHorizontal: 20,
-    paddingTop: 5,
-    paddingBottom: 95,
+    paddingTop: 8,
   },
 
   emptyList: {
@@ -821,39 +1085,34 @@ const styles = StyleSheet.create({
   },
 
   // CLIENT CARD
+
   card: {
     backgroundColor: "#FFFFFF",
-    borderRadius: 19,
-    paddingVertical: 14,
-    paddingLeft: 14,
-    paddingRight: 12,
-    marginBottom: 12,
+    marginBottom: 11,
     flexDirection: "row",
     alignItems: "center",
     borderWidth: 1,
     borderColor: "#F0E2E5",
+
     shadowColor: "#3D1B25",
     shadowOffset: {
       width: 0,
-      height: 3,
+      height: 2,
     },
-    shadowOpacity: 0.055,
-    shadowRadius: 9,
+    shadowOpacity: 0.045,
+    shadowRadius: 7,
     elevation: 2,
   },
 
   cardPressed: {
-    opacity: 0.82,
+    opacity: 0.85,
     transform: [{ scale: 0.99 }],
   },
 
   // AVATAR
+
   avatarWrapper: {
-    width: 58,
-    height: 58,
-    borderRadius: 29,
     overflow: "hidden",
-    marginRight: 13,
     backgroundColor: "#F8DDE2",
   },
 
@@ -872,27 +1131,20 @@ const styles = StyleSheet.create({
 
   avatarText: {
     color: "#8E2F48",
-    fontSize: 19,
     fontWeight: "800",
   },
 
-  // CLIENT INFO
+  // CLIENT INFORMATION
+
   clientInfo: {
     flex: 1,
     minWidth: 0,
   },
 
-  nameRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 5,
-  },
-
   clientName: {
     color: "#351B23",
-    fontSize: 18,
-    fontWeight: "750",
-    flex: 1,
+    fontWeight: "800",
+    marginBottom: 5,
   },
 
   infoRow: {
@@ -905,37 +1157,34 @@ const styles = StyleSheet.create({
 
   phone: {
     color: "#70545C",
-    fontSize: 15,
     flexShrink: 1,
   },
 
   email: {
     color: "#967B82",
-    fontSize: 14,
     flexShrink: 1,
   },
 
   address: {
     color: "#967B82",
-    fontSize: 14,
     flexShrink: 1,
   },
 
   // RIGHT SIDE
+
   rightSide: {
     alignItems: "flex-end",
     justifyContent: "center",
     gap: 9,
-    marginLeft: 7,
+    marginLeft: 5,
   },
 
   status: {
-    paddingHorizontal: 9,
     paddingVertical: 5,
     borderRadius: 20,
     flexDirection: "row",
     alignItems: "center",
-    gap: 5,
+    gap: 4,
   },
 
   activeStatus: {
@@ -961,7 +1210,6 @@ const styles = StyleSheet.create({
   },
 
   statusText: {
-    fontSize: 12,
     fontWeight: "800",
   },
 
@@ -974,6 +1222,7 @@ const styles = StyleSheet.create({
   },
 
   // LOADING
+
   loader: {
     flex: 1,
     alignItems: "center",
@@ -981,9 +1230,9 @@ const styles = StyleSheet.create({
   },
 
   loaderCircle: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
+    width: 70,
+    height: 70,
+    borderRadius: 35,
     backgroundColor: "#F9E3E7",
     alignItems: "center",
     justifyContent: "center",
@@ -992,36 +1241,37 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 14,
     color: "#70545C",
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: "700",
   },
 
   loadingSubText: {
     marginTop: 4,
     color: "#B49BA2",
-    fontSize: 14,
+    fontSize: 13,
   },
 
   // EMPTY STATE
+
   empty: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    paddingHorizontal: 38,
+    paddingHorizontal: 20,
   },
 
   emptyIcon: {
-    width: 82,
-    height: 82,
-    borderRadius: 41,
+    width: 78,
+    height: 78,
+    borderRadius: 39,
     backgroundColor: "#F9E3E7",
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 18,
+    marginBottom: 17,
   },
 
   emptyTitle: {
-    fontSize: 22,
+    fontSize: 21,
     fontWeight: "800",
     color: "#351B23",
     textAlign: "center",
@@ -1030,8 +1280,8 @@ const styles = StyleSheet.create({
   emptyText: {
     marginTop: 8,
     color: "#967B82",
-    fontSize: 15,
-    lineHeight: 20,
+    fontSize: 14,
+    lineHeight: 21,
     textAlign: "center",
   },
 
@@ -1044,39 +1294,41 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
+
     shadowColor: "#A93650",
     shadowOffset: {
       width: 0,
-      height: 5,
+      height: 4,
     },
     shadowOpacity: 0.18,
-    shadowRadius: 8,
+    shadowRadius: 7,
     elevation: 4,
   },
 
   emptyButtonText: {
     color: "#FFFFFF",
     fontWeight: "800",
-    fontSize: 15,
+    fontSize: 14,
   },
 
   // PAGINATION
+
   pagination: {
-    position: "absolute",
-    bottom: 15,
     alignSelf: "center",
+    marginVertical: 9,
     backgroundColor: "#FFFFFF",
-    paddingHorizontal: 15,
-    paddingVertical: 8,
-    borderRadius: 20,
+    paddingHorizontal: 16,
+    paddingVertical: 9,
+    borderRadius: 22,
     borderWidth: 1,
     borderColor: "#F0E2E5",
+
     shadowColor: "#3D1B25",
     shadowOffset: {
       width: 0,
       height: 2,
     },
-    shadowOpacity: 0.05,
+    shadowOpacity: 0.04,
     shadowRadius: 5,
     elevation: 2,
   },
@@ -1084,7 +1336,7 @@ const styles = StyleSheet.create({
   paginationInner: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: 7,
   },
 
   paginationText: {
