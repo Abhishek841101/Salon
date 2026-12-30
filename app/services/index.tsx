@@ -176,24 +176,33 @@ export default function ServicesScreen() {
     (state: RootState) => state.auth?.token
   );
 
-  // Responsive breakpoints
+  // Responsive breakpoints: phone, tablet, laptop and large desktop
   const isSmallPhone = width < 360;
-  const isMediumPhone = width >= 360 && width < 400;
-  const isLargePhone = width >= 400 && width < 600;
-  const isTablet = width >= 600;
+  const isPhone = width < 600;
+  const isTablet = width >= 600 && width < 1024;
+  const isDesktop = width >= 1024;
+  const isLargeDesktop = width >= 1440;
 
-  const scale = Math.min(width / 390, 1.15);
+  // Keep typography comfortable on larger screens without over-scaling.
+  const scale = Math.min(Math.max(width / 390, 0.88), 1.2);
 
   const size = (value: number) =>
     Math.round(value * scale);
 
   const horizontalPadding = isSmallPhone
     ? 12
+    : isPhone
+    ? 16
     : isTablet
     ? 28
-    : 16;
+    : isLargeDesktop
+    ? 40
+    : 32;
 
-  const maxContentWidth = isTablet ? 850 : width;
+  // On desktop, use the available width up to a readable content limit.
+  const maxContentWidth = isDesktop
+    ? isLargeDesktop ? 1500 : 1280
+    : width;
 
   // States
   const [services, setServices] = useState<Service[]>([]);
@@ -1037,7 +1046,7 @@ export default function ServicesScreen() {
               style={[
                 styles.title,
                 {
-                  fontSize: size(27),
+                  fontSize: size(25),
                 },
               ]}
             >
@@ -1110,7 +1119,8 @@ export default function ServicesScreen() {
             styles.content,
             {
               paddingHorizontal: horizontalPadding,
-              paddingTop: isSmallPhone ? 12 : 17,
+              paddingTop: isSmallPhone ? 12 : isDesktop ? 24 : 17,
+              paddingBottom: isDesktop ? 32 : 15,
             },
             services.length === 0 &&
               styles.emptyListContent,
@@ -1245,6 +1255,8 @@ const styles = StyleSheet.create({
 
   safeArea: {
     flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
 
   flatList: {
@@ -1254,6 +1266,7 @@ const styles = StyleSheet.create({
   // HEADER
 
   header: {
+    width: "100%",
     minHeight: 90,
     paddingBottom: 12,
     flexDirection: "row",
@@ -1286,6 +1299,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     flexWrap: "wrap",
     justifyContent: "flex-end",
+    maxWidth: "100%",
   },
 
   headerButton: {
@@ -1339,6 +1353,7 @@ const styles = StyleSheet.create({
   // CONTENT
 
   content: {
+    width: "100%",
     paddingBottom: 15,
   },
 

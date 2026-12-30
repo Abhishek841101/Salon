@@ -1,10 +1,5 @@
 
-import React, {
-  useCallback,
-  useEffect,
-  useState,
-} from "react";
-
+import React, { useCallback, useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -31,10 +26,6 @@ import {
   clearClientError,
   bulkImportClients,
 } from "../../src/features/clients/clientsSlice";
-
-// --------------------------------------------------
-// TYPES
-// --------------------------------------------------
 
 type Client = {
   _id: string;
@@ -74,36 +65,31 @@ type RootState = {
   };
 };
 
-// --------------------------------------------------
-// SCREEN
-// --------------------------------------------------
-
 export default function ClientsScreen() {
   const dispatch = useDispatch<any>();
-
-  const { width, height } = useWindowDimensions();
+  const { width } = useWindowDimensions();
 
   // Responsive breakpoints
   const isSmallPhone = width < 360;
-  const isMediumPhone = width >= 360 && width < 400;
-  const isLargePhone = width >= 400 && width < 600;
-  const isTablet = width >= 600;
+  const isPhone = width < 600;
+  const isTablet = width >= 600 && width < 1024;
+  const isDesktop = width >= 1024;
+  const isLargeDesktop = width >= 1440;
 
-  // Responsive dimensions
+  // Responsive layout
   const horizontalPadding = isSmallPhone
     ? 12
+    : isPhone
+    ? 16
     : isTablet
     ? 28
-    : 16;
+    : isLargeDesktop
+    ? 40
+    : 32;
 
-  const contentMaxWidth = isTablet ? 850 : width;
+  const contentMaxWidth = isLargeDesktop ? 1440 : 1200;
+  const numColumns = isDesktop ? 2 : 1;
 
-  const scale = Math.min(width / 390, 1.15);
-
-  const responsiveSize = (size: number) =>
-    Math.round(size * scale);
-
-  // Redux
   const clientsState = useSelector(
     (state: RootState) => state.clients
   );
@@ -141,15 +127,11 @@ export default function ClientsScreen() {
       ? pagination.totalPages
       : 1;
 
-  // Local states
   const [search, setSearch] = useState("");
   const [refreshing, setRefreshing] = useState(false);
   const [bulkImporting, setBulkImporting] = useState(false);
 
-  // --------------------------------------------------
-  // FETCH CLIENTS
-  // --------------------------------------------------
-
+  // Fetch clients
   const loadClients = useCallback(
     async (searchText = "", page = 1) => {
       if (!token) return;
@@ -178,10 +160,7 @@ export default function ClientsScreen() {
     }, [token, loadClients])
   );
 
-  // --------------------------------------------------
-  // REFRESH
-  // --------------------------------------------------
-
+  // Refresh
   const handleRefresh = async () => {
     if (!token) return;
 
@@ -194,10 +173,7 @@ export default function ClientsScreen() {
     }
   };
 
-  // --------------------------------------------------
-  // SEARCH
-  // --------------------------------------------------
-
+  // Search
   const handleSearch = () => {
     loadClients(search.trim(), 1);
   };
@@ -207,10 +183,7 @@ export default function ClientsScreen() {
     loadClients("", 1);
   };
 
-  // --------------------------------------------------
-  // BULK IMPORT
-  // --------------------------------------------------
-
+  // Bulk import
   const handleBulkImport = async () => {
     if (bulkImporting) return;
 
@@ -246,9 +219,7 @@ export default function ClientsScreen() {
           [
             {
               text: "OK",
-              onPress: () => {
-                loadClients(search.trim(), 1);
-              },
+              onPress: () => loadClients(search.trim(), 1),
             },
           ]
         );
@@ -272,10 +243,7 @@ export default function ClientsScreen() {
     }
   };
 
-  // --------------------------------------------------
-  // DOWNLOAD SAMPLE EXCEL
-  // --------------------------------------------------
-
+  // Download sample Excel
   const handleDownloadSample = async () => {
     try {
       const asset = Asset.fromModule(
@@ -291,12 +259,9 @@ export default function ClientsScreen() {
       }
 
       const permission =
-        await FileSystem.StorageAccessFramework
-          .requestDirectoryPermissionsAsync();
+        await FileSystem.StorageAccessFramework.requestDirectoryPermissionsAsync();
 
-      if (!permission.granted) {
-        return;
-      }
+      if (!permission.granted) return;
 
       const fileUri =
         await FileSystem.StorageAccessFramework.createFileAsync(
@@ -330,10 +295,7 @@ export default function ClientsScreen() {
     }
   };
 
-  // --------------------------------------------------
-  // ERROR HANDLING
-  // --------------------------------------------------
-
+  // Error handling
   useEffect(() => {
     if (!error) return;
 
@@ -341,10 +303,7 @@ export default function ClientsScreen() {
     dispatch(clearClientError());
   }, [error, dispatch]);
 
-  // --------------------------------------------------
-  // INITIALS
-  // --------------------------------------------------
-
+  // Initials
   const getInitials = (name?: string) => {
     if (!name?.trim()) return "CL";
 
@@ -359,10 +318,7 @@ export default function ClientsScreen() {
     ).toUpperCase();
   };
 
-  // --------------------------------------------------
-  // CLIENT CARD
-  // --------------------------------------------------
-
+  // Client card
   const renderClient = ({ item }: { item: Client }) => {
     const initials = getInitials(item.name);
 
@@ -377,23 +333,21 @@ export default function ClientsScreen() {
         style={({ pressed }) => [
           styles.card,
           {
-            paddingVertical: responsiveSize(13),
-            paddingHorizontal: isSmallPhone ? 10 : 13,
-            borderRadius: responsiveSize(17),
+            padding: isSmallPhone ? 11 : isDesktop ? 18 : 14,
+            marginHorizontal: isDesktop ? 7 : 0,
+            minHeight: isDesktop ? 130 : undefined,
           },
           pressed && styles.cardPressed,
         ]}
       >
-        {/* PROFILE IMAGE */}
-
         <View
           style={[
             styles.avatarWrapper,
             {
-              width: isSmallPhone ? 45 : 53,
-              height: isSmallPhone ? 45 : 53,
-              borderRadius: isSmallPhone ? 23 : 27,
-              marginRight: isSmallPhone ? 9 : 12,
+              width: isSmallPhone ? 44 : isDesktop ? 58 : 52,
+              height: isSmallPhone ? 44 : isDesktop ? 58 : 52,
+              borderRadius: isSmallPhone ? 22 : 29,
+              marginRight: isSmallPhone ? 9 : 13,
             },
           ]}
         >
@@ -403,10 +357,7 @@ export default function ClientsScreen() {
               style={styles.profileImage}
               resizeMode="cover"
               onError={() =>
-                console.log(
-                  "CLIENT IMAGE LOAD ERROR:",
-                  imageUrl
-                )
+                console.log("CLIENT IMAGE LOAD ERROR:", imageUrl)
               }
             />
           ) : (
@@ -414,9 +365,7 @@ export default function ClientsScreen() {
               <Text
                 style={[
                   styles.avatarText,
-                  {
-                    fontSize: isSmallPhone ? 15 : 18,
-                  },
+                  { fontSize: isSmallPhone ? 15 : 19 },
                 ]}
               >
                 {initials}
@@ -425,14 +374,12 @@ export default function ClientsScreen() {
           )}
         </View>
 
-        {/* CLIENT INFORMATION */}
-
         <View style={styles.clientInfo}>
           <Text
             style={[
               styles.clientName,
               {
-                fontSize: isSmallPhone ? 14 : 16,
+                fontSize: isSmallPhone ? 14 : isDesktop ? 17 : 16,
               },
             ]}
             numberOfLines={1}
@@ -444,17 +391,11 @@ export default function ClientsScreen() {
             <View style={styles.infoRow}>
               <Ionicons
                 name="call-outline"
-                size={13}
+                size={14}
                 color="#8C6870"
               />
-
               <Text
-                style={[
-                  styles.phone,
-                  {
-                    fontSize: isSmallPhone ? 12 : 14,
-                  },
-                ]}
+                style={styles.phone}
                 numberOfLines={1}
               >
                 {item.phone}
@@ -466,17 +407,11 @@ export default function ClientsScreen() {
             <View style={styles.infoRow}>
               <Ionicons
                 name="mail-outline"
-                size={13}
+                size={14}
                 color="#8C6870"
               />
-
               <Text
-                style={[
-                  styles.email,
-                  {
-                    fontSize: isSmallPhone ? 11 : 13,
-                  },
-                ]}
+                style={styles.email}
                 numberOfLines={1}
               >
                 {item.email}
@@ -488,17 +423,11 @@ export default function ClientsScreen() {
             <View style={styles.infoRow}>
               <Ionicons
                 name="location-outline"
-                size={13}
+                size={14}
                 color="#8C6870"
               />
-
               <Text
-                style={[
-                  styles.address,
-                  {
-                    fontSize: isSmallPhone ? 11 : 13,
-                  },
-                ]}
+                style={styles.address}
                 numberOfLines={1}
               >
                 {item.address}
@@ -507,8 +436,6 @@ export default function ClientsScreen() {
           ) : null}
         </View>
 
-        {/* STATUS */}
-
         <View style={styles.rightSide}>
           <View
             style={[
@@ -516,9 +443,6 @@ export default function ClientsScreen() {
               item.isActive
                 ? styles.activeStatus
                 : styles.inactiveStatus,
-              {
-                paddingHorizontal: isSmallPhone ? 6 : 8,
-              },
             ]}
           >
             <View
@@ -529,16 +453,12 @@ export default function ClientsScreen() {
                   : styles.inactiveDot,
               ]}
             />
-
             <Text
               style={[
                 styles.statusText,
                 item.isActive
                   ? styles.activeText
                   : styles.inactiveText,
-                {
-                  fontSize: isSmallPhone ? 9 : 11,
-                },
               ]}
             >
               {item.isActive ? "Active" : "Inactive"}
@@ -547,7 +467,7 @@ export default function ClientsScreen() {
 
           <Ionicons
             name="chevron-forward"
-            size={18}
+            size={19}
             color="#B99BA2"
           />
         </View>
@@ -555,10 +475,7 @@ export default function ClientsScreen() {
     );
   };
 
-  // --------------------------------------------------
-  // EMPTY STATE
-  // --------------------------------------------------
-
+  // Empty state
   const renderEmpty = () => {
     if (loading) return null;
 
@@ -566,20 +483,14 @@ export default function ClientsScreen() {
       <View style={styles.empty}>
         <View style={styles.emptyIcon}>
           <Ionicons
-            name={
-              search.trim()
-                ? "search-outline"
-                : "people-outline"
-            }
+            name={search.trim() ? "search-outline" : "people-outline"}
             size={35}
             color="#A93650"
           />
         </View>
 
         <Text style={styles.emptyTitle}>
-          {search.trim()
-            ? "No Clients Found"
-            : "No Clients Yet"}
+          {search.trim() ? "No Clients Found" : "No Clients Yet"}
         </Text>
 
         <Text style={styles.emptyText}>
@@ -602,12 +513,7 @@ export default function ClientsScreen() {
             onPress={() => router.push("/clients/add-client")}
             style={styles.emptyButton}
           >
-            <Ionicons
-              name="add"
-              size={19}
-              color="#FFFFFF"
-            />
-
+            <Ionicons name="add" size={19} color="#FFFFFF" />
             <Text style={styles.emptyButtonText}>
               Add Client
             </Text>
@@ -617,10 +523,7 @@ export default function ClientsScreen() {
     );
   };
 
-  // --------------------------------------------------
-  // HEADER ACTION BUTTON
-  // --------------------------------------------------
-
+  // Action button
   const renderActionButton = (
     title: string,
     icon: keyof typeof Ionicons.glyphMap,
@@ -633,12 +536,10 @@ export default function ClientsScreen() {
       disabled={disabled}
       style={({ pressed }) => [
         styles.actionButton,
-        primary
-          ? styles.primaryAction
-          : styles.secondaryAction,
+        primary ? styles.primaryAction : styles.secondaryAction,
         {
-          minHeight: isSmallPhone ? 39 : 43,
-          paddingHorizontal: isSmallPhone ? 10 : 13,
+          minHeight: isSmallPhone ? 39 : 44,
+          paddingHorizontal: isDesktop ? 17 : isSmallPhone ? 10 : 13,
         },
         pressed && styles.buttonPressed,
         disabled && styles.disabledButton,
@@ -663,9 +564,7 @@ export default function ClientsScreen() {
           primary
             ? styles.primaryActionText
             : styles.secondaryActionText,
-          {
-            fontSize: isSmallPhone ? 11 : 12,
-          },
+          { fontSize: isDesktop ? 13 : isSmallPhone ? 11 : 12 },
         ]}
       >
         {title}
@@ -673,42 +572,35 @@ export default function ClientsScreen() {
     </Pressable>
   );
 
-  // --------------------------------------------------
-  // MAIN UI
-  // --------------------------------------------------
-
   return (
     <SafeAreaView style={styles.container}>
       <View
         style={[
           styles.contentWrapper,
           {
-            width: "100%",
             maxWidth: contentMaxWidth,
-            alignSelf: "center",
+            paddingHorizontal: horizontalPadding,
           },
         ]}
       >
         {/* HEADER */}
-
         <View
           style={[
             styles.header,
-            {
-              paddingHorizontal: horizontalPadding,
-              paddingTop: isSmallPhone ? 15 : 20,
-            },
+            isDesktop && styles.desktopHeader,
           ]}
         >
-          {/* TITLE */}
-
           <View style={styles.headerTop}>
             <View style={styles.headerLeft}>
               <Text
                 style={[
                   styles.heading,
                   {
-                    fontSize: responsiveSize(25),
+                    fontSize: isSmallPhone
+                      ? 24
+                      : isDesktop
+                      ? 32
+                      : 27,
                   },
                 ]}
               >
@@ -717,7 +609,6 @@ export default function ClientsScreen() {
 
               <View style={styles.countRow}>
                 <View style={styles.countDot} />
-
                 <Text style={styles.subHeading}>
                   {totalClients}{" "}
                   {totalClients === 1 ? "client" : "clients"}
@@ -728,20 +619,16 @@ export default function ClientsScreen() {
             <View style={styles.headerIcon}>
               <Ionicons
                 name="people-outline"
-                size={23}
+                size={25}
                 color="#A93650"
               />
             </View>
           </View>
 
-          {/* HEADER ACTIONS */}
-
           <View
             style={[
               styles.headerActions,
-              {
-                gap: isSmallPhone ? 6 : 9,
-              },
+              isDesktop && styles.desktopActions,
             ]}
           >
             {renderActionButton(
@@ -767,15 +654,13 @@ export default function ClientsScreen() {
           </View>
         </View>
 
-        {/* SEARCH BAR */}
-
+        {/* SEARCH */}
         <View
           style={[
             styles.searchContainer,
             {
-              marginHorizontal: horizontalPadding,
               height: isSmallPhone ? 48 : 53,
-              marginTop: 5,
+              maxWidth: isDesktop ? 700 : undefined,
             },
           ]}
         >
@@ -831,7 +716,6 @@ export default function ClientsScreen() {
         </View>
 
         {/* CLIENT LIST */}
-
         {loading && clients.length === 0 ? (
           <View style={styles.loader}>
             <View style={styles.loaderCircle}>
@@ -851,19 +735,20 @@ export default function ClientsScreen() {
           </View>
         ) : (
           <FlatList
+            key={`clients-${numColumns}`}
             style={styles.flatList}
             data={clients}
+            numColumns={numColumns}
             keyExtractor={(item, index) =>
               item?._id || `client-${index}`
             }
             renderItem={renderClient}
             ListEmptyComponent={renderEmpty}
+            columnWrapperStyle={
+              numColumns > 1 ? styles.columnWrapper : undefined
+            }
             contentContainerStyle={[
               styles.list,
-              {
-                paddingHorizontal: horizontalPadding,
-                paddingBottom: isTablet ? 35 : 25,
-              },
               clients.length === 0 && styles.emptyList,
             ]}
             showsVerticalScrollIndicator={false}
@@ -881,7 +766,6 @@ export default function ClientsScreen() {
         )}
 
         {/* PAGINATION */}
-
         {clients.length > 0 && (
           <View style={styles.pagination}>
             <View style={styles.paginationInner}>
@@ -890,7 +774,6 @@ export default function ClientsScreen() {
                 size={15}
                 color="#A93650"
               />
-
               <Text style={styles.paginationText}>
                 Page {currentPage} of {totalPages}
               </Text>
@@ -902,31 +785,41 @@ export default function ClientsScreen() {
   );
 }
 
-// --------------------------------------------------
-// RESPONSIVE STYLES
-// --------------------------------------------------
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    width: "100%",
     backgroundColor: "#FFF9F7",
   },
 
   contentWrapper: {
     flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
 
-  // HEADER
-
+  // Header
   header: {
-    paddingBottom: 15,
-    gap: 15,
+    paddingTop: 20,
+    paddingBottom: 17,
+    gap: 16,
+  },
+
+  desktopHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 24,
+    paddingTop: 30,
+    paddingBottom: 22,
   },
 
   headerTop: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    flex: 1,
+    minWidth: 0,
   },
 
   headerLeft: {
@@ -961,21 +854,25 @@ const styles = StyleSheet.create({
   },
 
   headerIcon: {
-    width: 43,
-    height: 43,
+    width: 46,
+    height: 46,
     borderRadius: 15,
     backgroundColor: "#F9E8EB",
     alignItems: "center",
     justifyContent: "center",
   },
 
-  // HEADER ACTIONS
-
+  // Actions
   headerActions: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "flex-start",
     flexWrap: "wrap",
+    gap: 9,
+  },
+
+  desktopActions: {
+    flexWrap: "nowrap",
+    justifyContent: "flex-end",
   },
 
   actionButton: {
@@ -983,7 +880,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 25,
-    gap: 5,
+    gap: 6,
     borderWidth: 1,
   },
 
@@ -996,10 +893,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#A93650",
     borderColor: "#A93650",
     shadowColor: "#A93650",
-    shadowOffset: {
-      width: 0,
-      height: 3,
-    },
+    shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.16,
     shadowRadius: 5,
     elevation: 3,
@@ -1026,9 +920,9 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
 
-  // SEARCH
-
+  // Search
   searchContainer: {
+    width: "100%",
     backgroundColor: "#FFFFFF",
     borderWidth: 1,
     borderColor: "#EEDDE1",
@@ -1037,12 +931,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingLeft: 13,
     paddingRight: 5,
-
+    marginBottom: 17,
     shadowColor: "#3D1B25",
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.04,
     shadowRadius: 6,
     elevation: 2,
@@ -1070,35 +961,39 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 
-  // LIST
-
+  // List
   flatList: {
     flex: 1,
+    width: "100%",
   },
 
   list: {
-    paddingTop: 8,
+    paddingTop: 3,
+    paddingBottom: 30,
+  },
+
+  columnWrapper: {
+    justifyContent: "space-between",
+    marginBottom: 0,
   },
 
   emptyList: {
     flexGrow: 1,
   },
 
-  // CLIENT CARD
-
+  // Client card
   card: {
+    flex: 1,
+    minWidth: 0,
     backgroundColor: "#FFFFFF",
-    marginBottom: 11,
+    marginBottom: 13,
     flexDirection: "row",
     alignItems: "center",
     borderWidth: 1,
     borderColor: "#F0E2E5",
-
+    borderRadius: 17,
     shadowColor: "#3D1B25",
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.045,
     shadowRadius: 7,
     elevation: 2,
@@ -1109,11 +1004,11 @@ const styles = StyleSheet.create({
     transform: [{ scale: 0.99 }],
   },
 
-  // AVATAR
-
+  // Avatar
   avatarWrapper: {
     overflow: "hidden",
     backgroundColor: "#F8DDE2",
+    flexShrink: 0,
   },
 
   profileImage: {
@@ -1134,8 +1029,7 @@ const styles = StyleSheet.create({
     fontWeight: "800",
   },
 
-  // CLIENT INFORMATION
-
+  // Client info
   clientInfo: {
     flex: 1,
     minWidth: 0,
@@ -1157,29 +1051,33 @@ const styles = StyleSheet.create({
 
   phone: {
     color: "#70545C",
+    fontSize: 13,
     flexShrink: 1,
   },
 
   email: {
     color: "#967B82",
+    fontSize: 12,
     flexShrink: 1,
   },
 
   address: {
     color: "#967B82",
+    fontSize: 12,
     flexShrink: 1,
   },
 
-  // RIGHT SIDE
-
+  // Right side
   rightSide: {
     alignItems: "flex-end",
     justifyContent: "center",
     gap: 9,
-    marginLeft: 5,
+    marginLeft: 8,
+    flexShrink: 0,
   },
 
   status: {
+    paddingHorizontal: 8,
     paddingVertical: 5,
     borderRadius: 20,
     flexDirection: "row",
@@ -1210,6 +1108,7 @@ const styles = StyleSheet.create({
   },
 
   statusText: {
+    fontSize: 11,
     fontWeight: "800",
   },
 
@@ -1221,8 +1120,7 @@ const styles = StyleSheet.create({
     color: "#87616B",
   },
 
-  // LOADING
-
+  // Loading
   loader: {
     flex: 1,
     alignItems: "center",
@@ -1251,8 +1149,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
 
-  // EMPTY STATE
-
+  // Empty state
   empty: {
     flex: 1,
     alignItems: "center",
@@ -1294,12 +1191,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
-
     shadowColor: "#A93650",
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
+    shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.18,
     shadowRadius: 7,
     elevation: 4,
@@ -1311,8 +1204,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
 
-  // PAGINATION
-
+  // Pagination
   pagination: {
     alignSelf: "center",
     marginVertical: 9,
@@ -1322,12 +1214,8 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     borderWidth: 1,
     borderColor: "#F0E2E5",
-
     shadowColor: "#3D1B25",
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.04,
     shadowRadius: 5,
     elevation: 2,
