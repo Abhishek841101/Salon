@@ -168,8 +168,8 @@ const NotificationsScreen = () => {
 
     const message =
       notification.type === "birthday"
-        ? `Hello ${client.name},COZEE  wishes you a very Happy Birthday!`
-        : `Hello ${client.name},  COZEE  wishes you a very Happy Anniversary!`;
+        ? `Hello ${client.name},SALON365  wishes you a very Happy Birthday!`
+        : `Hello ${client.name},  SALON365  wishes you a very Happy Anniversary!`;
 
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
       message

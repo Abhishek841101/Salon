@@ -833,7 +833,7 @@ if (!token || !isSalonAdmin) return;
     </Text>
 
     <Text style={styles.logo}>
-      COZEE
+      SALON365
     </Text>
   </View>
 

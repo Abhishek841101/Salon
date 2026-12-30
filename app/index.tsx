@@ -114,7 +114,7 @@ export default function SplashScreen() {
             </View>
 
             <Text style={styles.logo}>
-              GLOW Salon
+              SALON365
             </Text>
 
             <Text style={styles.logoSub}>

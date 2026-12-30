@@ -242,7 +242,7 @@ export default function RegisterScreen() {
             </View>
 
             <Text style={styles.brandName}>
-              COZEE
+              SALON365
             </Text>
 
             <Text style={styles.brandTagline}>

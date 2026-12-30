@@ -43,7 +43,7 @@ import {
 import type { Product } from "../../src/features/product/productSlice";
 
 // ============================================================
-// COZ`E SALON THEME
+// SALON365 THEME
 // ============================================================
 
 const COLORS = {

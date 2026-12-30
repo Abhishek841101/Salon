@@ -132,7 +132,7 @@ export default function ProfileScreen() {
 
             <View style={styles.headerCenter}>
               <Text style={styles.brand}>
-                COZEE
+                SALON365
               </Text>
 
               <Text style={styles.title}>
@@ -173,7 +173,7 @@ export default function ProfileScreen() {
                 </Text>
 
                 <Text style={styles.name}>
-                  COZEE Guest
+                  SALON365 Guest
                 </Text>
 
                 <Text style={styles.email}>
@@ -313,7 +313,7 @@ export default function ProfileScreen() {
           </View>
 
           <Text style={styles.version}>
-            COZEE SALON • CLIENT APP
+            SALON365 • CLIENT APP
           </Text>
 
           <View style={styles.bottomSpace} />

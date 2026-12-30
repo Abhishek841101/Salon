@@ -37,7 +37,7 @@ export default function SubscriptionPaymentScreen() {
   const [submitting, setSubmitting] = useState(false);
   const openWhatsApp = async () => {
     const message = encodeURIComponent(
-      "Hello COZEE Super Admin, I have a question about my ₹299 subscription payment."
+      "Hello SALON365 Super Admin, I have a question about my ₹299 subscription payment."
     );
     try {
       await Linking.openURL(`https://wa.me/?text=${message}`);

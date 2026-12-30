@@ -542,7 +542,7 @@ export default function BillingScreen() {
         }
       );
 
-return `COZEE- Invoice
+return `SALON365- Invoice
 
 Hello ${clientName},
 
@@ -1063,7 +1063,7 @@ Payment: ${
 
           <ScrollView contentContainerStyle={styles.paymentPageContent} showsVerticalScrollIndicator={false}>
             <View style={styles.paymentPageHeader}>
-              <Text style={styles.paymentPageEyebrow}>COZEE CHECKOUT</Text>
+              <Text style={styles.paymentPageEyebrow}>SALON365 CHECKOUT</Text>
               <Text style={styles.paymentPageTitle}>Complete Payment</Text>
               <Text style={styles.paymentPageSubtitle}>Review the amount and continue with {paymentMethod}.</Text>
             </View>

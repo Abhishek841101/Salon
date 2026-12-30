@@ -57,7 +57,7 @@ export default function HelpSupportScreen() {
 
   const whatsappSalon = async () => {
     const url =
-      "https://wa.me/919955607199?text=Hello%20COZ`E%20Salon,%20I%20need%20help.";
+      "https://wa.me/919955607199?text=Hello%20SALON365,%20I%20need%20help.";
 
     try {
       await Linking.openURL(url);
@@ -69,17 +69,19 @@ export default function HelpSupportScreen() {
     }
   };
 
-  const emailSalon = async () => {
-    const url =
-      "mailto:support@COZ`Esalon.com?subject=COZ`E%20Salon%20Support";
+const emailSalon = async () => {
+  const url =
+    "mailto:salon365@gmail.com?subject=SALON365%20Support";
 
-    try {
-      await Linking.openURL(url);
-    } catch {
-      Alert.alert("Unable to open email", "Please try again later.");
-    }
-  };
-
+  try {
+    await Linking.openURL(url);
+  } catch {
+    Alert.alert(
+      "Unable to open email",
+      "Please try again later."
+    );
+  }
+};
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar
@@ -101,7 +103,7 @@ export default function HelpSupportScreen() {
 
           <View style={styles.headerCenter}>
             <Text style={styles.headerSmall}>
-              COZEE
+              SALON365
             </Text>
 
             <Text style={styles.headerTitle}>
@@ -335,7 +337,7 @@ export default function HelpSupportScreen() {
           {/* FOOTER */}
 
           <Text style={styles.footer}>
-            COZEE • WE'RE HERE FOR YOU
+            SALON365 • WE'RE HERE FOR YOU
           </Text>
 
           <View style={styles.bottomSpace} />

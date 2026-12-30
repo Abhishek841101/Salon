@@ -90,7 +90,7 @@ export default function MoreScreen() {
         <View style={styles.header}>
           <View>
             <Text style={styles.eyebrow}>
-              COZEE
+              SALON365
             </Text>
 
             <Text style={styles.title}>
@@ -124,7 +124,7 @@ export default function MoreScreen() {
               </Text>
 
               <Text style={styles.profileRole}>
-                Owner • COZEE
+                Owner • SALON365
               </Text>
             </View>
 
@@ -385,7 +385,7 @@ export default function MoreScreen() {
 
           <View style={styles.versionBox}>
             <Text style={styles.versionText}>
-              COZEE
+              SALON365
             </Text>
 
             <Text style={styles.versionNumber}>

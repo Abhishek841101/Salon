@@ -360,7 +360,7 @@ export default function SuperAdminDashboard() {
 
     <Text style={styles.eyebrow}>
 
-      COZEE
+      SALON365
 
     </Text>
 

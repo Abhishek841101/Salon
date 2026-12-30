@@ -92,7 +92,7 @@ export default function WebNavigation() {
           </View>
 
           <View>
-            <Text style={styles.logoText}>COZEE</Text>
+            <Text style={styles.logoText}>SALON365</Text>
             <Text style={styles.logoSubtitle}>
               SALON MANAGEMENT
             </Text>
